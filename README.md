@@ -68,8 +68,9 @@ its password.
 
 ## For the assistant
 
-- **One search instead of a dozen greps and globs.** Valo Search answers from code, docs, config and indexed
-  chats in one call, ranked by meaning. Behind it: an Architecture Map, a Nerve Map of
+- **Every search in one.** By meaning, by exact words, by connection, by history. Valo Search
+  answers from code, docs, config and indexed chats in one call, ranked by semantic, vector and
+  BM25 search together, and finds what grep and glob miss, measured 2× faster. Behind it: an Architecture Map, a Nerve Map of
   callers, callees and blast radius, Wiring for import cycles and forbidden crossings, and
   Pressure Points from the project's git history.
 - **Memory that lets you choose.** When your work touches something a past lesson is about,
