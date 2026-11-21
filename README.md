@@ -4,7 +4,7 @@
   </a>
 </p>
 
-<h3 align="center">Charm Works makes Valo, the workspace for AI.</h3>
+<h3 align="center">Valo, the workspace for AI.</h3>
 
 <p align="center">
   <a href="https://getvalo.dev">Website</a> ·
@@ -104,5 +104,4 @@ The full technical reference, with sources, is at
 ---
 
 <sub>Valo is closed-source; this account holds public material only. Questions are welcome in the
-<a href="https://www.youtube.com/@Valo-AI">YouTube comments</a>, and bug reports go through Valo Mail inside the app.
-Charm Works Ltd · Registered in the United Kingdom · Company number 17489768.</sub>
+<a href="https://www.youtube.com/@Valo-AI">YouTube comments</a>, and bug reports go through Valo Mail inside the app.</sub>
