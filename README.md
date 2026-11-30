@@ -61,7 +61,7 @@ its password.
 
 - **Works with:** Claude, Codex (included with your ChatGPT subscription), GLM, and local models through Ollama
 - **Runs on:** macOS, Windows and Linux
-- **Price:** free to use, with an optional Pro plan and a 14-day free trial, no card or email needed
+- **Price:** free to use, with an optional Pro plan and a free trial lasting two months, no card or email needed
 - **Your data:** projects, chats and secrets stay on your machine
 - **Receipts:** every claim about other apps is linked to its public record on the
   [proof page](https://getvalo.dev/proof) and the [comparison](https://getvalo.dev/compare)
