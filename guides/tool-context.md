@@ -1,36 +1,65 @@
 # Can I hide a tool and still make my AI ask before using it?
 
-Yes. In Valo you can leave an occasional tool’s instructions out of everyday chats and still get the final say when it runs. Look for a tool with both on-demand loading and an approval switch.
+Yes. You can leave a tool out of the assistant’s everyday instructions and still require approval when it runs. Check where it lands. **Loaded when needed** keeps it available. **Off** makes it unavailable.
 
-Imagine you publish a newsletter every Friday. You want your assistant to spend Monday through Thursday thinking about the writing. You also want to see the final email before anything goes out.
+## Read a message now, approve the reply later
 
-## Start in the left sidebar
+In [Valo, the workspace for AI](https://getvalo.dev/?ref=gh), open a Claude chat with **Custom permissions**. Suppose you use Valo Mail with a teammate.
 
-| What you want | Where to look | What changes |
-| --- | --- | --- |
-| Keep an occasional tool out of the starting context | **Tools → Tool Context** | A tool under **Loaded when needed** stays available by lookup. A tool marked **Off** is unavailable. |
-| Review an action before it runs | **Tools → Tool Permissions** | Turn on **Ask before AI uses this** for the relevant action or group where offered. Check which calls the switch covers. |
-| Keep a skill installed for later | **Skills** | Hide it from routine context. In Claude or Codex, mention the skill by name to bring its instructions back for that turn. |
-| Shorten the list of specialists | **Agents** | Hide a custom agent from the everyday list on supported providers. |
+1. Open **Tools → Tool Permissions** in the left sidebar. Turn on **Send Mail** under **Ask before AI uses this**.
+2. Pick a message you’re comfortable sharing with Claude. Try “Draft a reply to Alex’s last message in Valo Mail. Show me the draft here and leave it unsent.”
+3. When you ask Claude to send the reply through Valo Mail, the switch asks you to approve the send. It leaves inbox reads alone.
 
-For the newsletter, look for the permission that covers sending mail. Put the tool on demand if available, and keep approval for sending switched on. Ask for a draft first. When a request to send arrives, check the recipient and message before you allow it.
+[Valo Mail](https://getvalo.dev/guide/mail?ref=gh) encrypts messages between people. Asking Claude to read one shares its text with Claude. The Send Mail switch covers Valo Mail. Another client or a script has its own controls.
 
-Changing what loads leaves approval choices in place. An assistant that knows how to send mail can still have to ask. A hidden tool can still be called.
+## Choose what loads
 
-## What about protections?
+Open **Tools → Tool Context**. Look for an optional tool you rarely use. On rows with an arrow you can change the loading choice. Check which section the tool moves to. A tool might also belong to a skill in the **Skills** panel. Changing what loads leaves your approval rules in place.
 
-[Guards](https://getvalo.dev/guide/guards?ref=gh) can stop a risky command even when the provider would allow it. [Off Limits](https://getvalo.dev/guide/off-limits?ref=gh) is where you protect private folders. Hiding a tool alone won't make a folder private.
+For example, hide a standalone custom MCP server you connected. Claude moves it to **Off**. Codex keeps it under **Loaded when needed**. Hide a local server [supplied by the project](https://getvalo.dev/guide/project-tools?ref=gh) and both move it to **Off**.
 
-The controls vary across providers. Some built-in tools are listed for inspection only. Some changes take effect the next time the provider starts. Per-tool permissions are free. Choosing which tools, skills and agents load requires Pro.
+In Codex, **In context** shows the saved choice to include a Valo tool’s name and purpose. Start a new chat to use the changed list. [Full tool definitions still load on demand](https://getvalo.dev/guide/model-context?ref=gh).
 
-## Three different ways to make room
+## Claude found 40 tools and missed the one it called
 
-- **Before the first message**, choose [Starting context](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/starting-context.md) for the chat.
-- **For a particular capability**, change [what loads](https://getvalo.dev/guide/tools?ref=gh) or [which skills and agents appear](https://getvalo.dev/guide/skill-agent-visibility?ref=gh).
-- **After a long stretch of work**, use [Context Trim](context-trim.md) to shorten finished exchanges.
+A search can bring a lot of instructions into a conversation. In one Claude Opus 5.5 reply in Valo on October 7, 2026, the first search returned 40 tool references. The next search returned eight. Both searches hit their limits. Four names appeared in both lists. The tool Claude called was one of the four new names.
 
-[Read reports about permission fatigue](https://getvalo.dev/proof?ref=gh#permissions) · [Compare workspaces](https://getvalo.dev/compare?ref=gh) · [Check provider-specific permission controls](https://getvalo.dev/guide/permissions?ref=gh)
+| Point in that reply | New names | Input tokens in this step | Change |
+| --- | ---: | ---: | ---: |
+| Before either search | — | 120,584 | — |
+| After the first search | 40 | 224,546 | +103,962 |
+| After the second search | 4 | 246,282 | +21,736 |
 
-Adapted from [What Your AI Actually Sees in Valo](https://getvalo.dev/blog/tools-on-demand?ref=gh) and [Too Many MCP Tools?](https://getvalo.dev/blog/too-many-mcp-tools?ref=gh).
+The input grew by **125,698 tokens** in this reply. That includes everything added between those readings. We can’t isolate the cost of the tool definitions or say how many tokens a different search would have saved.
 
-[Download Valo free for Windows, macOS or Linux](https://getvalo.dev/download?ref=gh) · [See what’s included in Free and Pro](https://getvalo.dev/pricing?ref=gh)
+[Claude expands the returned references](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) into full tool definitions. When the assistant can see the exact tool name, it can request just that tool. [What we changed in Valo](https://getvalo.dev/blog/tools-on-demand?ref=gh).
+
+### Check the numbers offline
+
+Save [tool-search.mjs](tool-search.mjs) and [its tests](tool-search.test.mjs) in one folder. Read the files first. With Node.js 20 or later, run the following commands there.
+
+```sh
+node tool-search.mjs --demo
+node --test tool-search.test.mjs
+```
+
+The demo uses fictional names and the recorded counts. Look for 44 distinct names and `containsCalledTool` changing from `false` to `true`. The nine records belong to **one reply**. They repeat the same three readings. The script counts each step once.
+
+To check a Claude Code session, replace `session.jsonl` in `node tool-search.mjs session.jsonl` with its local file name. Keep session files private. The checker prints counts and matches. It makes no network calls.
+
+It looks for complete replies with sequential regex searches and one final tool call. Each search must have a matching result and a subsequent `message` iteration. Side conversations, mixed tools, compaction and inconsistent readings are skipped. If no replies match, the file can’t tell us how much the input grew by this method.
+
+Each [iteration](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold) has [three input fields](https://platform.claude.com/docs/en/build-with-claude/prompt-caching). For the first reading, 2 input + 120,582 cache creation + 0 cache read = 120,584. Compare successive readings to measure growth. Codex uses [different accounting](cross-chat.md).
+
+## Where the other controls live
+
+- [Starting context](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/starting-context.md) selects the instructions for a new chat.
+- Use [Skills and Agents](https://getvalo.dev/guide/skill-agent-visibility?ref=gh) to hide individual entries. Name a hidden skill in Claude or Codex to bring it back for a task. Claude supports hiding custom agents. Codex may keep native agent roles visible.
+- [Context Trim](context-trim.md) shortens finished exchanges in a long conversation.
+- [Guards](https://getvalo.dev/guide/guards?ref=gh) can stop a command. [Off Limits](https://getvalo.dev/guide/off-limits?ref=gh) protects private locations. Hiding a tool alone won’t make a folder private.
+
+[Tool Permissions](https://getvalo.dev/guide/permissions?ref=gh) are free. Choosing what loads for individual tools, skills and agents requires [Valo Pro](https://getvalo.dev/pricing?ref=gh). Some built-in rows are read-only.
+
+[Compare workspaces](https://getvalo.dev/compare?ref=gh) · [Read the original permission reports](https://getvalo.dev/proof?ref=gh#permissions) · [Download Valo free](https://getvalo.dev/download?ref=gh)
+
+Adapted from [the Valo guide to MCP tools](https://getvalo.dev/blog/too-many-mcp-tools?ref=gh).
