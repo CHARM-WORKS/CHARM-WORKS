@@ -1,0 +1,46 @@
+# Valo guides for Claude Code and Codex
+
+Claude’s first search returned 40 tools. The one it used was missing. What did the second search find?
+
+You can replay the search, check the math behind a Codex log and test a tiny checkout here. These examples come from building [Valo, the workspace for AI](https://getvalo.dev/?ref=gh). They run offline with Node.js 20 or later. You don’t need Valo, an AI account or access to anyone’s chats.
+
+## Replay the two searches
+
+Download or clone [this repository](https://github.com/CHARM-WORKS/CHARM-WORKS), open its `guides` folder and read [tool-search.mjs](tool-search.mjs). Run this command in that folder.
+
+```sh
+node tool-search.mjs --demo
+```
+
+Look at `containsCalledTool` in the two results. It changes from `false` to `true`. The second search returned **eight** names. Four had appeared in the first search. One of the four new names was the tool Claude used.
+
+The demo reconstructs one reply with invented tool names. [See the original counts](tool-context.md#claude-found-40-tools-and-missed-the-one-it-called) and why they can’t tell us how many tokens a different search would have saved.
+
+## Run all three examples
+
+From the same folder, run the tests.
+
+```sh
+node --test checkout/checkout.test.mjs cross-chat.test.mjs tool-search.test.mjs
+```
+
+| Test | What to watch for |
+| --- | --- |
+| [Checkout](checkout/checkout.test.mjs) | Changing the address clears the old delivery date. Printing the label keeps the gate number on the same line. |
+| [Codex log](cross-chat.test.mjs) | One request used 6,105 input tokens. Counting cached tokens twice made the log say 10,073. |
+| [Tool search](tool-search.test.mjs) | The script keeps two replies separate and skips incomplete searches. |
+
+These tests check the examples. To see what an assistant actually does, try a walkthrough below.
+
+## Try it in Valo
+
+| Your question | What to try |
+| --- | --- |
+| [How does AI remember a project decision?](project-memory.md) | Open [just the checkout project](checkout/README.md). Try each edit on a fresh copy and see which memory it brings up. |
+| [What survives Context Trim?](context-trim.md) | Compare the words you wrote with a label Codex made up in a disposable chat. |
+| [Who sees my GitHub token?](keyguard.md) | Follow a guide from the chat to GitHub and see when Keyguard supplies the credential. |
+| [Can Claude Code ask Codex for a second opinion?](cross-chat.md) | Give each chat half the evidence. For two computers, see [what the Mac reported back to Windows](cross-chat.md#what-if-the-other-chat-is-on-another-computer). |
+| [Can I keep a tool out of context and still approve its use?](tool-context.md) | Check whether the tool loads on demand or turns off. Then check its permission separately. |
+| [How much context does a fresh chat use?](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/starting-context.md) | Run `node codex-start.mjs --questions` to print four prompts. Keep any real session files private. |
+
+[Review an example with two assistants](https://github.com/CHARM-WORKS/CHARM-WORKS/tree/main/toolkit) · [Valo Assistant Guide](https://getvalo.dev/guide?ref=gh) · [Free and Pro features](https://getvalo.dev/pricing?ref=gh)

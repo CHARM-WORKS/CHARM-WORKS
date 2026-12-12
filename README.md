@@ -23,6 +23,9 @@
 assistant for each chat. They can work on the same files, look up a decision you made
 last week and check the result in your browser. [Why we built Valo](https://getvalo.dev/blog/philosophy?ref=gh)
 
+[Try three examples offline](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/README.md).
+Why did Claude need a second search after the first one returned 40 tools?
+
 ### You never need to learn how it works
 
 Ask how to do anything in Valo and the assistant answers about this app, in your words. It
@@ -51,12 +54,19 @@ Pause lets the assistant finish its step and wait. Guards check commands, instal
 and file changes before they run. If a provider session breaks, Valo can recover the
 conversation from your local chat history.
 
-### Your whole workspace in one folder
+### Working on two computers
 
-Choose where Valo keeps your data. Projects, chats, settings, skills, hooks, Guards and your
-encrypted vault travel together. Copy the folder to another machine, point Valo to it, and
-continue where you left off. Sign in to your AI providers again and unlock your vault with
-its password.
+**Need a check on the other machine?** We asked a chat on a Mac to verify two downloads
+and send the results back to Windows. [See what the Mac checked](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/cross-chat.md#what-if-the-other-chat-is-on-another-computer).
+[ValoLink](https://getvalo.dev/guide/valolink?ref=gh) connects two chats on Valo Free.
+Each chat works with its own files and permissions. The link carries messages and leaves
+the two folders separate.
+
+**Moving to a new computer?** Your Valo data folder holds your projects, chats, settings
+and encrypted vault. Finish running chats and agents first. Follow the [migration guide](https://getvalo.dev/guide/data-migration?ref=gh)
+and [check what travels](https://getvalo.dev/guide/data?ref=gh). Keep the copy private.
+After restarting Valo, check that each project opens its files on the new machine.
+You’ll need your vault password and fresh sign-ins for services such as Claude and Codex.
 
 ## How Valo works
 
