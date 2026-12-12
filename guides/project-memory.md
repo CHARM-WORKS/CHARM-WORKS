@@ -1,0 +1,38 @@
+# How Valo remembers why you made a decision
+
+Someone mentions a restaurant and suddenly you remember the whole evening. You didn't spend the last six months rehearsing what you ordered.
+
+That was the idea behind [Valo Memory Code](https://getvalo.dev/guide/valo-memory-code). What would bring a project decision back to mind at the moment it could save you a mistake?
+
+## The button someone will eventually tidy up
+
+Imagine a checkout page with a curious rule. Changing the delivery address clears the delivery date. A new assistant sees the reset, decides it's annoying and offers to keep the date.
+
+You remember the week you spent fixing orders that arrived a day late. The delivery date depends on the warehouse. A different address can mean a different warehouse.
+
+Here's a memory worth keeping.
+
+> **Delivery dates depend on the address**<br>
+> Read this when changing address selection or delivery estimates. Skip it for changes to the wording or colour of the button.<br>
+> Two addresses can use different warehouses. Reusing the old estimate once let customers choose dates we couldn't meet.
+
+## What the next assistant sees
+
+1. A file or action matches that memory. Valo offers the page's name, a short description with the conditions above, and its location.
+2. The assistant checks those conditions against the job. A change to the delivery calculation warrants reading the whole page. A change to the button colour can pass by.
+
+You can inspect which pages are attached to a file in **Project info → Valo Memory** above the Map.
+
+There's a second question here. Should checkout always clear the date, or could it keep the date if the new warehouse confirms it? The bug report alone can't answer that. You decide. The assistant drafts the rule, you approve the exact words, and the project's **Constitution** keeps the decision in one place.
+
+That distinction matters when the code itself is wrong. Otherwise the next assistant might faithfully preserve the bug.
+
+## Try it on your project
+
+> Find one decision I've had to explain twice. Draft a short memory with an example of when to read it and when to skip it. Show me the wording and where it would appear before saving anything.
+
+Memory Code and the Constitution are part of Valo's free core. For a long conversation you're still in, see [Context Trim](context-trim.md).
+
+[Read public reports about forgotten decisions](https://getvalo.dev/proof#memory) · [Compare workspaces](https://getvalo.dev/compare)
+
+Adapted from our essays [I Built Valo Memory to Work Like a Human Brain](https://getvalo.dev/blog/active-memory) and [I Wrote a Constitution So I'd Never Repeat Myself to AI Again](https://getvalo.dev/blog/ai-constitution).

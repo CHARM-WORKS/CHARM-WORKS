@@ -57,6 +57,16 @@ encrypted vault travel together. Copy the folder to another machine, point Valo 
 continue where you left off. Sign in to your AI providers again and unlock your vault with
 its password.
 
+## How Valo works
+
+- [How Valo remembers why you made a decision](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/project-memory.md) — A delivery date, a change of address and a bug worth remembering.
+- [Context Trim keeps your exact words](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/context-trim.md) — What happens to “keep the first headline” after ten test runs?
+- [How we published to GitHub without putting a token in chat](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/keyguard.md) — Follow the credential through Keyguard.
+- [How two chats tracked down a 3,968-token discrepancy](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/cross-chat.md) — A real Cross-Chat exchange, plus how ValoLink connects two computers.
+- [Can I hide a tool and still make my AI ask before using it?](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/tool-context.md) — Choose what loads and what needs your approval.
+
+[Read the original issue reports behind Valo’s features](https://getvalo.dev/proof) · [Compare AI workspaces](https://getvalo.dev/compare)
+
 ### How much context does a new chat use?
 
 [How to start Claude Code or Codex with less context in Valo](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/starting-context.md) shows how to try Fresh and repeat our four tool searches. Each first request used fewer than 4,000 input tokens in our Codex test, including the question.
