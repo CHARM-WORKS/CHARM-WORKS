@@ -12,16 +12,16 @@
   <a href="https://getvalo.dev/features?ref=gh">Features</a> ·
   <a href="https://getvalo.dev/compare?ref=gh">Compare</a> ·
   <a href="https://getvalo.dev/proof?ref=gh">Proof</a> ·
+  <a href="https://github.com/CHARM-WORKS/CHARM-WORKS/tree/main/toolkit">Toolkit</a> ·
   <a href="https://www.youtube.com/@Valo-AI">YouTube</a> ·
   <a href="https://discord.gg/BKrjVAmPDt">Discord</a>
 </p>
 
 ---
 
-**Valo** is a desktop app that runs on your Claude, ChatGPT or GLM subscription, or on local
-models through Ollama. It is built around
-[one idea](https://getvalo.dev/philosophy?ref=gh): the AI is a partner, not a tool, and it does its
-best work in an environment made for it.
+**Valo is the workspace for AI.** Open a project and choose Claude Code, Codex or another
+assistant for each chat. They can work on the same files, look up a decision you made
+last week and check the result in your browser. [Why we built Valo](https://getvalo.dev/blog/philosophy?ref=gh)
 
 ### You never need to learn how it works
 
@@ -44,11 +44,12 @@ background, and which parts keep causing trouble.
 
 ### Your keys stay yours, and your work survives
 
-The assistant can deploy, publish and use your accounts without your passwords ever entering
-the conversation, so they are never sent to an AI provider. Pause asks it to finish its step and
-wait instead of cutting it off. Guards stop dangerous commands, risky installs and deletes before
-they run. If a provider session breaks, Valo repairs it automatically so you can continue the conversation.
-Chats persist across restarts, reboots and reinstalls.
+The assistant asks Keyguard for a password by name. The site you sign into gets the value.
+It stays out of the chat. [Try approving a Firefox password fill on Windows](https://getvalo.dev/blog/claude-code-firefox-login?ref=gh).
+
+Pause lets the assistant finish its step and wait. Guards check commands, installations
+and file changes before they run. If a provider session breaks, Valo can recover the
+conversation from your local chat history.
 
 ### Your whole workspace in one folder
 
@@ -71,12 +72,18 @@ its password.
 
 [How to start Claude Code or Codex with less context in Valo](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/starting-context.md) shows how to try Fresh and repeat our four tool searches. Each first request used fewer than 4,000 input tokens in our Codex test, including the question.
 
+### Try the review agents we use to build Valo
+
+What happens if a log ends halfway through a request? Give our [local token checker](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/codex-start.mjs)
+to two assistants and compare what each one catches. The [Valo Toolkit](https://github.com/CHARM-WORKS/CHARM-WORKS/tree/main/toolkit)
+includes the exercise, five reusable review prompts and a code quality guide. You can use them in any project.
+
 ### At a glance
 
 - **Works with:** Claude, Codex (included with your ChatGPT subscription), GLM, and local models through Ollama
 - **Runs on:** macOS, Windows and Linux
 - **Price:** free to use, with an optional Pro plan and a free trial lasting two months, no card or email needed
-- **Your data:** projects, chats and secrets stay on your machine
+- **Your data:** Valo stores projects, chat history and the encrypted vault locally. When you use a hosted AI, it receives the [context for your request](https://getvalo.dev/privacy?ref=gh).
 - **Receipts:** every claim about other apps is linked to its public record on the
   [proof page](https://getvalo.dev/proof?ref=gh) and the [comparison](https://getvalo.dev/compare?ref=gh)
 
