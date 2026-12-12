@@ -35,13 +35,20 @@ Here's the trap. If a provider reports *uncached* input and cache reads in separ
 
 ## Run the numbers offline
 
-Save [cross-chat.test.mjs](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/cross-chat.test.mjs) and run it with Node.js 22 or later.
+Save [cross-chat.test.mjs](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/cross-chat.test.mjs) and run it with a [supported Node.js LTS release](https://nodejs.org/en/about/previous-releases).
 
 ```sh
 node --test cross-chat.test.mjs
 ```
 
-The six checks use the numbers above and two counterexamples. Try changing the cached count for B by one token. The test that tied the excess to cache reads should now fail. The file needs no Valo installation, account, network connection or private log.
+All six checks should pass. For request B, change `cached: 3968` to `cached: 3969` and run the tests again. **Two checks fail.**
+
+- If input includes cache reads, the log is still 3,968 tokens high. That’s one short of the new cached count.
+- If the counts are separate, they now add up to 10,074. That’s one more than the log.
+
+Restore `3968` to get six passes again. To find out *why* a real log is high, you still need to check how it calculated its total.
+
+The file runs offline. You don’t need Valo, an account or a private log.
 
 ## What if the other chat is on another computer?
 
@@ -72,6 +79,8 @@ On a Mac, open Terminal in the folder containing your download and run `shasum -
 **Wait for the actual reply.** Both results came back. Later, we couldn’t send a follow-up question. Even when a relay accepts a message, you still need the other chat’s reply to know what it did.
 
 Messaging between two linked chats is included in **Valo Free**. We used a contact already approved on both computers. To pair with a code, set up Valo Mail and unlock the vault on both. Choose **More → ValoLink → Create Link** in one chat. Share the one-time code privately, then choose **Join with a code** and **Connect** in the other.
+
+Pairing connects two chats. Each keeps its [own permissions](https://getvalo.dev/guide/permissions?ref=gh#keeping-the-assistant-out-of-private-folders). Check those on each computer before you ask the other chat to open a file.
 
 [Run Claude Code and Codex on the same project](https://getvalo.dev/blog/claude-code-and-codex-together?ref=gh) · [See concurrent session reports](https://getvalo.dev/proof?ref=gh#concurrentSessions) · [Compare workspaces](https://getvalo.dev/compare?ref=gh)
 

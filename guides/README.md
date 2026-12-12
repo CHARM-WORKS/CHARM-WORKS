@@ -2,11 +2,11 @@
 
 Claude’s first search returned 40 tools. The one it used was missing. What did the second search find?
 
-You can replay the search, check the math behind a Codex log and test a tiny checkout here. These examples come from building [Valo, the workspace for AI](https://getvalo.dev/?ref=gh). They run offline with Node.js 20 or later. You don’t need Valo, an AI account or access to anyone’s chats.
+You can replay the search, check the math behind a Codex log and test a tiny checkout here. These examples come from building [Valo — The Workspace for AI](https://getvalo.dev/?ref=gh). They run offline. You don’t need Valo, an AI account or access to anyone’s chats.
 
 ## Replay the two searches
 
-Download or clone [this repository](https://github.com/CHARM-WORKS/CHARM-WORKS), open its `guides` folder and read [tool-search.mjs](tool-search.mjs). Run this command in that folder.
+Use a [supported Node.js LTS release](https://nodejs.org/en/about/previous-releases). Download or clone [this repository](https://github.com/CHARM-WORKS/CHARM-WORKS), open its `guides` folder and read [tool-search.mjs](tool-search.mjs). Run this command in that folder.
 
 ```sh
 node tool-search.mjs --demo
@@ -18,7 +18,7 @@ The demo reconstructs one reply with invented tool names. [See the original coun
 
 ## Run all three examples
 
-From the same folder, run the tests.
+From the same folder, run the tests. All 18 passed on Windows with Node.js 20.20.2, 22.24.0 and 24.17.0.
 
 ```sh
 node --test checkout/checkout.test.mjs cross-chat.test.mjs tool-search.test.mjs
