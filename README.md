@@ -1,10 +1,10 @@
 <p align="center">
   <a href="https://getvalo.dev">
-    <img src="https://getvalo.dev/og-image.png" alt="Valo, the workspace for AI" width="720">
+    <img src="https://getvalo.dev/og-image.png" alt="Valo — The Workspace for AI" width="720">
   </a>
 </p>
 
-<h3 align="center">Valo, the workspace for AI.</h3>
+<h3 align="center">Valo — The Workspace for AI</h3>
 
 <p align="center">
   <a href="https://getvalo.dev">Website</a> ·
