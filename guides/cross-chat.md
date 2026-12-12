@@ -1,47 +1,54 @@
 # How two Valo chats tracked down a 3,968-token discrepancy
 
-One assistant was preparing [a GitHub guide about starting context](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/starting-context.md). Another worked on Valo's diagnostic logs. A number in a test run connected the two jobs.
+A Codex request used **6,105 input tokens**. Our diagnostic log said **10,073**.
 
-The final request in one Codex trial showed **6,105 input tokens** in the provider record. Valo's diagnostic log printed **10,073**.
+We spotted the difference while measuring [what Codex loads in a new chat](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/starting-context.md). One Valo chat had the measurements. Another, in a different project, worked on the log. The first sent the second the two counts, the code locations and a hunch. The second checked the code and fixed the calculation.
 
-Where did the extra 3,968 come from?
+Can you find the error with just the numbers? We replayed the case across two projects on one computer, this time keeping the log total out of the question.
 
-## The message that crossed projects
+## Give each chat half the evidence
 
-The chat writing the guide used **Cross-Chat** to send the logging chat the two counts, the relevant code locations and a hypothesis. Here is the question in plain English.
+In [Valo](https://getvalo.dev/?ref=gh), open a Codex chat and a Claude Code chat. Both can work in one project or in separate projects. Name the Codex chat **Usage**, or substitute its actual name below. Use a unique name so Claude can find it.
 
-> Codex says 3,968 of the 6,105 input tokens came from cache. Is the log adding them a second time?
+**In the Codex chat**, send this first.
 
-It was. Claude reports cached reads separately. Codex includes them in the input count. The logging code had added them again for Codex.
+> Keep these two sample Codex requests in this chat. A used 3,962 input tokens with 3,840 cached. B used 6,105 input tokens with 3,968 cached. Each input count already includes its cached part. When another chat asks, reply with only the requested row and say whether its input includes the cached tokens. For now just say “Ready”.
 
-| What the log counted | Tokens |
-| --- | ---: |
-| Codex input, including cache reads | 6,105 |
-| Cached portion added again | 3,968 |
-| Incorrect logged total | 10,073 |
+**In the Claude Code chat**, once Codex is ready, send this on Valo Pro.
 
-The logging chat corrected the calculation and reported passing tests. The discrepancy was in the log. We measured what the log displayed. We did not test billing.
+> My log reports 10,073 input tokens for request B. Use Cross-Chat to ask the chat named Usage for B’s input count, cached count and whether one includes the other. Leave the log total out of your question. Read the reply. How many input tokens were uncached? Why might the log be high? What would you check before calling it a bug?
 
-The guide used the provider's **first** request, which had 3,962 input tokens in this trial. The larger numbers above came from the **last** request, after the assistant had looked up a tool.
+Open Usage and check which request Claude asked about. [Cross-Chat](https://getvalo.dev/guide/cross-chat?ref=gh) on Valo Pro lets an assistant message another chat on this computer, even in a different project. When the other chat finishes, the sender gets a notification and can read the reply. Each chat keeps its own history.
 
-## Try it with Claude and Codex
+On Valo Free, ask Usage for row B yourself. Paste the answer into the Claude Code chat with the log total and the last three questions above.
 
-Open a chat for each in Valo. Give one a question that depends on work the other has already done.
+## Compare your result
 
-> Ask the chat that ran the tests which case failed and what it expected. Read its answer, then explain whether we need a code change or a better test.
+| Request in the same turn | Input | Of which cached | Uncached |
+| --- | ---: | ---: | ---: |
+| A · before the tool lookup | 3,962 | 3,840 | 122 |
+| B · after the lookup | 6,105 | 3,968 | 2,137 |
 
-Cross-Chat can reach a chat in another project. The sender can keep working and get notified when the recipient finishes. You can open either conversation and see what happened. You choose what to share, so send the smallest example that explains the issue.
+In our replay Claude asked for B. It subtracted 3,968 from 6,105 and got **2,137** uncached tokens. Then it spotted that adding the cached portion again gives **10,073**, exactly what the log showed.
 
-## When the other chat is on another computer
+Here's the trap. If a provider reports *uncached* input and cache reads in separate fields, adding them can be right. Check that both records refer to the same request, that the input field includes cache reads and that the log actually adds them again. We confirmed all three in the original investigation. This was a logging error. We did not measure billing.
 
-Our logging example stayed on one computer. Imagine instead that a bug only shows up on a Windows machine while you work on a Mac. The chat on the Mac can ask the chat on Windows to check the failing case and send back the result.
+## Run the numbers offline
 
-[ValoLink](https://getvalo.dev/guide/valolink?ref=gh) connects those two specific chats over the internet. With Valo Mail set up and both vaults unlocked, open **More → ValoLink** in one chat and choose **Create Link**. Enter the one-time code on the other machine. The messages are encrypted. Switching projects leaves the link attached to the two chats you paired.
+Save [cross-chat.test.mjs](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/cross-chat.test.mjs) and run it with Node.js 22 or later.
 
-ValoLink and running Claude and Codex in separate chats are included in Valo Free. Sending messages between them uses [Cross-Chat](https://getvalo.dev/guide/cross-chat?ref=gh), part of Valo Pro.
+```sh
+node --test cross-chat.test.mjs
+```
 
-[Read reports about concurrent sessions](https://getvalo.dev/proof?ref=gh#concurrentSessions) · [Compare workspaces](https://getvalo.dev/compare?ref=gh)
+The six checks use the numbers above and two counterexamples. Try changing the cached count for B by one token. The test that tied the excess to cache reads should now fail. The file needs no Valo installation, account, network connection or private log.
 
-Adapted from [Run Claude Code and Codex on the Same Project](https://getvalo.dev/blog/claude-code-and-codex-together?ref=gh), with a case from our own work.
+## What if the other chat is on another computer?
 
-[Download Valo free for Windows, macOS or Linux](https://getvalo.dev/download?ref=gh) · [See what’s included in Free and Pro](https://getvalo.dev/pricing?ref=gh)
+Say a test only fails on Windows and you're on a Mac. [ValoLink](https://getvalo.dev/guide/valolink?ref=gh) lets the chat on the Mac ask the Windows chat to run that test and send back the result. Messaging between the two paired chats is included in **Valo Free**.
+
+Set up Valo Mail and unlock the vault on both computers. In one chat, open **More → ValoLink → Create Link**. Share the one-time code privately with the other computer. In its chat, choose **More → ValoLink → Join with a code**, enter the code and choose **Connect**. The link stays with that pair of chats when you switch projects.
+
+[Run Claude Code and Codex on the same project](https://getvalo.dev/blog/claude-code-and-codex-together?ref=gh) · [See concurrent session reports](https://getvalo.dev/proof?ref=gh#concurrentSessions) · [Compare workspaces](https://getvalo.dev/compare?ref=gh)
+
+[Download Valo for Windows, macOS or Linux](https://getvalo.dev/download?ref=gh) · [See what’s included in Free and Pro](https://getvalo.dev/pricing?ref=gh)
