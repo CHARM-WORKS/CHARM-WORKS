@@ -43,4 +43,4 @@ These tests check the examples. To see what an assistant actually does, try a wa
 | [Can I keep a tool out of context and still approve its use?](tool-context.md) | Check whether the tool loads on demand or turns off. Then check its permission separately. |
 | [How much context does a fresh chat use?](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/starting-context.md) | Run `node codex-start.mjs --questions` to print four prompts. Keep any real session files private. |
 
-[Review an example with two assistants](https://github.com/CHARM-WORKS/CHARM-WORKS/tree/main/toolkit) · [Valo Assistant Guide](https://getvalo.dev/guide?ref=gh) · [Free and Pro features](https://getvalo.dev/pricing?ref=gh)
+[Review an example with two assistants](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/toolkit/README.md) · [Valo Assistant Guide](https://getvalo.dev/guide?ref=gh) · [Free and Pro features](https://getvalo.dev/pricing?ref=gh)

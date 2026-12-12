@@ -12,7 +12,7 @@
   <a href="https://getvalo.dev/features?ref=gh">Features</a> ·
   <a href="https://getvalo.dev/compare?ref=gh">Compare</a> ·
   <a href="https://getvalo.dev/proof?ref=gh">Proof</a> ·
-  <a href="https://github.com/CHARM-WORKS/CHARM-WORKS/tree/main/toolkit">Toolkit</a> ·
+  <a href="https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/toolkit/README.md">Toolkit</a> ·
   <a href="https://www.youtube.com/@Valo-AI">YouTube</a> ·
   <a href="https://discord.gg/BKrjVAmPDt">Discord</a>
 </p>
@@ -70,7 +70,7 @@ You’ll need your vault password and fresh sign-ins for services such as Claude
 
 ## How Valo works
 
-- [How Valo remembers why you made a decision](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/project-memory.md) — What happens to a delivery date when the address changes? [Try the one-file checkout](https://github.com/CHARM-WORKS/CHARM-WORKS/tree/main/guides/checkout).
+- [How Valo remembers why you made a decision](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/project-memory.md) — What happens to a delivery date when the address changes? [Try the one-file checkout](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/checkout/README.md).
 - [Context Trim keeps your exact words](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/context-trim.md) — What happens to “keep the first headline” after ten test runs?
 - [How we published to GitHub without putting a token in chat](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/keyguard.md) — Follow the credential through Keyguard.
 - [How two chats tracked down a 3,968-token discrepancy](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/cross-chat.md) — A real Cross-Chat exchange, plus how ValoLink connects two computers.
@@ -85,7 +85,7 @@ You’ll need your vault password and fresh sign-ins for services such as Claude
 ### Try the review agents we use to build Valo
 
 What happens if a log ends halfway through a request? Give our [local token checker](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/codex-start.mjs)
-to two assistants and compare what each one catches. The [Valo Toolkit](https://github.com/CHARM-WORKS/CHARM-WORKS/tree/main/toolkit)
+to two assistants and compare what each one catches. The [Valo Toolkit](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/toolkit/README.md)
 includes the exercise, five reusable review prompts and a code quality guide. You can use them in any project.
 
 ### At a glance
