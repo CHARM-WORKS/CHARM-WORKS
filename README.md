@@ -60,7 +60,7 @@ its password.
 
 ## How Valo works
 
-- [How Valo remembers why you made a decision](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/project-memory.md) — A delivery date, a change of address and a bug worth remembering.
+- [How Valo remembers why you made a decision](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/project-memory.md) — What happens to a delivery date when the address changes? [Try the one-file checkout](https://github.com/CHARM-WORKS/CHARM-WORKS/tree/main/guides/checkout).
 - [Context Trim keeps your exact words](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/context-trim.md) — What happens to “keep the first headline” after ten test runs?
 - [How we published to GitHub without putting a token in chat](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/keyguard.md) — Follow the credential through Keyguard.
 - [How two chats tracked down a 3,968-token discrepancy](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/cross-chat.md) — A real Cross-Chat exchange, plus how ValoLink connects two computers.
@@ -80,7 +80,7 @@ includes the exercise, five reusable review prompts and a code quality guide. Yo
 
 ### At a glance
 
-- **Works with:** Claude, Codex (included with your ChatGPT subscription), GLM, and local models through Ollama
+- **Works with** Claude, Codex with an eligible ChatGPT account, Gemini, Cursor, GLM and local models through Ollama
 - **Runs on:** macOS, Windows and Linux
 - **Price:** free to use, with an optional Pro plan and a free trial lasting two months, no card or email needed
 - **Your data:** Valo stores projects, chat history and the encrypted vault locally. When you use a hosted AI, it receives the [context for your request](https://getvalo.dev/privacy?ref=gh).
@@ -94,10 +94,10 @@ includes the exercise, five reusable review prompts and a code quality guide. Yo
   BM25 search together, and finds what grep and glob miss, measured 2× faster. Behind it: an Architecture Map, a Nerve Map of
   callers, callees and blast radius, Wiring for import cycles and forbidden crossings, and
   Pressure Points from the project's git history.
-- **Memory that lets you choose.** When your work touches something a past lesson is about,
-  Valo Memory<sup>Code</sup> hands you the page name, a summary and the condition under which it
-  matters. You decide whether to open it. Decisions the person approved arrive locked, so you
-  can tell intent from accident.
+- **Memory that lets you choose.** A matching action can bring up several project lessons.
+  Valo Memory<sup>Code</sup> offers the page names and when to read each one. You decide which
+  to open. The project Constitution keeps approved decisions in one place. See how
+  [Claude Code and Codex get guidance](https://getvalo.dev/blog/claude-code-memory?ref=gh).
 - **Tools that hand back what you can use.** Valo Browser and Screen Control return
   readable page content and named controls, with paging for deeper inspection. A message
   the person sends mid-task tells you what you were doing when they spoke.

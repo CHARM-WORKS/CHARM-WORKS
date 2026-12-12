@@ -4,7 +4,7 @@ Someone mentions a restaurant and suddenly you remember the whole evening. You d
 
 That was the idea behind [Valo Memory Code](https://getvalo.dev/guide/valo-memory-code?ref=gh). What would bring a project decision back to mind at the moment it could save you a mistake?
 
-## The button someone will eventually tidy up
+## The delivery date someone will eventually try to keep
 
 Imagine a checkout page with a curious rule. Changing the delivery address clears the delivery date. A new assistant sees the reset, decides it's annoying and offers to keep the date.
 
@@ -13,19 +13,21 @@ You remember the week you spent fixing orders that arrived a day late. The deliv
 Here's a memory worth keeping.
 
 > **Delivery dates depend on the address**<br>
-> Read this when changing address selection or delivery estimates. Skip it for changes to the wording or colour of the button.<br>
+> Read this when changing address selection or delivery estimates. Skip it for changes to printed labels.<br>
 > Two addresses can use different warehouses. Reusing the old estimate once let customers choose dates we couldn't meet.
 
 ## What the next assistant sees
 
-1. A file or action matches that memory. Valo offers the page's name, a short description with the conditions above, and its location.
-2. The assistant checks those conditions against the job. A change to the delivery calculation warrants reading the whole page. A change to the button colour can pass by.
+1. A supported action matches that memory. Valo offers the page's name, a short description with the conditions above, and its location.
+2. The assistant checks those conditions against the job. A change to the delivery calculation warrants reading the whole page. A change to the printed label can pass by.
+
+[Try a one-file checkout with two memory pages](checkout/README.md). In Valo 2.0.11, Claude Code’s native Read can offer both pages. Codex can get a different page for each small edit with `apply_patch`. Shell reads and `read_lines` alone won’t trigger this guidance.
 
 See [how to inspect the pages attached to a file](https://getvalo.dev/guide/valo-memory-code?ref=gh#what-the-person-sees).
 
 There's a second question here. Should checkout always clear the date, or could it keep the date if the new warehouse confirms it? The bug report alone can't answer that. You decide. The assistant drafts the rule, you approve the exact words, and the project's **Constitution** keeps the decision in one place.
 
-That distinction matters when the code itself is wrong. Otherwise the next assistant might faithfully preserve the bug.
+That distinction matters when the code itself is wrong. Otherwise the next assistant might faithfully preserve the bug. Valo can copy the approved wording into the pages and code that need it. [Chat history and settings](https://getvalo.dev/guide/data?ref=gh) stay separate.
 
 ## Try it on your project
 
