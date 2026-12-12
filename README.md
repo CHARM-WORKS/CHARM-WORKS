@@ -57,6 +57,10 @@ encrypted vault travel together. Copy the folder to another machine, point Valo 
 continue where you left off. Sign in to your AI providers again and unlock your vault with
 its password.
 
+### How much context does a new chat use?
+
+[How to start Claude Code or Codex with less context in Valo](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/starting-context.md) shows how to try Fresh and repeat our four tool searches. Each first request used fewer than 4,000 input tokens in our Codex test, including the question.
+
 ### At a glance
 
 - **Works with:** Claude, Codex (included with your ChatGPT subscription), GLM, and local models through Ollama
