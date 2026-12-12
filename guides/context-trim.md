@@ -24,10 +24,12 @@ Exchanges outside the selection stay in working context. You can scroll up to th
 
 The best time to do this is while the original messages are still in the assistant's working context. Once a provider has compacted earlier turns, Trim can't promise to reconstruct their exact contents from that summary.
 
-Context Trim is a Valo Pro feature. [The Assistant Guide](https://getvalo.dev/guide/trim-and-compact) explains how trimming works across providers.
+Context Trim is a Valo Pro feature. [The Assistant Guide](https://getvalo.dev/guide/trim-and-compact?ref=gh) explains how trimming works across providers.
 
 **Which problem are you solving?** If the chat starts heavy, try [Fresh](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/starting-context.md). If a decision needs to survive into another project session, see [Valo Memory Code](project-memory.md).
 
-[Read reports about full context windows](https://getvalo.dev/proof#contextManagement) · [Compare workspaces](https://getvalo.dev/compare)
+[Read reports about full context windows](https://getvalo.dev/proof?ref=gh#contextManagement) · [Compare workspaces](https://getvalo.dev/compare?ref=gh)
 
-Adapted from [Context Trim keeps your words in the room](https://getvalo.dev/blog/context-trim).
+Adapted from [Context Trim keeps your words in the room](https://getvalo.dev/blog/context-trim?ref=gh).
+
+[Download Valo free for Windows, macOS or Linux](https://getvalo.dev/download?ref=gh) · [See what’s included in Free and Pro](https://getvalo.dev/pricing?ref=gh)

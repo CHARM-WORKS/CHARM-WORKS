@@ -1,6 +1,6 @@
 # How to start Claude Code or Codex with less context in Valo
 
-What does your assistant read before you even say hello? In [Valo](https://getvalo.dev), you can change that before the first message. You can also choose which skills and tools to keep out of the way until you need them.
+What does your assistant read before you even say hello? In [Valo](https://getvalo.dev?ref=gh), you can change that before the first message. You can also choose which skills and tools to keep out of the way until you need them.
 
 Across four new Codex chats in Valo, the first request used **3,962 to 3,967 input tokens**, including the question. Each assistant found the right tool on its first search. Here’s how to try it yourself.
 
@@ -10,11 +10,11 @@ Across four new Codex chats in Valo, the first request used **3,962 to 3,967 inp
 2. Turn it on and select **Fresh**. This skips your global and project instructions too. If you want to keep both, choose **My rules** instead.
 3. Try the question below. Afterwards, turn the switch off in a new chat to restore **Default**. Valo remembers your choice for that project and provider.
 
-[See what each setup includes](https://getvalo.dev/guide/starting-context).
+[See what each setup includes](https://getvalo.dev/guide/starting-context?ref=gh).
 
 ## Keep a skill handy
 
-If you only use a skill once a month, hide it from routine context. Mention it by name when you want it. For tools, check the [Tools panel](https://getvalo.dev/guide/tools). **Loaded when needed** means the assistant can still request the tool. **Off** means it cannot. The controls depend on the provider. For example, Valo lists Codex’s built-in tools for inspection only.
+With Valo Pro, if you only use a skill once a month, hide it from routine context. Mention it by name when you want it. For tools, check the [Tools panel](https://getvalo.dev/guide/tools?ref=gh). **Loaded when needed** means the assistant can still request the tool. **Off** means it cannot. The controls depend on the provider. For example, Valo lists Codex’s built-in tools for inspection only.
 
 ## Can the assistant still find the right tool?
 
@@ -44,3 +44,5 @@ For a repeat run, keep the instructions starting with “Which single capability
 For each Codex session, we read the first token_count event with usage data and took info.last_token_usage.input_tokens. That includes cached input once and excludes the assistant’s reply. Later requests include search results and can be much larger. Your project, tools, model and build can all change the count. These measurements cover Codex on one setup. We haven’t measured a savings percentage against Default.
 
 On build 84e8efd46, the right tool appeared in the first search for all four questions. Two earlier runs each got three first hits out of four. All three runs eventually found every tool. We checked the reported searches against the catalog. The assistants sometimes searched differently, so these few trials cannot tell us why the results changed. We only tested finding the tools. We didn’t ask the assistants to run them.
+
+[Download Valo free for Windows, macOS or Linux](https://getvalo.dev/download?ref=gh) · [See what’s included in Free and Pro](https://getvalo.dev/pricing?ref=gh)

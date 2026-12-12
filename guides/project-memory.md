@@ -1,8 +1,8 @@
-# How Valo remembers why you made a decision
+# How Valo helps Claude Code and Codex remember project decisions
 
 Someone mentions a restaurant and suddenly you remember the whole evening. You didn't spend the last six months rehearsing what you ordered.
 
-That was the idea behind [Valo Memory Code](https://getvalo.dev/guide/valo-memory-code). What would bring a project decision back to mind at the moment it could save you a mistake?
+That was the idea behind [Valo Memory Code](https://getvalo.dev/guide/valo-memory-code?ref=gh). What would bring a project decision back to mind at the moment it could save you a mistake?
 
 ## The button someone will eventually tidy up
 
@@ -21,7 +21,7 @@ Here's a memory worth keeping.
 1. A file or action matches that memory. Valo offers the page's name, a short description with the conditions above, and its location.
 2. The assistant checks those conditions against the job. A change to the delivery calculation warrants reading the whole page. A change to the button colour can pass by.
 
-You can inspect which pages are attached to a file in **Project info → Valo Memory** above the Map.
+See [how to inspect the pages attached to a file](https://getvalo.dev/guide/valo-memory-code?ref=gh#what-the-person-sees).
 
 There's a second question here. Should checkout always clear the date, or could it keep the date if the new warehouse confirms it? The bug report alone can't answer that. You decide. The assistant drafts the rule, you approve the exact words, and the project's **Constitution** keeps the decision in one place.
 
@@ -33,6 +33,8 @@ That distinction matters when the code itself is wrong. Otherwise the next assis
 
 Memory Code and the Constitution are part of Valo's free core. For a long conversation you're still in, see [Context Trim](context-trim.md).
 
-[Read public reports about forgotten decisions](https://getvalo.dev/proof#memory) · [Compare workspaces](https://getvalo.dev/compare)
+[Read public reports about forgotten decisions](https://getvalo.dev/proof?ref=gh#memory) · [Compare workspaces](https://getvalo.dev/compare?ref=gh)
 
-Adapted from our essays [I Built Valo Memory to Work Like a Human Brain](https://getvalo.dev/blog/active-memory) and [I Wrote a Constitution So I'd Never Repeat Myself to AI Again](https://getvalo.dev/blog/ai-constitution).
+Adapted from our essays [I Built Valo Memory to Work Like a Human Brain](https://getvalo.dev/blog/active-memory?ref=gh) and [I Wrote a Constitution So I'd Never Repeat Myself to AI Again](https://getvalo.dev/blog/ai-constitution?ref=gh).
+
+[Download Valo free for Windows, macOS or Linux](https://getvalo.dev/download?ref=gh) · [See what’s included in Free and Pro](https://getvalo.dev/pricing?ref=gh)

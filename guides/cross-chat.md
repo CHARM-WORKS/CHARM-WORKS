@@ -12,7 +12,7 @@ The chat writing the guide used **Cross-Chat** to send the logging chat the two 
 
 > Codex says 3,968 of the 6,105 input tokens came from cache. Is the log adding them a second time?
 
-It was. The two providers accounted for cache reads differently. The logging code had treated the cached portion as additional input.
+It was. Claude reports cached reads separately. Codex includes them in the input count. The logging code had added them again for Codex.
 
 | What the log counted | Tokens |
 | --- | ---: |
@@ -20,7 +20,7 @@ It was. The two providers accounted for cache reads differently. The logging cod
 | Cached portion added again | 3,968 |
 | Incorrect logged total | 10,073 |
 
-The logging chat corrected the calculation and reported passing tests. The fix was in source when we wrote this. We hadn't verified it in a released build. The discrepancy was in the log. We measured what the log displayed. We did not test billing.
+The logging chat corrected the calculation and reported passing tests. The discrepancy was in the log. We measured what the log displayed. We did not test billing.
 
 The guide used the provider's **first** request, which had 3,962 input tokens in this trial. The larger numbers above came from the **last** request, after the assistant had looked up a tool.
 
@@ -36,10 +36,12 @@ Cross-Chat can reach a chat in another project. The sender can keep working and 
 
 Our logging example stayed on one computer. Imagine instead that a bug only shows up on a Windows machine while you work on a Mac. The chat on the Mac can ask the chat on Windows to check the failing case and send back the result.
 
-[ValoLink](https://getvalo.dev/guide/valolink) connects those two specific chats over the internet. With Valo Mail set up and both vaults unlocked, open **More → ValoLink** in one chat and choose **Create Link**. Enter the one-time code on the other machine. The messages are encrypted. Switching projects leaves the link attached to the two chats you paired.
+[ValoLink](https://getvalo.dev/guide/valolink?ref=gh) connects those two specific chats over the internet. With Valo Mail set up and both vaults unlocked, open **More → ValoLink** in one chat and choose **Create Link**. Enter the one-time code on the other machine. The messages are encrypted. Switching projects leaves the link attached to the two chats you paired.
 
-ValoLink and running Claude and Codex in separate chats are included in Valo Free. Sending messages between them uses [Cross-Chat](https://getvalo.dev/guide/cross-chat), part of Valo Pro.
+ValoLink and running Claude and Codex in separate chats are included in Valo Free. Sending messages between them uses [Cross-Chat](https://getvalo.dev/guide/cross-chat?ref=gh), part of Valo Pro.
 
-[Read reports about concurrent sessions](https://getvalo.dev/proof#concurrentSessions) · [Compare workspaces](https://getvalo.dev/compare)
+[Read reports about concurrent sessions](https://getvalo.dev/proof?ref=gh#concurrentSessions) · [Compare workspaces](https://getvalo.dev/compare?ref=gh)
 
-Adapted from [Run Claude Code and Codex on the Same Project](https://getvalo.dev/blog/claude-code-and-codex-together), with a case from our own work.
+Adapted from [Run Claude Code and Codex on the Same Project](https://getvalo.dev/blog/claude-code-and-codex-together?ref=gh), with a case from our own work.
+
+[Download Valo free for Windows, macOS or Linux](https://getvalo.dev/download?ref=gh) · [See what’s included in Free and Pro](https://getvalo.dev/pricing?ref=gh)

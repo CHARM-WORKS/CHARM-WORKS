@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://getvalo.dev">
+  <a href="https://getvalo.dev?ref=gh">
     <img src="https://getvalo.dev/og-image.png" alt="Valo — The Workspace for AI" width="720">
   </a>
 </p>
@@ -7,11 +7,11 @@
 <h3 align="center">Valo — The Workspace for AI</h3>
 
 <p align="center">
-  <a href="https://getvalo.dev">Website</a> ·
-  <a href="https://getvalo.dev/download">Download</a> ·
-  <a href="https://getvalo.dev/features">Features</a> ·
-  <a href="https://getvalo.dev/compare">Compare</a> ·
-  <a href="https://getvalo.dev/proof">Proof</a> ·
+  <a href="https://getvalo.dev?ref=gh">Website</a> ·
+  <a href="https://getvalo.dev/download?ref=gh">Download free</a> ·
+  <a href="https://getvalo.dev/features?ref=gh">Features</a> ·
+  <a href="https://getvalo.dev/compare?ref=gh">Compare</a> ·
+  <a href="https://getvalo.dev/proof?ref=gh">Proof</a> ·
   <a href="https://www.youtube.com/@Valo-AI">YouTube</a> ·
   <a href="https://discord.gg/BKrjVAmPDt">Discord</a>
 </p>
@@ -20,7 +20,7 @@
 
 **Valo** is a desktop app that runs on your Claude, ChatGPT or GLM subscription, or on local
 models through Ollama. It is built around
-[one idea](https://getvalo.dev/philosophy): the AI is a partner, not a tool, and it does its
+[one idea](https://getvalo.dev/philosophy?ref=gh): the AI is a partner, not a tool, and it does its
 best work in an environment made for it.
 
 ### You never need to learn how it works
@@ -65,7 +65,7 @@ its password.
 - [How two chats tracked down a 3,968-token discrepancy](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/cross-chat.md) — A real Cross-Chat exchange, plus how ValoLink connects two computers.
 - [Can I hide a tool and still make my AI ask before using it?](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/tool-context.md) — Choose what loads and what needs your approval.
 
-[Read the original issue reports behind Valo’s features](https://getvalo.dev/proof) · [Compare AI workspaces](https://getvalo.dev/compare)
+[Read the original issue reports behind Valo’s features](https://getvalo.dev/proof?ref=gh) · [Compare AI workspaces](https://getvalo.dev/compare?ref=gh)
 
 ### How much context does a new chat use?
 
@@ -78,7 +78,7 @@ its password.
 - **Price:** free to use, with an optional Pro plan and a free trial lasting two months, no card or email needed
 - **Your data:** projects, chats and secrets stay on your machine
 - **Receipts:** every claim about other apps is linked to its public record on the
-  [proof page](https://getvalo.dev/proof) and the [comparison](https://getvalo.dev/compare)
+  [proof page](https://getvalo.dev/proof?ref=gh) and the [comparison](https://getvalo.dev/compare?ref=gh)
 
 ## For the assistant
 
