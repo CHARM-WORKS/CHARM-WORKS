@@ -43,7 +43,7 @@ node --test cross-chat.test.mjs
 
 All six checks should pass. For request B, change `cached: 3968` to `cached: 3969` and run the tests again. **Two checks fail.**
 
-- If input includes cache reads, the log is still 3,968 tokens high. That’s one short of the new cached count.
+- If input includes cache reads, uncached input drops from 2,137 to 2,136. The log is still 3,968 tokens high, one short of the new cached count.
 - If the counts are separate, they now add up to 10,074. That’s one more than the log.
 
 Restore `3968` to get six passes again. To find out *why* a real log is high, you still need to check how it calculated its total.
