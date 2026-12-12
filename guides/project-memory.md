@@ -29,6 +29,37 @@ There's a second question here. Should checkout always clear the date, or could 
 
 That distinction matters when the code itself is wrong. Otherwise the next assistant might faithfully preserve the bug. Valo can copy the approved wording into the pages and code that need it. [Chat history and settings](https://getvalo.dev/guide/data?ref=gh) stay separate.
 
+## Find the lesson without a filename
+
+A parcel arrived without a gate number. You remember the incident. You have no idea where someone wrote down the cause.
+
+We tried that question in [Valo Search](https://getvalo.dev/guide/search?ref=gh). We picked the note that should answer each question before running it. For each search we asked for the first five **Docs** results in a project containing the [checkout example](checkout/README.md) alongside our other work.
+
+| What we asked | Note we wanted | Where it appeared |
+| --- | --- | --- |
+| Why does changing the shipping address wipe out the promised arrival day? | Delivery date | 1st |
+| Why was the gate number missing from the parcel? | Printed label | Outside the first five |
+| Can we keep Friday if the customer moves to South Pier? | Delivery date | 2nd |
+| What goes wrong if a customer pastes a street address on two lines? | Printed label | 5th |
+
+We shortened the missed question to **gate number**. This time the note came first. Read [Printed label](checkout/docs/concepts/printed-label.md). The printer treats a line break as the start of another sticker. The number printed on the second sticker. Only the first went on the parcel.
+
+[Delivery date](checkout/docs/concepts/delivery-date.md) explains a different failure in the same file. South Pier ships from a warehouse that can deliver on Monday. The old address qualified for Friday.
+
+### Try your own search
+
+1. [Download the six practice files](https://getvalo.dev/experiments/checkout.zip), extract them and open just the **checkout** folder in Valo.
+2. Open **Map** and index the sample. [Project indexing](https://getvalo.dev/guide/indexing?ref=gh) requires Pro and can send project code to your connected provider for summaries. The sample contains only fictional orders.
+3. In a fresh chat, try the prompt below. Change only the question on your next attempt.
+
+> Use Valo Search in this project only. Search Docs with the exact query “Why was the gate number missing from the parcel?” Show the first five results in order, or all of them if fewer. Include any warning about old or incomplete results. Leave the files alone.
+
+Check the query in the tool call. Then try **gate number** and compare which note comes first. Open the note and check the cause. A high rank alone doesn’t answer the question.
+
+We ran this on Windows on December 12, 2026, using a Valo development build with keyword and meaning search available. We also repeated the four questions in reverse order with a larger result list. The same three questions found the intended note in the first five. The exact ranks farther down varied. Keep the list size fixed when comparing prompts.
+
+The download contains just four Markdown files. Expect a different order in a different project. This exercise tests finding the reason. Opening a matching file can also bring back a lesson through Memory Code without a search.
+
 ## Try it on your project
 
 > Find one decision I've had to explain twice. Draft a short memory with an example of when to read it and when to skip it. Show me the wording and where it would appear before saving anything.
