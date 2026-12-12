@@ -45,9 +45,33 @@ The six checks use the numbers above and two counterexamples. Try changing the c
 
 ## What if the other chat is on another computer?
 
-Say a test only fails on Windows and you're on a Mac. [ValoLink](https://getvalo.dev/guide/valolink?ref=gh) lets the chat on the Mac ask the Windows chat to run that test and send back the result. Messaging between the two paired chats is included in **Valo Free**.
+We ran into this while checking the two [Valo 2.0.11](https://getvalo.dev/releases?ref=gh#v2-0-11) disk images for Mac. The Windows chat had a SHA-512 value for each ZIP in the update feeds. The people visiting the download page get DMGs. The Windows chat asked the Mac release chat for the final DMG hashes over [ValoLink](https://getvalo.dev/guide/valolink?ref=gh).
 
-Set up Valo Mail and unlock the vault on both computers. In one chat, open **More → ValoLink → Create Link**. Share the one-time code privately with the other computer. In its chat, choose **More → ValoLink → Join with a code**, enter the code and choose **Connect**. The link stays with that pair of chats when you switch projects.
+The first reply changed the test. The Mac had the release logs and file sizes, but the original DMGs were gone.
+
+**Did the Windows download match the file macOS accepted?**
+
+1. The Mac fetched each DMG from the fallback host, checked its Developer ID team, validated the attached notarization ticket and ran Gatekeeper’s disk image assessment.
+2. Windows read the files from the main download host. When a transfer stopped, it retried in byte ranges, checking the ETag and offsets before hashing the bytes in order.
+3. The Mac sent its results back through the link. We compared each file by name. Both sizes matched the release logs. Both SHA-256 and SHA-512 matched across hosts for each architecture.
+
+Neither chat opened or installed the app. The Apple Silicon image was 285,121,826 bytes. The Intel image was 296,899,809 bytes.
+
+<details>
+<summary>Full SHA-512 checksums for the two Valo 2.0.11 disk images</summary>
+
+```text
+df3c7d51033d186cae30e02c8bcd2755117571fcf43a7f8cbf09cf84b8f8ac7dd545731caf8f008c6d8b47836c054177d13739f42c5d7cf2b21f9763eb2d7d70  Valo-2.0.11-arm64.dmg
+cce245d0cb23738bd0481e38023a7fe08fb37cc7c663f0faae552b11e43708e6df02afce5ca5c6ce33194430e400b698b97ebebef5699050d90a80f9c0177610  Valo-2.0.11-x64.dmg
+```
+
+On a Mac, open Terminal in the folder containing your download and run `shasum -a 512` followed by the filename. Compare all 128 characters for that exact file. For other versions, look under [Installation help → Verify download](https://getvalo.dev/download?ref=gh) for your installer.
+
+</details>
+
+**Wait for the actual reply.** Both results came back. Later, we couldn’t send a follow-up question. Even when a relay accepts a message, you still need the other chat’s reply to know what it did.
+
+Messaging between two linked chats is included in **Valo Free**. We used a contact already approved on both computers. To pair with a code, set up Valo Mail and unlock the vault on both. Choose **More → ValoLink → Create Link** in one chat. Share the one-time code privately, then choose **Join with a code** and **Connect** in the other.
 
 [Run Claude Code and Codex on the same project](https://getvalo.dev/blog/claude-code-and-codex-together?ref=gh) · [See concurrent session reports](https://getvalo.dev/proof?ref=gh#concurrentSessions) · [Compare workspaces](https://getvalo.dev/compare?ref=gh)
 
