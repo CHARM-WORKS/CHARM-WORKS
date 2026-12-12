@@ -19,21 +19,20 @@
 
 ---
 
-**Valo is the workspace for AI.** Open a project and choose Claude Code, Codex or another
-assistant for each chat. They can work on the same files, look up a decision you made
-last week and check the result in your browser. [Why we built Valo](https://getvalo.dev/blog/philosophy?ref=gh)
+**Valo is the Workspace for AI.** Open a project and choose an assistant for each chat.
+Claude Code and Codex can work on the same files, look up a decision you made
+last week and check the result in your browser. You can also [run a local model with Ollama](https://getvalo.dev/guide/settings-model?ref=gh#local).
+[Why we built Valo](https://getvalo.dev/blog/philosophy?ref=gh)
 
-[Try three examples offline](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/README.md).
+[Try the examples offline](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/README.md).
 Why did Claude need a second search after the first one returned 40 tools?
 
-### You never need to learn how it works
+### Ask your assistant about Valo
 
-Ask how to do anything in Valo and the assistant answers about this app, in your words. It
-always has an up-to-date guide to every part of it, so you never go looking for a manual.
-
-Want something fixed, or wish Valo did something new? Say so in the chat. The assistant writes
-it up, you read it, and it goes straight to the people who build Valo, only if you choose to
-send it. Nothing is collected behind your back.
+Your assistant can look up a setting in the [Valo guide](https://getvalo.dev/guide?ref=gh).
+If Valo freezes, tell it what happened when you get back to the chat. It can check the public
+Board for a workaround, look at the logs and draft a report. [Try a prompt that stops for review](https://getvalo.dev/faq?ref=gh#report-a-problem)
+and [see who gets the report](https://getvalo.dev/faq?ref=gh#who-sees-a-report).
 
 Have a big job? The assistant opens helper chats beside yours, gives each one a clear task, keeps
 an eye on them and tidies up when they finish. You stay in one conversation, and follow the
@@ -51,8 +50,8 @@ The assistant asks Keyguard for a password by name. The site you sign into gets 
 It stays out of the chat. [Try approving a Firefox password fill on Windows](https://getvalo.dev/blog/claude-code-firefox-login?ref=gh).
 
 Pause lets the assistant finish its step and wait. Guards check commands, installations
-and file changes before they run. If a provider session breaks, Valo can recover the
-conversation from your local chat history.
+and file changes before they run. Valo keeps its own history for chats you start in it.
+[Find a missing Claude Code chat](https://getvalo.dev/blog/fix-broken-claude-code-session?ref=gh).
 
 ### Working on two computers
 
@@ -70,6 +69,7 @@ You’ll need your vault password and fresh sign-ins for services such as Claude
 
 ## How Valo works
 
+- [Keep both copies of a line when AI sorts a list](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/packing-list/README.md) — Why could every item survive and still end up in the wrong case?
 - [How Valo remembers why you made a decision](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/project-memory.md) — What happens to a delivery date when the address changes? [Try the one-file checkout](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/checkout/README.md).
 - [Context Trim keeps your exact words](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/context-trim.md) — What happens to “keep the first headline” after ten test runs?
 - [How we published to GitHub without putting a token in chat](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/keyguard.md) — Follow the credential through Keyguard.

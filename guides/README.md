@@ -2,7 +2,7 @@
 
 Claude’s first search returned 40 tools. The one it used was missing. What did the second search find?
 
-You can replay the search, check the math behind a Codex log and test a tiny checkout here. These examples come from building [Valo — The Workspace for AI](https://getvalo.dev/?ref=gh). They run offline. You don’t need Valo, an AI account or access to anyone’s chats.
+You can replay the search, check a Codex log, test a tiny checkout and see how two identical lines can hide a mistake. These examples come from building [Valo — The Workspace for AI](https://getvalo.dev/?ref=gh). They run offline. You don’t need Valo, an AI account or access to anyone’s chats.
 
 ## Replay the two searches
 
@@ -16,16 +16,17 @@ Look at `containsCalledTool` in the two results. It changes from `false` to `tru
 
 The demo reconstructs one reply with invented tool names. [See the original counts](tool-context.md#claude-found-40-tools-and-missed-the-one-it-called) and why they can’t tell us how many tokens a different search would have saved.
 
-## Run all three examples
+## Run all the examples
 
-From the same folder, run the tests. All 18 passed on Windows with Node.js 20.20.2, 22.24.0 and 24.17.0.
+From the same folder, run the tests. They use Node’s built-in modules and the sample files in this repository.
 
 ```sh
-node --test checkout/checkout.test.mjs cross-chat.test.mjs tool-search.test.mjs
+node --test checkout/checkout.test.mjs cross-chat.test.mjs packing-list/packing-list.test.mjs tool-search.test.mjs
 ```
 
 | Test | What to watch for |
 | --- | --- |
+| [Packing list](packing-list/README.md) | Using line 3 twice instead of line 6 would produce exactly the same file. What catches it? |
 | [Checkout](checkout/checkout.test.mjs) | Changing the address clears the old delivery date. Printing the label keeps the gate number on the same line. |
 | [Codex log](cross-chat.test.mjs) | One request used 6,105 input tokens. Counting cached tokens twice made the log say 10,073. |
 | [Tool search](tool-search.test.mjs) | The script keeps two replies separate and skips incomplete searches. |
