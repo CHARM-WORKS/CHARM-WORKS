@@ -8,7 +8,7 @@ Imagine a summary that says “The user chose the second design.” Which headli
 
 ## Try it in a disposable chat
 
-Use a fresh Codex chat in Valo with Context Trim available. Send one message at a time. Leave the project files alone. A tiny chat makes the result easy to inspect, though it may cost more tokens to trim than you save.
+Use a new Codex chat in Valo with Context Trim available. You can start the skill from **Context → Trim**. For this test, let Codex start it in step 3. Send one message at a time. Leave the project files alone. A tiny chat makes the result easy to inspect, though it may cost more tokens to trim than you save.
 
 **1. Give Codex a decision.** The label it invents belongs only to its reply. Write it down outside the chat.
 
@@ -53,6 +53,6 @@ After ten test runs, keep the unresolved failure in context and trim the finishe
 
 Trim can preserve wording still available to the assistant. It can’t recover exact text lost to an earlier compaction. [Context Trim](https://getvalo.dev/blog/context-trim?ref=gh) is part of [Valo Pro](https://getvalo.dev/pricing?ref=gh). Local Ollama chats offer Compact. See the [Assistant Guide](https://getvalo.dev/guide/trim-and-compact?ref=gh) for the controls.
 
-If a chat starts heavy, [measure its first request](starting-context.md). If a decision needs to reach a different chat, [try Valo Memory Code](project-memory.md).
+If a chat starts heavy, [measure its first request](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/starting-context.md). If a decision needs to reach a different chat, [try Valo Memory Code](project-memory.md).
 
 [Read the original context-limit reports](https://getvalo.dev/proof?ref=gh#contextManagement) · [Compare workspaces](https://getvalo.dev/compare?ref=gh) · [Download Valo](https://getvalo.dev/download?ref=gh)
