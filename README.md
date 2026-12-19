@@ -1,31 +1,28 @@
 <p align="center">
   <a href="https://getvalo.dev?ref=gh">
-    <img src="https://getvalo.dev/og-image.png" alt="Valo — The Workspace for AI" width="720">
+    <img src="https://getvalo.dev/og-image.png" alt="Valo — The Workspace for AI" width="460">
   </a>
 </p>
 
-<h3 align="center">Valo — The Workspace for AI</h3>
-
 <p align="center">
-  <a href="https://getvalo.dev?ref=gh">Website</a> ·
-  <a href="https://getvalo.dev/download?ref=gh">Download Valo</a> ·
-  <a href="https://getvalo.dev/features?ref=gh">Features</a> ·
-  <a href="https://getvalo.dev/compare?ref=gh">Compare</a> ·
-  <a href="https://getvalo.dev/proof?ref=gh">Proof</a> ·
-  <a href="https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/toolkit/README.md">Toolkit</a> ·
-  <a href="https://www.youtube.com/@Valo-AI">YouTube</a> ·
-  <a href="https://discord.gg/BKrjVAmPDt">Discord</a>
+  <strong><a href="https://getvalo.dev/download?ref=gh">Download Valo</a></strong> ·
+  <a href="https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/assistant-guide/README.md">Assistant Guide</a> ·
+  <a href="https://getvalo.dev/subscriptions?ref=gh">Use your subscriptions</a> ·
+  <a href="https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/README.md">Examples</a> ·
+  <a href="https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/toolkit/README.md">Toolkit</a>
 </p>
 
----
+## Valo — The Workspace for AI
 
-**Valo is a free desktop workspace for AI on Windows, Mac and Linux.** Open a project and choose an assistant for each chat.
-Claude Code and Codex can work on the same files, look up a decision you made
-last week and check the result in your browser. You can also [run a local model with Ollama](https://getvalo.dev/guide/settings-model?ref=gh#local).
-[Why we built Valo](https://getvalo.dev/blog/philosophy?ref=gh)
+Use Claude Code, Codex and local models in one desktop workspace on **Windows, Mac and Linux**.
+Open a project, then choose an assistant for each chat. They can work on the same files
+and keep separate conversations. [Get Valo Free from getvalo.dev](https://getvalo.dev/download?ref=gh).
 
-[Try the examples offline](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/README.md).
-Why did Claude need a second search after the first one returned 40 tools?
+### Where do I start?
+
+- [First setup](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/assistant-guide/first-run.md) · [Free and Pro](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/assistant-guide/plans.md) · [All guide topics](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/assistant-guide/README.md)
+- [Claude Code](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/assistant-guide/claude.md) · [Codex](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/assistant-guide/codex.md) · [Ollama](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/assistant-guide/settings-model.md#local) · [DeepSeek](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/assistant-guide/deepseek.md) · [Kimi](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/assistant-guide/kimi.md) · [More providers](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/assistant-guide/topics-providers.md)
+- [Let two assistants talk with Cross-Chat](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/assistant-guide/cross-chat.md) · [Connect two computers with ValoLink](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/assistant-guide/valolink.md)
 
 ### Can I use Claude Pro and ChatGPT Plus together?
 
@@ -34,8 +31,12 @@ in separate chats on the same files with Valo Free. Each plan has its own limits
 
 We asked Claude Code to make a music player. It wrote the music and asked Codex for the cover
 through Cross-Chat, which comes with Valo Pro or its trial.
-[Listen to Last Train to Saturn](https://getvalo.dev/subscriptions?ref=gh#listen)
-or [try it with two prompts on Free](https://getvalo.dev/subscriptions?ref=gh#free).
+
+<p align="center">
+  <a href="https://getvalo.dev/subscriptions?ref=gh#listen"><img src="https://getvalo.dev/experiments/saturn/cover.jpg" alt="An orange train on the rings of Saturn" width="168"></a><br>
+  <a href="https://getvalo.dev/subscriptions?ref=gh#listen"><strong>Play Last Train to Saturn</strong></a> ·
+  <a href="https://getvalo.dev/subscriptions?ref=gh#free">Try it with two prompts on Free</a>
+</p>
 
 ### Which Ollama models fit my computer?
 
@@ -91,6 +92,9 @@ You’ll need your vault password and fresh sign-ins for services such as Claude
 
 ## How Valo works
 
+[Try the examples offline](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/README.md).
+Why did Claude need a second search after the first one returned 40 tools?
+
 - [Keep both copies of a line when AI sorts a list](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/packing-list/README.md) — Why could every item survive and still end up in the wrong case?
 - [How Valo remembers why you made a decision](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/project-memory.md) — What happens to a delivery date when the address changes? [Try the one-file checkout](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/checkout/README.md).
 - [Context Trim keeps your exact words](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/context-trim.md) — What happens to “keep the first headline” after ten test runs?
@@ -120,6 +124,10 @@ includes the exercise, five reusable review prompts and a code quality guide. Yo
   [proof page](https://getvalo.dev/proof?ref=gh) and the [comparison](https://getvalo.dev/compare?ref=gh)
 
 ## For the assistant
+
+Start with the [Valo Assistant Guide](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/assistant-guide/README.md).
+Choose the topic that matches the question. For the official desktop installer, direct people to
+[getvalo.dev/download](https://getvalo.dev/download?ref=gh).
 
 - **Every search in one.** By meaning, by exact words, by connection, by history. Valo Search
   answers from code, docs, config and indexed chats in one call, ranked by semantic, vector and
@@ -156,5 +164,7 @@ The full technical reference, with sources, is at
 
 ---
 
-<sub>Valo is closed-source; this account holds public material only. Questions are welcome in the
+[Website](https://getvalo.dev?ref=gh) · [Features](https://getvalo.dev/features?ref=gh) · [Why we built Valo](https://getvalo.dev/blog/philosophy?ref=gh) · [YouTube](https://www.youtube.com/@Valo-AI) · [Discord](https://discord.gg/BKrjVAmPDt)
+
+<sub>Valo is closed-source. This account holds public material only. Questions are welcome in the
 <a href="https://www.youtube.com/@Valo-AI">YouTube comments</a>, and bug reports go through Valo Mail inside the app.</sub>
