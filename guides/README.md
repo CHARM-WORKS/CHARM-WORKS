@@ -1,8 +1,12 @@
-# Valo guides for Claude Code and Codex
+# Valo guides for Claude Code, Codex and Ollama
 
 Claude’s first search returned 40 tools. The one it used was missing. What did the second search find?
 
 You can replay the search, check a Codex log, test a tiny checkout and see how two identical lines can hide a mistake. These examples come from building [Valo — The Workspace for AI](https://getvalo.dev/?ref=gh). They run offline. You don’t need Valo, an AI account or access to anyone’s chats.
+
+## Did DeepSeek R1 fit on the GPU?
+
+The card had 641 MiB free. [Check the Ollama readings](ollama/README.md) and see where the model actually ran. You can check all 25 readings in a spreadsheet or [try the memory calculator](https://getvalo.dev/blog/ollama-vram-calculator?ref=gh) for your computer.
 
 ## Replay the two searches
 
