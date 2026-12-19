@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://getvalo.dev?ref=gh">Website</a> ·
-  <a href="https://getvalo.dev/download?ref=gh">Download free</a> ·
+  <a href="https://getvalo.dev/download?ref=gh">Download Valo</a> ·
   <a href="https://getvalo.dev/features?ref=gh">Features</a> ·
   <a href="https://getvalo.dev/compare?ref=gh">Compare</a> ·
   <a href="https://getvalo.dev/proof?ref=gh">Proof</a> ·
@@ -19,13 +19,25 @@
 
 ---
 
-**Valo is the Workspace for AI.** Open a project and choose an assistant for each chat.
+**Valo is a free desktop workspace for AI on Windows, Mac and Linux.** Open a project and choose an assistant for each chat.
 Claude Code and Codex can work on the same files, look up a decision you made
 last week and check the result in your browser. You can also [run a local model with Ollama](https://getvalo.dev/guide/settings-model?ref=gh#local).
 [Why we built Valo](https://getvalo.dev/blog/philosophy?ref=gh)
 
 [Try the examples offline](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/README.md).
 Why did Claude need a second search after the first one returned 40 tools?
+
+### Which Ollama models fit my computer?
+
+On an 8 GB graphics card, DeepSeek R1 8B fits our estimated memory budget at 4K context and goes over at 8K.
+[Try your own memory size](https://getvalo.dev/blog/ollama-vram-calculator?ref=gh) or
+[check all 25 readings](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/ollama/README.md)
+from the 11 GB card we tested. You can use a downloaded model alongside Claude Code or Codex in Valo.
+
+DeepSeek R1 runs locally without an API key. For hosted models,
+[check which connections your version supports](https://getvalo.dev/features?ref=gh#providers)
+before buying credit. The [provider guide](https://getvalo.dev/blog/deepseek-kimi-claude-code-codex?ref=gh)
+explains how a Kimi Code membership differs from paying by the token.
 
 ### Ask your assistant about Valo
 
