@@ -78,7 +78,7 @@ On a Mac, open Terminal in the folder containing your download and run `shasum -
 
 **Wait for the actual reply.** Both results came back. Later, we couldn’t send a follow-up question. Even when a relay accepts a message, you still need the other chat’s reply to know what it did.
 
-Messaging between two linked chats is included in **Valo Free**. We used a contact already approved on both computers. To pair with a code, set up Valo Mail and unlock the vault on both. Choose **More → ValoLink → Create Link** in one chat. Share the one-time code privately, then choose **Join with a code** and **Connect** in the other.
+Each computer needs **Valo Pro or an active Pro trial** for ValoLink. We used a contact already approved on both computers. To pair with a code, set up Valo Mail and unlock the vault on both. Choose **More → ValoLink → Create Link** in one chat. Share the one-time code privately, then choose **Join with a code** and **Connect** in the other.
 
 Pairing connects two chats. Each keeps its [own permissions](https://getvalo.dev/guide/permissions?ref=gh#keeping-the-assistant-out-of-private-folders). Check those on each computer before you ask the other chat to open a file.
 
