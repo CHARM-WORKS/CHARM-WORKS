@@ -4,6 +4,15 @@ Claude’s first search returned 40 tools. The one it used was missing. What did
 
 You can replay the search, check a Codex log, test a tiny checkout and see how two identical lines can hide a mistake. These examples come from building [Valo — The Workspace for AI](https://getvalo.dev/?ref=gh). They run offline. You don’t need Valo, an AI account or access to anyone’s chats.
 
+## What can the next chat pick up?
+
+Claude wrote the music for [Last Train to Saturn](https://getvalo.dev/subscriptions?ref=gh#listen).
+Codex drew the cover. Imagine that the music and `cover.png` are in your folder, but the player is missing.
+How would you tell another chat where to start?
+
+Fill in [NEXT.md](NEXT.md) with the goal, the files, what you checked and what to do next.
+Keep private details out. You can use the note if [one subscription hits its limit](https://getvalo.dev/subscriptions?ref=gh#limits).
+
 ## Did DeepSeek R1 fit on the GPU?
 
 The card had 641 MiB free. [Check the Ollama readings](ollama/README.md) and see where the model actually ran. You can check all 25 readings in a spreadsheet or [try the memory calculator](https://getvalo.dev/blog/ollama-vram-calculator?ref=gh) for your computer.
