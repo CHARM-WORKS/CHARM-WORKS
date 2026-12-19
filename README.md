@@ -27,6 +27,16 @@ last week and check the result in your browser. You can also [run a local model 
 [Try the examples offline](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/README.md).
 Why did Claude need a second search after the first one returned 40 tools?
 
+### Can I use Claude Pro and ChatGPT Plus together?
+
+Yes. [Connect both accounts](https://getvalo.dev/subscriptions?ref=gh) and use Claude Code and Codex
+in separate chats on the same files with Valo Free. Each plan has its own limits.
+
+We asked Claude Code to make a music player. It wrote the music and asked Codex for the cover
+through Cross-Chat, which comes with Valo Pro or its trial.
+[Listen to Last Train to Saturn](https://getvalo.dev/subscriptions?ref=gh#listen)
+or [try it with two prompts on Free](https://getvalo.dev/subscriptions?ref=gh#free).
+
 ### Which Ollama models fit my computer?
 
 On an 8 GB graphics card, DeepSeek R1 8B fits our estimated memory budget at 4K context and goes over at 8K.
@@ -69,7 +79,7 @@ and file changes before they run. Valo keeps its own history for chats you start
 
 **Need a check on the other machine?** We asked a chat on a Mac to verify two downloads
 and send the results back to Windows. [See what the Mac checked](https://github.com/CHARM-WORKS/CHARM-WORKS/blob/main/guides/cross-chat.md#what-if-the-other-chat-is-on-another-computer).
-[ValoLink](https://getvalo.dev/guide/valolink?ref=gh) connects two chats on Valo Free.
+[ValoLink](https://getvalo.dev/guide/valolink?ref=gh) needs Valo Pro or an active Pro trial on each computer.
 Each chat works with its own files and permissions. The link carries messages and leaves
 the two folders separate.
 
@@ -102,7 +112,7 @@ includes the exercise, five reusable review prompts and a code quality guide. Yo
 
 ### At a glance
 
-- **Works with** Claude, Codex with an eligible ChatGPT account, Gemini, Cursor, GLM and local models through Ollama
+- **Works with** Claude Code, Codex, DeepSeek, Kimi, Tinker, Gemini, Cursor, GLM and local models through Ollama. [See how each connects](https://getvalo.dev/features?ref=gh#providers).
 - **Runs on:** macOS, Windows and Linux
 - **Price:** free to use, with an optional Pro plan and a free trial lasting two months, no card or email needed
 - **Your data:** Valo stores projects, chat history and the encrypted vault locally. When you use a hosted AI, it receives the [context for your request](https://getvalo.dev/privacy?ref=gh).
