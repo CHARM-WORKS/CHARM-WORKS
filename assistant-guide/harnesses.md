@@ -91,6 +91,7 @@ checklist beside the minis. Only a handoff (no automatic way back) moves a harne
 
 `harness_progress` is the one way to record progress, for every provider.
 
+- After a write, a reminder can flag uncommitted changes in that one Git file. It does not commit anything. Follow the project's commit rules and notify the assigned committer if another chat owns the file. A missing reminder does not prove the file is clean.
 - A step update or post can return a short confirmation when the file still matches this chat’s last view. The reply keeps the saved step or post, warnings, waits and review steps. An intervening edit or a first call after restart brings back the full summary. Use `read` anytime for the checklist, pins and latest posts.
 - To enable board posts, use a harness with a readable Progress checklist and exactly one `## Team board` heading. Put standing instructions in bullets under `### Pins` inside that section.
 - `post` takes a one-line `message` and an optional

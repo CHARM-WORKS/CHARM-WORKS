@@ -4,13 +4,9 @@
 
 GLM is always visible in Settings; the chat's model picker lists it once its key is saved (or when the chat already uses GLM). A Z.AI Coding Plan key must be
 saved in [Passwords](secrets.md) before a GLM chat can start. The easiest way in is
-**Settings → Model → GLM → Connection**. It opens with a neutral **GLM connection** row:
-“Z.ai plans connect with an API key.” The key section below says whether a key is saved, links to the Z.AI page
-where the key is copied from, and its **Add Z.AI key…** button opens Valo's own add-password dialog
-with the right name already filled in, so the user only pastes the key. The same section shows
-**Replace key…** once a key is saved (it opens **Replace a password** and saves over the old key without a second warning), **Unlock Passwords…** when the vault is locked, and **Set up
-Passwords…** when no vault exists yet (that button creates the vault, then opens the add-key
-dialog). The assistant can open that same secure dialog on request. Choose
+**Settings → Model → GLM → Connection**. Follow [guided key setup](provider-connections.md#guided-key-setup).
+At **Get your Coding Plan key**, choose **Open Z.AI ↗** for a Coding Plan key, then **Paste key…**. The assistant can also open the
+secure dialog on request. Reopen the tab after setup for **Replace key…**, which overwrites the old key. Choose
 **GLM** for a new chat; an existing chat stays with its original provider. Never put the key in a
 chat, a project file, or a provider configuration.
 

@@ -82,6 +82,8 @@ can recover a missing username cache once the original identity loads.
 
 The orange **New message** button sits beside your own address at the top of the Inbox. It opens a blank message; paste the recipient's npub or Valo address into **To**. Replying inside an open conversation also works.
 
+While **To** is empty, a **Message the Valo team** button sits above it. It fills `valo@valomail.org`, a greeting ("Hi Valo team, I have this issue with Valo:"), and a closing line with the Valo version, operating system and CPU type, then puts the cursor after the greeting. The person can edit or delete any of it before sending. This lets someone whose assistant isn't working yet reach the team by hand.
+
 ## Spam — why your inbox stays quiet
 
 Anyone can write to a Valo Mail address. Valo sorts incoming mail:

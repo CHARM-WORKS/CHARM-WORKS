@@ -4,7 +4,7 @@
 
 ## Global and Project Guards
 
-The coverage below applies while Guards and hooks are active. For the temporary switch, see [session pause across providers](#session-pause-across-providers).
+The coverage below applies while Guards and hooks are active. For the temporary pause, see [session pause across providers](#session-pause-across-providers).
 
 Valo deploys global guards into `~/.claude/hooks/`. Bundled filenames are updated from the app
 on launch, so editing one is not a durable customization: use a distinct custom filename.
@@ -90,50 +90,95 @@ an over-long command, so ordinary Bash calls start nothing extra for it.
 Keep writing the normal Claude-compatible [exit-2 guard example](custom-guards.md). Valo runs Codex hooks
 through its own adapter, because live codex-cli 0.145.0 ignored a direct exit-2 denial but
 did enforce structured deny output. The adapter translates that provider difference for you;
-custom guards should not duplicate it. Use exit 2 for a refusal. Exit 1 and other unexpected
-codes stop the attempt and raise the check-failure pop-up. Unknown hidden-tool spellings,
+custom guards should not duplicate it. Use exit 2 for a refusal. In Codex, exit 1 and other
+unexpected codes stop the attempt and raise the check-failure pop-up; in Claude-based chats,
+Claude Code skips that hook and the action may go ahead. Unknown hidden-tool spellings,
 input over 64 KiB and unanswered approval cards remain deliberate refusals.
 
-### When Codex shows "Guards can't run right now"
+### When a safety check fails
 
-The safety check failed before it could decide. Explain that the action stopped, then **wait
-for the person's choice**. Do not retry automatically or request a Guard override. A single
-action can fail many checks, especially when their shared shell cannot start. Valo groups
-those failures under **Guards can't run right now**.
+**Guards can't run** means a check failed before it could decide. Valo tries to restore
+missing or damaged bundled files while chats keep running. A verified repair logs
+`VALO-GUARD-REPAIRED-001` and needs no pop-up or restart. Valo never replays an action.
+If the result says the action stopped, you can try it again with checks on. If the check
+was skipped, inspect the result first to avoid doing the work twice. A real Guard refusal
+still stands. Never ask for an override for a broken check or change the person's settings.
 
-The pop-up names the first chat that triggered it when Valo already has its name.
-**Go to chat** opens that chat and leaves the choice pending; the pop-up stays where it is.
-If Codex already skipped a check, the pop-up says **Codex skipped a safety check.**
+If Valo can't repair the check, **Guards can't run right now** opens for every affected
+chat. Avoid repeated retries. The pop-up names the first chat in bold when Valo knows its name.
+**Go to chat** opens it without dismissing the warning. The warning closes automatically
+when the checks recover.
+
+What you receive and what the pop-up says depend on where the check ran:
+
+- **Claude, GLM, DeepSeek, Kimi and Tinker** use Claude Code hooks.
+  - If the helper of Dangerous Command Protection, Protected Folders, Secret Files or
+    Untrusted Install Protection fails, the Guard stops the action. Your tool result starts
+    `VALO-GUARD-CHECK-FAILED-001: This action stopped.` and names the check.
+    The row says **This action stopped. Valo is trying to repair the check. You can try again.**
+    A real refusal from another Guard still stands.
+  - If a hook can't start or crashes, Claude Code skips it and Valo learns about it after
+    the decision. **The action may have gone ahead.** You get no message from Valo. The row
+    and the pop-up say **A safety check failed. The action may have gone ahead.** Check the
+    tool result before considering a retry. Claude Code can report a failure in a personal
+    hook too. Its hook events don't reliably tell Valo who installed the hook. Check the log
+    before naming a Guard.
+- **Codex:** your tool call is refused with a reason that starts **Valo's safety checks
+  (Guards and hooks) couldn't run on this PC, so this action stopped.** The row gives the
+  same retry instructions as Claude. See [Codex cases](#codex-cases) below.
+- **Valo's Terminal** stops a command or new input when one of its own checks fails.
+  Reading retained output and interrupting work remain available.
+- **Gemini and Cursor** use separate Valo checks on supported tool and file requests.
+  A failed check there stops the request. The provider may show its own error.
+  A Cursor relay failure outside Valo or a provider action that never reaches these
+  checks may have no pop-up.
+
+When the action stopped, the pop-up says **This action stopped. Valo couldn't repair the check. Close this notice to keep checks on.**
+Every version adds **Continuing pauses Valo's Guards, hooks and custom permissions.**
+
+### The person's choices
+
+- **×** at the top right dismisses the warning and leaves Guards on. Closing it grants no
+  permission and does not restart Valo. A later failure can bring the warning back.
+- **Continue without checks** starts the same pause as the **Pause** button under **Settings → Protection → Protection → Pause safety checks**.
+  Clicking **Pause** in Settings while this choice is open also answers the pop-up and offers the report.
+  When Valo accepts the change, the title becomes **Guards and hooks are paused** and the detail says
+  **Some things may not work until you restart Valo.** Each provider picks up the pause at its
+  own time; see [session pause across providers](#session-pause-across-providers).
+- **Restart Valo** uses the ordinary restart flow. Cancelling leaves the choice open.
+  The same button is available under **Pause safety checks** once the pause is active.
+  On launch Valo restores the configured hooks from the current settings.
+- After continuing, **Report to the Valo team** asks the assistant in the original chat
+  to prepare and send a Valo Mail report. Include the failure, any refresh result already logged,
+  and the log code. Look for `VALO-CODEX-HOOK-START-001` for Codex,
+  `VALO-CLAUDE-HOOK-FAILED-001` for Claude Code, `VALO-ACP-HOOK-FAILED-001` for Gemini and Cursor,
+  or `VALO-TERMINAL-HOOK-FAILED-001` for Terminal. These log codes differ from the
+  `VALO-GUARD-CHECK-FAILED-001` marker you see in a stopped tool result.
+  The refresh can still be pending. Omit private details and tool inputs.
+  The button is the person's request to send a report. If you offer the report in chat yourself,
+  wait for the person's permission before sending.
+
+### Codex cases
+
+A single Codex action can fail many checks, especially when their shared shell cannot start.
+Valo groups those failures under one repair attempt. If repair fails after Codex already skipped a check, the pop-up says
+**Codex skipped a safety check.**
 
 The same pop-up can open when a Codex turn starts with no action stopped yet. Its text then says
 **Some of Valo's safety checks couldn't load. Actions in this Codex chat can run unchecked.**
 Codex told Valo it will skip those checks, and it skips them silently, so Valo cannot stop the
 action. The chat keeps working and Valo never replays the action. Affected chats share one
-pop-up. If all their checks load before the person chooses, it closes by itself. An actual
-failed check still requires a choice. Valo stays quiet when Codex did not answer, or answered in
+pop-up. It closes when all affected chats load their checks and any failed checks recover.
+Valo stays quiet when Codex did not answer, or answered in
 a form Valo cannot read: then it only logs `[CodexGuards] Guards are NOT armed`.
 
 A row named **External Codex hook failed** is different. A hook outside Valo failed
 and is set to stop the action. It isn't a Valo Guard, there is no pop-up, and pausing Guards
 will not help. The fix is in their own Codex hook configuration.
 
-- **Continue without checks** turns on the **Pause safety checks** switch under **Settings → Protection → Protection**.
-  Turning it on in Settings while this choice is open also answers the pop-up and offers the report.
-  When Valo accepts the change, the title becomes **Guards and hooks are paused** and the detail says
-  **Some things may not work until you restart Valo.** Codex refreshes each chat when idle.
-- **Restart Valo** uses the ordinary restart flow. Cancelling leaves the choice open.
-  The same button is available under **Pause safety checks** once the pause is active.
-  On launch Valo restores the configured Codex hooks from the current settings.
-- The person can retry the action after the chat has updated or Valo has restarted. A failed switch or cancelled restart leaves the choice open. Valo never replays the action on its own.
-- After continuing, **Report to the Valo team** asks the assistant in the original chat
-  to prepare and send a Valo Mail report. Include the failure, any refresh result already logged,
-  and `VALO-CODEX-HOOK-START-001`. The refresh can still be pending. Omit private details and tool inputs.
-  The button is the person's request to send a report. If you offer the report in chat yourself,
-  wait for the person's permission before sending.
-
 ### Session pause across providers
 
-Once paused, Settings shows **Paused until you restart Valo.** and **Restart Valo**. The pause switch stays on and the individual Guard switches are disabled and appear off. On the next launch, including after a crash or force-quit, the pause switch starts off, saved Guard choices return and Valo rebuilds the configured hooks. Another broken check can bring up the choice again. Native Allow, Ask and Deny rules are kept. The pause also disables hook-driven custom permissions and Screen Control approval. Valo adds no replacement prompts for the paused hooks.
+Once paused, Settings shows **Paused until you restart Valo.** and **Restart Valo** in place of the **Pause** button, and the individual Guard switches are disabled and appear off. On the next launch, including after a crash or force-quit, the pause is gone, saved Guard choices return and Valo rebuilds the configured hooks. Another broken check can bring up the choice again. Native Allow, Ask and Deny rules are kept. The pause also disables hook-driven custom permissions and Screen Control approval. Valo adds no replacement prompts for the paused hooks.
 
 | Where | What pauses | When the change takes effect |
 | - | - | - |

@@ -67,7 +67,7 @@ exit 0
 1. **Use `$host.SetShouldExit(2); exit 2` for portable blocking.**
    - **Claude/GLM:** use `Block-Exit` so the host returns 2. Plain `exit 2` alone becomes exit 1 under the registered `-Command` launch.
    - If a guard invokes a second PowerShell script that can block, check `$LASTEXITCODE` immediately and call `Block-Exit` in the parent on 2. Under `-File` a later parent exit can overwrite the helper's block.
-   - **Codex:** Valo's managed Codex hooks run bundled script snapshots only. Plain `exit 2` blocks in those scripts because the adapter runs the child with `-File` and translates the refusal. A check failure stops the attempt and raises [the check-failure pop-up](guard-providers.md#when-codex-shows-guards-cant-run-right-now).
+   - **Codex:** Valo's managed Codex hooks run bundled script snapshots only. Plain `exit 2` blocks in those scripts because the adapter runs the child with `-File` and translates the refusal. A check failure stops the attempt. Valo [tries to repair the files](guard-providers.md#when-a-safety-check-fails) before showing a warning.
    - **Valo's own pass:** plain `exit 2` blocks for Terminal, `read_file`, `read_lines`, `delete_files`, and ACP file requests.
    - **PostToolUse:** `exit 2` does not block because the tool has already run.
 2. **Use an encoding PowerShell 5.1 can read.** **Pure ASCII, no BOM** is the simplest choice for portable guard scripts and is required for Valo's shipped hooks. Windows PowerShell 5.1 otherwise treats BOM-less non-ASCII text as cp1252. If a custom script needs non-ASCII characters, save it as UTF-8 with a BOM; Valo's metadata reader strips that BOM before reading `# Guard:` and `# Hook:`.

@@ -27,9 +27,10 @@ pay-as-you-go key that is saved but switched off is never spent.
 
 ## Connect
 
-1. In **Settings → Model → Kimi → Connection**, **Add Kimi Code key…** or **Add Kimi platform key…**
-   opens Valo's own add-password dialog with the entry name already filled in, so the person only
-   pastes the key. If they add it in Passwords by hand, the name must match the table exactly.
+1. In **Settings → Model → Kimi → Connection**, follow [guided key setup](provider-connections.md#guided-key-setup).
+   Choose **Open Kimi Code ↗** for membership, or **Use pay-as-you-go instead** then **Open Kimi platform ↗**.
+   **Use Kimi Code instead** switches back. **Paste key…** fills in the matching entry name.
+   This choice does not change the billing switch. Reopen the tab to add a second key.
 2. Until the person flips **Use the pay-as-you-go key** themselves, it follows the keys: on while
    no membership key is saved (the platform key is then the only way Kimi can run), off once one
    is. This holds however the key was saved, including straight into Passwords. Once flipped, the
@@ -79,6 +80,6 @@ answers only with thinking on. A chat saved at Medium or Extra High runs as High
 
 ## When something goes wrong
 
-With no usable key, a Kimi chat says Kimi needs a key and offers **Connect Kimi**. If Moonshot
+With no usable key, the chat offers **Set up Kimi**. If Moonshot
 refuses the key, the chat offers **Check Kimi**. Still unmeasured: the membership route itself,
 Highspeed on a Plus plan, and what Moonshot returns for an empty pay-as-you-go balance.

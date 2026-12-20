@@ -255,16 +255,17 @@ Closing a tab archives the Valo chat. Restoring it opens its saved conversation 
 delete [the private topic and its messages](telegram.md#archiving-a-linked-chat).
 The Archive confirmation warns if a private topic may be affected for this chat or its
 minis. It also warns when the check is unavailable, so the warning alone cannot confirm
-a link. During a reply the button says **Archive anyway**.
+a link. While the chat is running, a short **Chat still running** line appears and the button
+says **Archive anyway**. With docked minis it says **Archive all N** instead.
 Tell the person before archiving for them. Restoring the Valo chat cannot bring those messages back.
 
 See [Chat families](mini-chats.md#chat-families) for which minis come back on Restore and what
 the chat-family archive notice means.
 
-The same Archive confirmation serves top tabs and mini-chat close buttons. It names any chat in
-the branch that is still replying or running background agents, shells, commands, or monitors,
-using only the kind of work and its age. Archiving stops that work, including the chat's persistent
-Terminal commands; their warning says **“Archiving stops it.”** This applies to both the person's
+The same Archive confirmation serves top tabs and mini-chat close buttons. When any chat in the
+branch is still replying or running background agents, shells, commands, or monitors, it shows one
+short line: **Chat still running** (or **N chats still running**), without names or work details.
+Archiving stops that work, including the chat's persistent Terminal commands. This applies to both the person's
 Archive action and the assistant's `archive_chat`. Terminals belonging to another chat or project,
 and terminals the person opened without a chat owner, are unaffected. A parent
 or middle mini archives its descendants too, and their work appears in that one confirmation.
@@ -288,7 +289,7 @@ Ordinary search matches words that **start with** what was typed, so "tx" also f
 
 **Fold** is in a top-tab chat's close menu, under Archive. A folded chat leaves the tab bar but stays open and keeps running: history, drafts, terminals, questions, schedules and cross-chat messages. Valo may release its conversation display to save memory. Archive, by contrast, stops the chat and cancels its schedules. Mini chats fold with their parent; a scheduled mini can also fold from its own close menu.
 
-Folded chats sit in a collapsible **Folded** section under **New chat** in the Chats panel (follows the project filter; hidden while a search is active, since search results list folded chats directly). A dot on the collapsed header shows working, needs-you or finished. Click a row to open its drawer: **Unfold**, **Edit**, **Archive**. **Unfold** returns the tab and starts loading without switching to it. A small counter chip at the left start of the chat-tab strip, before the first tab (hidden at zero, and where the left panel can't open), opens Chats with Folded expanded, glows the Folded header, and clears a Chats search. Folding glows the Folded header, chip and Chats label. Whether Folded is open is saved per project in `.valo/project-preferences.json`. The stored flag is still named `scheduleFolded`. Chats folded under the old "Fold to schedules" appear in Folded.
+Folded chats sit in a collapsible **Folded** section under **New chat** in the Chats panel (follows the project filter; hidden while a search is active, since search results list folded chats directly). A dot on the collapsed header shows working, needs-you or finished. Click a row to open its drawer: **Unfold**, **Edit**, **Archive**. **Unfold** returns the tab and starts loading without switching to it. A small counter chip at the left start of the chat-tab strip, before the first tab (hidden at zero, and where the left panel can't open), opens Chats with Folded expanded, glows the Folded header, and clears a Chats search. Clicking the chip again while Folded is open folds the section back up. Folding glows the Folded header, chip and Chats label. Whether Folded is open is saved per project in `.valo/project-preferences.json`. The stored flag is still named `scheduleFolded`. Chats folded under the old "Fold to schedules" appear in Folded.
 
 ### Lost chats
 

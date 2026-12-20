@@ -11,24 +11,23 @@ subscription, sign-in, or plan-usage meter.
 
 DeepSeek processes and stores what is sent on servers in China, may use inputs to train its
 models (DeepSeek offers an opt-out by email), and its terms follow Chinese law. The DeepSeek tab
-shows this before a key is saved and keeps it under **Privacy**. If the person asks whether to use
+explains this behind the **i** on **Get your key** and keeps it under **Privacy** after setup. If the person asks whether to use
 DeepSeek for private or work material, repeat it plainly and let them decide.
 
 ## Connect
 
 1. The person creates an API key at `https://platform.deepseek.com/api_keys` and adds credit to
    their balance there. With an empty balance, requests fail even when the key is valid.
-2. **Settings → Model → DeepSeek → Connection**: the add-key button opens Valo's own add-password
+2. In **Settings → Model → DeepSeek → Connection**, follow [guided key setup](provider-connections.md#guided-key-setup). **Open DeepSeek ↗** opens the key page. **Paste key…** opens the add-password
    dialog with the name already filled in, so the person only pastes the key. The key is saved in
    [Passwords](secrets.md) under **`deepseek-api-key`** (account `valo`). A key added in Passwords
    by hand must use exactly that name.
-3. **DeepSeek connection** then says **Connected**. Replacing, unlocking, and setting up Passwords
-   work as on the GLM and Tinker tabs.
+3. Reopen the tab for **DeepSeek connection** and **Replace key…**.
 
 Never ask for the key in chat and never put it in a project file or provider configuration. Valo
 reads the key itself when a DeepSeek chat starts and hands it only to that chat's process.
 
-With no key saved, a DeepSeek chat asks for a DeepSeek API key in Settings and offers **Connect DeepSeek**.
+With no key saved, the chat offers **Set up DeepSeek**.
 If DeepSeek refuses the key, the chat offers **Check API key** right away (Valo stops Claude
 Code's retries, so the person doesn't wait minutes), and the key row shows **Key was rejected**.
 An empty balance gets its own notice: the balance is empty, add credit at platform.deepseek.com,

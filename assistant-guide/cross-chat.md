@@ -31,8 +31,11 @@ caller's own capture and lasts through transcription/cleanup. It includes the ca
 exclude only that turn, never the caller's background work. Live owners remain visible even
 if their chat card is archived or unavailable. The other status values still filter CLI state.
 Use `scope: "current_project"` to find other chats in the caller's project or
-`scope: "all"` to find chats across projects. `names` ignores case, whitespace and punctuation;
-an empty match suggests up to three closest names with IDs within the other filters and scope.
+`scope: "all"` to find chats across projects. `names` filters chat titles, ignoring case, whitespace
+and punctuation. An empty result suggests a project if a term uniquely matches its name, folder
+name or registered path. Use the returned project ID in Search's `projects` filter with a query,
+or omit `names` to list chats in the selected scope. Other empty results can suggest up to three
+chat titles with IDs within the scope and other filters.
 `ask_chat` still refuses self-messaging; `get_current_chat_id` remains available.
 
 `archive_chat` normally archives the target and its minis at every depth, and names every chat

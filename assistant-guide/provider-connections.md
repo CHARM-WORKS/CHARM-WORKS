@@ -86,18 +86,33 @@ quiet and offer **Add OpenAI key…**. For a vault error, ask which message appe
 for the password or key. The shared Codex sign-in and a saved vault key are separate routes;
 do not run `codex login --with-api-key` to configure this Valo key route.
 
+## Guided key setup
+
+In **Settings → Model**, choose GLM, DeepSeek, Kimi or Tinker. **Set up GLM**, **Set up DeepSeek**,
+**Set up Kimi** and **Set up Tinker** in chat open the same pages. Completed steps show green ticks
+and are skipped. The **i** explains billing and provider details.
+
+1. **Make a password** → **Create password**, or **Unlock your Keyguard vault** → **Unlock**.
+   Unlocking can finish setup if the key is already saved.
+2. **Get your key** opens the provider’s site and advances to Paste. **I already have a key**
+   skips the site. **Back** returns to the key page step.
+3. **Paste key…** opens Valo’s secure dialog with the name filled in. Never ask for a key in chat.
+
+**Back to your message** restores the draft to the empty composer without sending it.
+Otherwise choose **Start chatting**. Ready confirms storage. The provider checks the key on use.
+Reopen Settings to manage saved keys, sign in again or replace a rejected key.
+
 ## Connect a Thinking Machines key for Tinker
 
 Tinker uses a Thinking Machines API key, saved under **`thinkingmachines.ai`**. The route is
-**Settings → Model → Tinker → Thinking Machines API key → Add Thinking Machines key…**, which works like GLM's below.
+**Settings → Model → Tinker → Connection**, then **Open Thinking Machines ↗**.
 Billing must be set up in the Thinking Machines console before the key works. See
 [Tinker](tinker.md).
 
 ## Connect Kimi keys
 
 Kimi takes a Kimi Code membership key (saved under **`kimi.ai`**) and an optional pay-as-you-go
-platform key (saved under **`platform.kimi.ai`**). The route is **Settings → Model → Kimi →
-Kimi Code API key → Add Kimi Code key…** or **Kimi platform API key → Add Kimi platform key…**.
+platform key (saved under **`platform.kimi.ai`**). Start in **Settings → Model → Kimi → Connection**.
 The pay-as-you-go key is spent only while **Use the pay-as-you-go key** is on. See [Kimi](kimi.md).
 
 ## Connect a Z.AI Coding Plan for GLM
@@ -109,7 +124,7 @@ message they see. Keep keys and passwords in Valo's secure dialogs. If a screens
 request only the error with private details covered, never a key or password entry screen.
 
 GLM uses a Z.AI Coding Plan credential. The simplest route is **Settings → Model → GLM →
-Connection → Z.AI API key → Add Z.AI key…**, which opens the secure add-password dialog with the service name
+Connection**, then **Open Z.AI ↗** and **Paste key…**. The dialog has the service name
 already filled in; paste the key from Z.AI and save. The assistant can open the same dialog on
 request. Adding it by hand in the **Passwords** sidebar panel also works, but then the name must be
 typed exactly: **`z.ai-glm-subscription`**. GLM reads that vault entry when it connects or
@@ -125,9 +140,7 @@ login. The switch beside that password under **Ask before AI uses this.** in **P
 and the usage check): they are Valo's own, not the assistant's, and you chose GLM when you started
 the chat. The switch still gates the assistant using the key in a command, as with any other secret.
 
-If the vault is locked, **Settings → Model → GLM** says **Unlock Passwords to connect GLM**; if no vault exists
-yet it says **Set up Passwords to connect GLM**, and its button creates the vault first, then opens
-the add-key dialog.
+Unlock or create the vault as described in [guided key setup](#guided-key-setup).
 
 If GLM says it is not connected, first check that the saved credential is still present and that
 the vault is available. If Z.AI rejects it, use **Replace key…** in Settings → Model → GLM (or replace it
@@ -138,7 +151,7 @@ send you through Claude sign-in.
 
 Gemini uses the person's own Gemini API key from
 [Google AI Studio](https://aistudio.google.com/apikey); Google sign-in is not offered in Valo yet.
-The simplest route is **Settings → Model → Gemini → Connection → Gemini API key → Add Gemini key…**, which opens the
+Follow [Gemini setup](gemini.md) in **Settings → Model → Gemini → Connection**. **Paste key…** opens the
 secure add-password dialog with the name filled in. Adding it by hand in **Passwords → Add a
 password** also works, but the name must be exactly **`gemini`**. Keep the value in the secure
 dialog, never chat, a project file, or a provider configuration.
@@ -148,9 +161,7 @@ written into Gemini's settings or the project. Reading `gemini` when a Gemini ch
 **Valo's own read**, like starting GLM, so the password approval card does not appear. The switch
 still gates the assistant using that key in a command.
 
-If Passwords is locked when a Gemini chat sends, Valo shows its unlock box and the chat says
-**Passwords is locked, so Gemini cannot get its key.** Have the person unlock and send again.
-With no key saved, choose **Settings → Model → Gemini → Connection → Gemini API key → Add Gemini key…**. If Google
+For **Gemini isn’t connected yet.**, choose **Set up Gemini** to unlock or save a key. If Google
 rejects the key (including an expired or revoked key), the chat points to **Replace key…** on
 that page. Saving a key does not validate it with Google; a send does. A reply already running
 and its waiting messages finish with the original key. After they finish, the next new send

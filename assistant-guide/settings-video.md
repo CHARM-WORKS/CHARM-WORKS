@@ -18,9 +18,12 @@ This tab holds the Seedance video connection and generation defaults.
 placeholder or an error, diagnose the symptom using [video-generation.md](video-generation.md)
 rather than assuming the key is wrong.
 
-The disconnected card does not explain the provider, account, vault, or paid setup. Its primary
-action hands that walkthrough to the assistant. **I already have a provider key…** skips straight
-to the add-key flow; creating or unlocking the vault happens there only if needed.
+The dots in **Connection** show the first unfinished step. **Make a password** → **Create password**
+or **Unlock your Keyguard vault** → **Unlock** opens the existing Keyguard dialog. Skip this if unlocked.
+At **Get your BytePlus key**, **Get help from your assistant** reveals the setup request actions above.
+BytePlus moves its console pages, so check the current steps in the guide before giving directions.
+**I already have a key** → **Paste key…** opens the add-password dialog. **Back** returns to the help step.
+Once the key is saved, **Make a video** appears here. Saving alone never starts a paid generation.
 
 ### Film
 

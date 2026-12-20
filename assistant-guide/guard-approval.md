@@ -6,6 +6,8 @@
 
 When a PreToolUse guard blocks a tool call, the assistant sees the guard's error message in the conversation. Stop and read the reason. Follow an explicit correction through the same Guard. A refusal by the person ends the attempt. The activity feed shows the blocked call and explanation.
 
+A **Guards can't run** row or `VALO-GUARD-CHECK-FAILED-001` means a check broke. Valo tries to repair it. An override cannot help. You can retry a stopped action with checks on. If the action may have run, check its result first. See [when a safety check fails](guard-providers.md#when-a-safety-check-fails).
+
 Use `request_guard_override` only for a clear false positive (`confidence: "confident"`) or genuine uncertainty about whether the rule applies (`confidence: "uncertain"`). Give the exact Guard name, blocked command, short summary of the action and risks, reasoning and confidence. All five fields are required. Never appeal a correct block or a user denial. The two Off Limits hooks (Excluded Paths and Protected Folders), fixed boundaries and unknown Guard names are refused before a card appears.
 
 When the request reaches the user, Valo shows a **Guard Override Request** in the chat.

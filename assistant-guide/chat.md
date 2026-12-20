@@ -17,10 +17,11 @@ login or send anything. The manual steps depend on what failed:
   **Connect Codex** for uncertain sign-in status, or **Check Codex** for an API key.
   When Codex requires ChatGPT sign-in, **Open Codex settings** leads to the switch
   **Use the API key for Codex chats**. Turn it off to use sign-in.
-- GLM: **Connect GLM** or **Check GLM** opens **GLM → Connection** for the Z.AI Coding Plan
+- GLM: **Set up GLM** or **Check GLM** opens **GLM → Connection** for the Z.AI Coding Plan
   key. Passwords stores it. **Install Claude** opens Claude for the shared executable;
   GLM doesn't need a Claude account.
-- Gemini: **Set up Gemini** for installation, **Connect Gemini** or **Check Gemini** for a key.
+- **Set up DeepSeek**, **Set up Kimi** and **Set up Tinker** open [guided key setup](provider-connections.md#guided-key-setup). The last step restores the draft without sending.
+- Gemini: **Set up Gemini** for installation or a missing key (it opens the guided setup, whose last step can put the failed message back), **Check Gemini** for a rejected key.
 - Cursor: **Set up Cursor** leads to the cursor.com/cli link, not an installer.
   **Connect Cursor** or **Check Cursor** (API key) opens the sign-in controls.
 - Local: **Set up Local** or **Check Local**. If Valo already knows Ollama or the model

@@ -14,13 +14,11 @@ subscription, sign-in, or plan-usage meter.
    (`https://tinker.thinkingmachines.ai/keys`) and sets up billing there
    (`https://tinker.thinkingmachines.ai/billing/`). Without billing, requests fail with a
    payment error even when the key is valid.
-2. **Settings → Model → Tinker → Connection**: **Add Thinking Machines key…** opens Valo's own
+2. In **Settings → Model → Tinker → Connection**, follow [guided key setup](provider-connections.md#guided-key-setup). **Open Thinking Machines ↗** opens the key page. **Paste key…** opens Valo’s
    add-password dialog with the name already filled in, so the person only pastes the key.
    The key is saved in [Passwords](secrets.md) under **`thinkingmachines.ai`** (account `valo`).
    If they add it in Passwords by hand, that name must match exactly.
-3. The row then reads **Thinking Machines API key saved**, and **Tinker connection** says
-   **Connected**. **Replace key…** saves over the old key. **Unlock Passwords…** and **Set up
-   Passwords…** appear when the vault is locked or missing, exactly as on the GLM tab.
+3. Reopen the tab for **Thinking Machines API key saved** and **Replace key…**.
 
 You can open the same secure dialog for the person on request. Never ask for the key in chat
 and never put it in a project file or provider configuration. Valo reads the key itself when a
@@ -28,7 +26,7 @@ Tinker chat starts and hands it only to that chat's process; this is Valo's own 
 password approval card appears.
 
 **Key saved** confirms storage only. With no key saved, a Tinker chat says Tinker isn't connected
-and offers **Connect Tinker**. If Thinking Machines refuses the key or the account has no billing,
+and offers **Set up Tinker**. If Thinking Machines refuses the key or the account has no billing,
 the chat offers **Check Tinker**, and the key row opens with **Key was rejected**. Check billing
 first, then use **Replace key…**.
 

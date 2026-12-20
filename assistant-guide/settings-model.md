@@ -15,7 +15,9 @@ with no outstanding warning, not for an API key. Expand the row for the active r
 CLI version when available. **Sign-in saved** means Valo found a ChatGPT sign-in but
 hasn't confirmed it. A failed sign-in can reopen the connection controls.
 
-Each API-key block shows a named link to the provider's key page, **Get a key at Anthropic Console**, **Get a key at OpenAI**, **Get a key at Z.AI**, **Get a key at Thinking Machines**, **Get a key at DeepSeek**, **Get a key at Kimi Code**, **Get a key at Kimi platform**, **Get a key at Google AI Studio** or **Get a key at Cursor**, including
+GLM, DeepSeek, Kimi and Tinker show [guided key setup](provider-connections.md#guided-key-setup) before the usual rows. [Gemini](gemini.md) includes installation.
+
+Each saved API-key block shows a named link to the provider's key page, **Get a key at Anthropic Console**, **Get a key at OpenAI**, **Get a key at Z.AI**, **Get a key at Thinking Machines**, **Get a key at DeepSeek**, **Get a key at Kimi Code**, **Get a key at Kimi platform**, **Get a key at Google AI Studio** or **Get a key at Cursor**, including
 while checking or repairing Passwords. **saved** means stored, not accepted. After a chat reports
 a rejection, look for **Key was rejected** (Gemini, GLM, Tinker, DeepSeek or Kimi) or **Key didn't work** (Claude, Codex or Cursor). Use **Replace key…**
 in the open row. Account and key warnings are separate. Saving a replacement clears the warning but doesn't verify the new key.

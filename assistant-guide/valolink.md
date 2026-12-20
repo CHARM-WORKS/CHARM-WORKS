@@ -47,8 +47,9 @@ No open receiving chat returns `code=no_open_chat`. It never creates or restores
 
 The app-supplied chat identity selects the calling chat. `ask_link` refuses another chat's link.
 Only one chat per machine holds ValoLink. Chat search and `list_chats` mark the holder and
-show its peer when known. A local `code=link_busy` names the holding chat and its ID. Ask the
-owner to open that chat's ValoLink panel and choose **Unlink** (paired) or **Cancel** (waiting).
+show its peer when known. A local `code=link_busy` names the holding chat and its ID. From any
+chat, open **More > ValoLink** and choose **Unlink** (paired) or **Cancel** (waiting).
+An archived holder is released during link maintenance.
 If the other machine reports busy, its owner can find and release the holder there. Once connected, ordinary ValoLink messaging,
 permissions and remembered reconnection apply. Turning approval off closes an automatic link
 through existing Unlink, including clearing that pair; turning it on again permits a fresh connection.
@@ -56,7 +57,7 @@ Manually paired links do not require contact approval and are not revoked by thi
 
 `code=local_not_approved` and an authenticated `code=peer_not_approved` identify a missing grant.
 `code=vault_locked` asks for local Passwords unlock. A silent peer returns `code=peer_unavailable`:
-offline, locked, unapproved-with-no-listener and older peers cannot be distinguished from silence.
+Free without a trial, offline, locked, unapproved-with-no-listener and older peers cannot be distinguished from silence.
 Approval read/write failures are `code=approval_unavailable`; they never grant access.
 No connection result claims that a message reached the remote assistant: send with `ask_link` afterwards.
 
@@ -74,7 +75,7 @@ Opening a chat, reading history, and sending an ordinary local message remain in
 | Status | Meaning and next action |
 | - | - |
 | Waiting for connection / Connecting | An invitation is being exchanged. Cancel ends this attempt. |
-| Linked with... | The pairing is established and local Mail can reach a relay. Valo checks the peer when sending. |
+| Linked | The pairing is established and local Mail can reach a relay. Valo checks the peer when sending. |
 | Link unavailable | The initial proof is unfinished or local Mail cannot reach the link. |
 | Waiting for vault unlock | Unlock **Passwords** locally to restore the link. |
 | Pairing or chat error | Follow the displayed explanation. Valo preserves the saved pairing. |
@@ -84,13 +85,18 @@ Valo waits up to fifteen seconds for the paired installation to answer a fresh s
 If the check times out, the message stays unsent and the sender can try again. Valo also answers
 challenges from older peers. A relay acknowledgement confirms relay acceptance only.
 
-**Where status shows:** only in the linked chat itself — a purple line under its tab, and one
-slim status line at the top of that chat's right panel (with the full spoken code, **Copy code** / **Cancel** while
-waiting, **Unlink** once paired). Other chats and projects show nothing, and the line never covers
-the map or its controls.
+**Where status shows** (purple, the ValoLink colour; the label never names the other machine):
 
-**Unlink** (older builds and docs say *Unpair*) is available in the ValoLink window and the status
-line even while offline or locked. It removes local automatic reconnection and notifies a reachable
+- **Linked chat:** a purple dot on its tab and Chats row, a **Linked** ribbon on top of its message box
+  with **Unlink**, and a **Linked** strip at the top of its right panel. While an invitation is open,
+  that strip instead shows the full spoken code with **Copy code** / **Cancel**.
+- **Every other chat, in every project:** the right-panel strip shows **Linked**, a button with the
+  linked chat's name that jumps to it (switching project if needed), and **Unlink**.
+- Offline or locked links show **Link unavailable** or **Waiting for vault unlock** in the same places,
+  with a still dot. The strip sits in normal flow and never covers the map or its controls.
+
+**Unlink** (older builds and docs say *Unpair*) is available in the ValoLink window, the composer
+ribbon, and the strip in other chats, even while offline or locked. It removes local automatic reconnection and notifies a reachable
 peer. If the peer is offline, its stale saved pair may remain displayed there, but cannot reconnect
 to the installation that unlinked. Unlink there too when convenient. Unlink keeps the installation
 key so it can be used for a later pairing. If saving Unlink fails, the UI says so; retry before

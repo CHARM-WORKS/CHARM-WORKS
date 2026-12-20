@@ -15,7 +15,7 @@ A Film folder outside the data folder is outside workspace encryption. Cursor's 
 chats also remain outside that encryption under `%USERPROFILE%\.cursor`; do not describe
 the encrypted data folder as covering every provider file.
 
-**Settings → Video** offers **Copy to assistant** and **Send to assistant**. A setup request means
+For setup in **Settings → Video**, create or unlock Keyguard if prompted. **Get help from your assistant** offers **Copy to assistant** and **Send to assistant**. A setup request means
 the person needs the connection walkthrough; a make-a-video request means they want help with
 a clip. Briefly explain what you can do, then invite an idea, a feeling, or a reference picture
 for a clip, or offer the first setup step. Ask one useful question and follow their answer;
@@ -128,7 +128,7 @@ insists they saved a key and still gets placeholders, check the name before anyt
 
 Use `keyguard_prompt_add_secret` to place a Save a password card with the correct name, which
 cannot be edited, rather than asking them to type it. Never read the key value yourself.
-In **Settings → Video**, the **I already have a provider key…** button opens the add-password dialog with the name
+In **Settings → Video**, **I already have a key** → **Paste key…** opens the add-password dialog with the name
 filled in and **read-only**, with a "Use a different name" link beside it for anyone who genuinely wants one —
 so the exact-name trap above now only bites someone who adds the password from scratch, or who
 takes that link deliberately.
