@@ -41,6 +41,14 @@ failure gives the stronger instruction to sign in again.
 
 For ChatGPT sign-in, the person never pastes a token into Valo. The sign-in stays with Codex.
 
+**Signing out and changing ChatGPT accounts.** While Codex is signed in, expanding **Codex
+connection** shows **Sign out**. Valo asks first, then runs `codex logout`. The Codex login in
+`~/.codex` is shared with every Codex tool on the computer, so this signs all of them out. The
+connect flow then appears so the person can sign in with any ChatGPT account. It is hidden
+while the OpenAI API key route is active. Never move, edit or delete `auth.json` on the
+person's behalf; the person's own Sign out is the way. Valo does not rotate
+accounts to get around plan limits.
+
 ### Alternative — Use an OpenAI API key
 
 Guide the person to **Settings → Model → Codex → Connection → OpenAI API key → Add OpenAI key…**. The secure
@@ -73,7 +81,7 @@ That toggle authorizes device-code sign-in. It does **not** grant file access or
 
 ### Step 2 — Pick Codex for a chat
 
-Back in Valo, use the model selector in the input toolbar to choose **Codex**. Or make it the default for new chats in **Settings → Model → Defaults → New chats → Default provider → Codex**. Today the provider picker locks after the first Send; transactional provider switching is designed but not shipped. Provider-native session state stays separate; the Valo card owns the readable conversation, so this temporary lock does not make one provider its lifetime identity.
+Back in Valo, use the model selector in the input toolbar to choose **Codex**. Or make it the default for new chats in **Settings → Model → Defaults → New chats → Default provider → Codex**. After the first Send, a chat can still switch between Claude and Codex in the same picker between turns; the next Send gives the new provider the chat's history (see **Switching provider mid-chat** in [chat.md](chat.md)). Other providers stay fixed once a chat starts. Provider-native session state stays separate; the Valo card owns the readable conversation, which is what lets the history move.
 
 ### Step 3 — Choose model and effort
 
@@ -173,6 +181,6 @@ Project transcript mirrors and historical blank-card filling are described in
 ## Tips
 
 - **Not connected?** Open **Settings → Model → Codex** and use the embedded connection flow.
-- **Switching providers** — start a fresh chat; see Step 2 for the current provider lock.
+- **Switching providers** — Claude ↔ Codex switches in the same chat from the model selector; for any other provider, start a fresh chat. See Step 2.
 
 **CLI updates.** Open **Settings → Model → Codex → Updates**. **Update automatically** is off by default and installs a separate copy for Valo chats. Fresh Codex processes use the update without restarting Valo.

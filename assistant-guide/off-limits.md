@@ -4,7 +4,8 @@
 
 To show the controls beside the chat, call `settings_control` with action `show` and page `protection-offlimits`. The person chooses what to block.
 
-- **Add a private folder.** Open **Settings → Protection → Off Limits**. Under **Custom locations**, choose **+ Add folder** and select the folder. Excluded Paths protects those locations during supported file operations. Off Limits takes priority over Allowed Folders.
+- **Pause the folder hooks.** Open **Settings → Protection → Protection** and switch **Off Limits** off. It starts on and comes back after 60 seconds unless the person selects **Keep off**. This removes both folder hooks from Claude and Codex. Running Codex chats refresh when idle. Turning it back on restores the saved custom locations and preset choices. Secret Files stays active. Disk search and desktop inspection also have their own path checks.
+- **Add a private folder.** Open **Settings → Protection → Off Limits**. Under **Custom locations**, choose **+ Add folder** and select the folder. Excluded Paths protects those locations during supported file operations. With Off Limits on, a location in both lists stays blocked.
 - **Change a preset.** Each folder has its own switch. **OS-sensitive** folders start on. **Privacy extras** start off because people often keep projects there. Optional presets include Kubernetes, Docker and Azure CLI folders. Check the rows shown on this computer.
 - **Explain a block.** Protected Folders blocks recognized access. On macOS this can prevent permission popups. On Windows, defaults include Chrome, Edge and Firefox profile data. Valo’s own data folder has an automatic exception under a protected parent. Windows Program Files permits structured Read, Grep and Glob operations. Writes and shell commands have no such exemption.
 

@@ -73,18 +73,18 @@ The file is the only source of truth. Valo watches it, so hand edits show up too
 
 **When a harness finishes, the strip slides away by itself.** Moving the file to
 `docs/archive/harnesses/` (the documented end of a harness) unlinks the chat and the strip slides
-out the way it slid in. Nothing else to do; to link the chat to a new plan, `create` or `update`
+out the way it slid in. Nothing else to do; to link the chat to a new plan, `create`, `update` or `replace`
 one. A file that is gone *without* an archived copy (deleted, or renamed) keeps the link and the
 strip says it cannot find the plan: if the file comes back (a branch switch, an undo), the
 checklist returns by itself. If it was renamed on purpose, run an `update` naming the new file to
 relink. The strip also slides away when another chat takes the harness. × and switching chats
 stay instant.
 
-**One chat shows a harness at a time: the latest chat to `create` or `update` it** (owner
+**One chat shows a harness at a time: the latest chat to `create`, `update` or `replace` it** (owner
 decision, 2026-10-02). When a new chat takes a harness (for example after a handoff), the strip
 moves to it, even if it is working in the background, and the previous chat's strip disappears.
 `read` never takes a harness. **A mini chat never takes one either:** it works for its parent and
-reports back, so its `create` or `update` gives the harness to the parent, whose panel keeps the
+reports back, so its `create`, `update` or `replace` gives the harness to the parent, whose panel keeps the
 checklist beside the minis. Only a handoff (no automatic way back) moves a harness. Team members can post to the shared board without taking ownership of the strip.
 
 ## Using the tool
@@ -102,12 +102,16 @@ checklist beside the minis. Only a handoff (no automatic way back) moves a harne
 - If posts change while the board is open, **Refresh** loads them when the person is ready. Reopening a changed board also loads them. Rows that cannot be cleaned up show their original wording. **Retry** requests missing notes after a temporary failure.
 - `create` adds a progress block to a new or existing harness (goal plus steps).
   If the chat has no linked harness, pass its file path in `harness`, for example `docs/harnesses/my-plan.md`.
+- On `create`, an optional `note` goes on the first step. Use `read` with `section` for one step including its detail and note.
+- To reorder or remove steps, first `read` without `section`. Then call `replace` with the complete ordered `sections` list.
+  Omitted IDs lose their steps and notes. Resolve waits before removing those steps. Matching IDs retain status, notes and omitted detail.
+  New IDs start fresh, so keep the ID when renaming a title. After any edit, including your own, read without `section` again and reconcile before retrying.
 - `update` changes one step: status, title (renames it), detail, note, or waiting instruction.
   An `update` with a new section id and a `title` adds a step directly under the last one.
   `goal` on an `update` rewrites the checklist's goal line, with or without a `section`.
 - When a call carries an argument its action does not use, the reply's first line names it
   ("Not used by update, so nothing changed for: …"). Nothing is dropped without saying so.
-- `read` returns the checklist. **`read` does not link the chat.** Only `create` and `update`
+- `read` returns the checklist. **`read` does not link the chat.** Only `create`, `update` and `replace`
   link the chat, so the strip appears only after one of those. To show the strip in a chat that
   has only read the harness, run an `update` (for example, set the step it is working on).
 - Titles and the goal are plain language a non-developer understands. Technical detail goes in

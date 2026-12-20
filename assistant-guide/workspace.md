@@ -8,7 +8,7 @@ For panel changes, read `get_layout_info` before resizing with `set_layout`. Use
 
 ## Chat Tabs
 
-By default, chat tabs run across the top. To hide them, open **Settings → Appearance → Layout** and turn off **Show chat tabs at the top**. On a visible tab, drag to reorder or click the pencil to rename. For a saved chat, × opens the close choices. **Archive** puts it away under **Chats**, where **Restore** reopens it. When offered, **Fold to schedules** hides the tab and keeps its [schedules](schedule-panel.md) running.
+By default, chat tabs run across the top. To hide them, open **Settings → Appearance → Layout** and turn off **Show chat tabs at the top**. On a visible tab, drag to reorder or click the pencil to rename. For a saved chat, × opens the close choices. **Archive** puts it away under **Chats**, where **Restore** reopens it. **Fold** (above Archive, for any top-tab chat) hides the tab into the **Folded** section of the left Chats panel; the chat keeps running, schedules included. See [Folded chats](data.md#folded-chats). Hover tips on the close menu: Fold says "Keeps running"; Archive says "Cancels schedules" only when the chat has schedules.
 
 **Tab indicators:**
 

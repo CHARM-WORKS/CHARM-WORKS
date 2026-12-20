@@ -6,7 +6,7 @@
 
 When a PreToolUse guard blocks a tool call, the assistant sees the guard's error message in the conversation. Stop and read the reason. Follow an explicit correction through the same Guard. A refusal by the person ends the attempt. The activity feed shows the blocked call and explanation.
 
-Use `request_guard_override` only for a clear false positive (`confidence: "confident"`) or genuine uncertainty about whether the rule applies (`confidence: "uncertain"`). Give the exact Guard name, blocked command, short summary of the action and risks, reasoning and confidence. All five fields are required. Never appeal a correct block or a user denial. Fixed boundaries and unknown Guard names are refused before a card appears.
+Use `request_guard_override` only for a clear false positive (`confidence: "confident"`) or genuine uncertainty about whether the rule applies (`confidence: "uncertain"`). Give the exact Guard name, blocked command, short summary of the action and risks, reasoning and confidence. All five fields are required. Never appeal a correct block or a user denial. The two Off Limits hooks (Excluded Paths and Protected Folders), fixed boundaries and unknown Guard names are refused before a card appears.
 
 When the request reaches the user, Valo shows a **Guard Override Request** in the chat.
 It shows the Guard, command, summary, reasoning and confidence. Confidence describes whether
@@ -20,8 +20,8 @@ Valo cancels the exception. After a confirmed **Allow**, retry the identical cal
 only if the Guard stopped it before it ran. If the action may already have run, stop and
 check the outcome. Never repeat a partial deletion or one with an unconfirmed result.
 
-Pending overrides also appear in a compact card on the right, even across projects and
-mini chats. It names the chat, falling back to its project if the name is unavailable.
+Pending overrides also appear in a compact pop-up just right of the chat, even across
+projects and mini chats. It names the chat, falling back to its project if the name is unavailable.
 It shows the summary or reasoning, flags uncertainty and explains that **Allow** pauses
 the Guard for other matching actions in the same chat too. Expand **command** to see the
 preview or choose **Go to chat** for details. If more requests are waiting, the first

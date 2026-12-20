@@ -22,15 +22,16 @@ in the open row. Account and key warnings are separate. Saving a replacement cle
 Claude, Codex, and Cursor show the key switch, with an info hint, once the key is ready or while the
 switch is already on, so the person can turn it off even if Passwords is locked.
 
-After its first Send, a chat's provider is currently locked: changing providers requires a new
-chat. This is an implementation limit; switching providers within the same chat is planned.
-The model within a provider can change between turns.
+After its first Send, a chat can switch between Claude and Codex from its **Model selector**
+between turns; the next Send carries the chat's history to the new provider (details in
+[chat.md](chat.md), **Switching provider mid-chat**). Every other provider, Local included, stays fixed and
+needs a new chat. The model within a provider can change between turns.
 
 ### Defaults
 
 Open **New chats** for **Default provider**, **Model** (except Cursor), and **Permission mode**. Claude, GLM and Codex chats can change modes from their toolbar. Claude and GLM honor the shared mode. Codex uses Custom permissions unless Ask for everything is selected. Gemini and Cursor use Custom permissions, and Local has no permission mode.
 
-In **Defaults → Context size**, open a model row to change its window in 50K steps from 200K to 1M. **Older models** holds earlier large-window models. Choosing a row edits only its size. Claude and GLM show when automatic compaction starts, leaving room for a reply. Codex controls its own trigger. Existing provider settings carry over to each eligible model. In Codex and GLM, **Model** opens the starting-model picker. Codex also has rows for **Memory**, **Permissions** and **Usage resets**. Expand a provider's connection row for account details and its API key row for key management. Missing required keys, install steps and sign-in recovery appear directly.
+In **Defaults → Context size**, open a model row to change its window in 50K steps from 200K to 1M. **Older models** holds earlier large-window models. Choosing a row edits only its size. Claude and GLM show when automatic compaction starts, leaving room for a reply. Codex controls its own trigger. Existing provider settings carry over to each eligible model. In Codex and GLM, **Model** opens the starting-model picker. Codex also has rows for **Memory**, **Permissions** and **Usage resets**. Expand a provider's connection row for account details and its API key row for key management. Missing required keys, install steps and sign-in recovery appear directly. While connected, every provider's connection row offers **Sign out**; switching accounts never requires it. Claude, Codex and Cursor sign out with their own CLI (Claude and Codex ask first, because those logins are shared with other apps on the computer). For GLM, Tinker, DeepSeek, Kimi and Gemini, Sign out makes Valo stop using the saved key: chats treat the provider as not connected, the key stays in Passwords, and **Sign in** on the same row uses it again. Sign out never deletes a key, and it never changes the default provider the person chose.
 
 In **Model > Defaults > Usage defaults**, **Ask the assistant to wrap up at 95% usage** is on by default
 and applies to Claude and Codex subscriptions. The 95% warning still appears when the switch is off.

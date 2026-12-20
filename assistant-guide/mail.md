@@ -78,6 +78,10 @@ can recover a missing username cache once the original identity loads.
 
 **There is no account recovery.** Save your secret key somewhere safe, such as a password manager. If you lose both the key and access to the vault, the identity is gone. Back up `vault.enc` too, but remember that a vault backup only helps if you know its password.
 
+## Writing a message
+
+The orange **New message** button sits beside your own address at the top of the Inbox. It opens a blank message; paste the recipient's npub or Valo address into **To**. Replying inside an open conversation also works.
+
 ## Spam — why your inbox stays quiet
 
 Anyone can write to a Valo Mail address. Valo sorts incoming mail:

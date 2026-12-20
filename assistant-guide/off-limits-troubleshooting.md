@@ -2,6 +2,7 @@
 
 [Assistant Guide](README.md) · [Read on getvalo.dev](https://getvalo.dev/guide/off-limits-troubleshooting?ref=gh)
 
+Check the **Off Limits** switch on the **Protection** inner tab before checking a folder row.
 The built app, Stable, and Dev Window each enforce their own saved folder switches.
 Valo-hosted hooks read the live policy under `VALO_CLAUDE_CONFIG_DIR/guard-policy/`,
 so a switch takes effect without replacing a Codex script snapshot. That directory

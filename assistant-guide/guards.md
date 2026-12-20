@@ -17,7 +17,7 @@ Guards are shell scripts that run automatically when an assistant uses a tool. T
 A Settings request names the Guard whose rules the person is looking at. Explain briefly
 what you can help with, then ask what they want protected or which rule surprised them.
 Offer a plain explanation or a supported rule change; read the limits below before promising
-one. Fixed built-in boundaries cannot be switched off or overridden. Keep the conversation
+one. Fixed built-in boundaries refuse individual overrides. Keep the conversation
 on the person's need, and never turn a help request into permission to weaken protection.
 
 Open **Settings → Protection**, then select the **Protection** inner tab. The sidebar opens **Off Limits** first. The **Protection** inner tab lists the shipped guards with their switches and rule lists; workflow hooks and Valo MemoryCode live in the **Automation** tab at the top of Protection. The left panel's Tools entry has two sub-tabs: **Tool Permissions** for each tool group's switch under **Ask before AI uses this.**, and **Tool Context** for the tool catalog and context controls.
@@ -34,9 +34,11 @@ For a version flagged as too new, **Try Older Version** asks the assistant to fi
 
 ## Fixed Built-In Boundaries
 
-The **Protection** inner tab has five Guard switches. Four pause for 60 seconds unless the person selects **Keep off**. **Untrusted Install Protection** requires Pro and stays off until re-enabled. A [chat override](guard-approval.md) leaves these settings unchanged.
+The **Protection** inner tab has six Guard switches. Five pause for 60 seconds unless the person selects **Keep off**. **Untrusted Install Protection** requires Pro and stays off until re-enabled. A [chat override](guard-approval.md) leaves these settings unchanged.
 
-Three separate background boundaries — **Secret Files**, **Excluded Paths**, and **Protected Folders** — appear as locked hooks in Automation, have no off switch and refuse overrides before a card appears.
+**Pause safety checks** pauses every Valo Guard and hook, including fixed checks, until Valo restarts. The Guard switches appear off and disabled during the pause. See [Protection settings](settings-protection.md#protection).
+
+**Secret Files** stays locked in Automation. The **Off Limits** switch on the Protection inner tab controls both **Excluded Paths** and **Protected Folders**. All three hooks refuse chat overrides.
 Their scripts inspect supported tool requests, including Terminal commands. This is command
 inspection, not an operating-system sandbox: indirect scripts and missing path context can
 fall outside what a hook can establish. Do not promise that an enabled switch proves every

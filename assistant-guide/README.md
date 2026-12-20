@@ -1,6 +1,6 @@
 # Valo Assistant Guide
 
-Valo 2.0.20 · [What Valo is](index.md) · [Guide on getvalo.dev](https://getvalo.dev/guide?ref=gh) · [Download Valo](https://getvalo.dev/download?ref=gh)
+Valo 2.0.21 · [What Valo is](index.md) · [Guide on getvalo.dev](https://getvalo.dev/guide?ref=gh) · [Download Valo](https://getvalo.dev/download?ref=gh)
 
 [Claude Code](claude.md) · [ChatGPT via Codex](codex.md) · [Ollama](settings-model.md#local) · [Cross-Chat](cross-chat.md)
 
@@ -120,7 +120,7 @@ Valo 2.0.20 · [What Valo is](index.md) · [Guide on getvalo.dev](https://getval
 - [Harnesses and Progress](harnesses.md) — Save a plan in Valo, track progress beside the project map and mark the decisions that need your attention.
 - [Delivery and restart](schedule-delivery.md) — Missed runs, confirmation, failed delivery and restart behavior
 - [Project groups](schedule-groups.md) — Group, move, cancel or recover timers and reminders
-- [Schedule panel](schedule-panel.md) — Search, pause, fold or restore scheduled chats
+- [Schedule panel](schedule-panel.md) — Search, pause and open scheduled chats
 - [Scheduled mini chats](schedule-minis.md) — Set a timer in a mini or restore it under its parent
 - [Minis and schedules](minis-and-schedules.md) — Follow a reference from an older guide
 

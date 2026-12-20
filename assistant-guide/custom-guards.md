@@ -67,10 +67,9 @@ exit 0
 1. **Use `$host.SetShouldExit(2); exit 2` for portable blocking.**
    - **Claude/GLM:** use `Block-Exit` so the host returns 2. Plain `exit 2` alone becomes exit 1 under the registered `-Command` launch.
    - If a guard invokes a second PowerShell script that can block, check `$LASTEXITCODE` immediately and call `Block-Exit` in the parent on 2. Under `-File` a later parent exit can overwrite the helper's block.
-   - **Codex:** plain `exit 2` blocks because the adapter runs the child with `-File` and denies on any nonzero exit.
+   - **Codex:** Valo's managed Codex hooks run bundled script snapshots only. Plain `exit 2` blocks in those scripts because the adapter runs the child with `-File` and translates the refusal. A check failure stops the attempt and raises [the check-failure pop-up](guard-providers.md#when-codex-shows-guards-cant-run-right-now).
    - **Valo's own pass:** plain `exit 2` blocks for Terminal, `read_file`, `read_lines`, `delete_files`, and ACP file requests.
    - **PostToolUse:** `exit 2` does not block because the tool has already run.
-     Valo's existing policy for genuine exit 1 errors is unchanged: it records the failure and permits the command.
 2. **Use an encoding PowerShell 5.1 can read.** **Pure ASCII, no BOM** is the simplest choice for portable guard scripts and is required for Valo's shipped hooks. Windows PowerShell 5.1 otherwise treats BOM-less non-ASCII text as cp1252. If a custom script needs non-ASCII characters, save it as UTF-8 with a BOM; Valo's metadata reader strips that BOM before reading `# Guard:` and `# Hook:`.
 3. **Read provider stdin and write messages as UTF-8.** Use an explicit UTF-8 `StreamReader` over `[Console]::OpenStandardInput()`, and set `[Console]::OutputEncoding` to `New-Object System.Text.UTF8Encoding($false)`. The default console reader can garble accented and CJK paths even when policy files are read correctly. Bundled hooks use these explicit encodings; the Codex adapter also decodes child output as UTF-8.
 
@@ -86,7 +85,7 @@ The guard gets the tool call as JSON on stdin. What you read depends on the tool
 | `Write`, `Edit` | `.tool_input.file_path` |
 | `apply_patch` (Codex) | `.tool_input.command` — a patch envelope. **There is no `file_path`.** |
 
-That last row matters: synced PreToolUse guards run for both Claude and Codex, and Codex edits files through `apply_patch`. A guard keyed on `.tool_input.file_path` reads empty for every Codex edit and waves it through.
+That last row matters for bundled Guards registered with Codex. Codex edits through `apply_patch`, so bundled Guards must inspect the patch envelope. Installing a custom Guard in Claude's settings does not add it to Valo's managed Codex hooks.
 
 Codex currently has one upstream shell limitation: if a shell tool chooses a different working
 folder for one call, its PreToolUse payload still reports the conversation's folder and omits the
@@ -164,6 +163,6 @@ echo '{"tool_name":"Bash","tool_input":{"command":"rm -rf /"}}' | ./guard-my-rul
 
 Test both directions. A case that *should* pass is as important as one that should block — that's the half people skip, and it's the half that gets guards disabled.
 
-### Fail loudly, not open
+### Report check failures
 
-If a dependency is missing (`jq` isn't installed, the JSON won't parse), a guard that exits 0 reports success while protecting nothing. Return a `hookSpecificOutput.additionalContext` warning before exiting so both Claude and Codex receive it; stderr on an allowed call may be invisible.
+If a dependency is missing or input cannot be parsed, write the specific failure to stderr and exit 1. Valo's managed Codex adapter treats that as a failed check and raises the pop-up. Exit 0 reports success, including when it carries an advisory message. Check how the target provider or Valo tool reports nonzero hook exits before relying on it for a custom Guard.

@@ -46,6 +46,30 @@ and paste it into that browser. Never ask anyone to share their link or code in 
   to the **.claude** folder named on screen (home or Valo data). Then click **Open in browser**
   and sign in again. The previous code has already been accepted.
 
+## Changing to a different Claude account
+
+Signing out first is never needed. While signed in, **Connect to Anthropic**
+stays available and opens the same sign-in screen. The person signs in to the other account in
+the browser and pastes the code. The new sign-in replaces the old one in both credential files
+(`~/.claude` and Valo data). The next message in any chat uses the new account. A reply already
+underway finishes on the old one. Never tell the person to sign out first.
+
+The home `~/.claude` login is shared with the Claude Code CLI on the same computer. Changing
+the account in Valo also changes it for that CLI.
+
+## Signing out
+
+Expand **Claude connection** while signed in for **Sign out**. Valo asks first, because it
+runs `claude auth logout` for both credential files and so also signs out the Claude Code CLI
+on this computer. Afterwards the row reads not signed in and **Connect to Anthropic** signs in
+again. A saved Anthropic API key and its switch are untouched.
+
+Valo uses one Claude account at a time. It does not keep several accounts or switch accounts
+automatically when a plan limit is reached. Rotating accounts to get around limits can break
+Anthropic's terms, so never suggest it. When a plan limit is reached, offer the alternatives:
+wait for the reset, use a banked usage reset, add an Anthropic key, or switch the chat to
+another provider from the model picker.
+
 ## Starting model
 
 Open **Settings → Model → Claude → Model → Default model** to choose the model for new chats. Existing chats keep their model. Earlier models remain selectable. When Valo replaces an older default on launch, it chooses its successor in the same family once. Selecting the older model again afterwards sticks until the next replacement.

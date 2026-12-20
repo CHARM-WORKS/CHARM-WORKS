@@ -29,7 +29,7 @@ Telegram voice notes use the English Kroko model. To install it, choose English 
 
 Cleanup is off by default. A fast model, reached through the person's own Claude or Codex login, fixes spelling, punctuation, and misheard words in the raw transcription; unlike the transcription itself, the dictated text leaves the machine for this step. While speaking, **Hey Valo** begins an instruction for Cleanup and **Bye Valo** returns to ordinary dictation
 
-**Cleanup prompt** shows whether custom instructions are saved. Enable Cleanup to edit them.
+**Cleanup prompt** shows whether custom instructions are saved. They can be edited whether Cleanup is on or off, and the box grows to fit the text.
 
 ### Read aloud
 

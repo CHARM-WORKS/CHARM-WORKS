@@ -17,6 +17,12 @@ often, so verify before repeating them as current fact.
 
 After choosing ChatGPT or Claude, **Back** followed by **Set up later in Settings** keeps the last
 choice as the new chat default. Skipping without a choice leaves Claude as the fresh-install default.
+That fallback is not treated as a choice: if Claude can't take chats (not installed or not signed
+in) and Codex is connected, at startup or when Codex connects in **Settings → Model → Codex**, Valo
+makes Codex the default, without a notice. This automatic switch never
+replaces a default the person picked (partner picker, Claude sign-in during setup, or the Default
+provider dropdown), even after that provider signs out; the person can still change the default any time in
+**Settings → Model → Defaults**. Only Codex is filled in automatically for now.
 A first Send can offer **Install Codex**, **Sign in** for Codex, or **Install Claude**, according to
 that chat's provider. After setup the person sends again. **Local** requires no provider account: it runs on the person's computer with Ollama
 and a downloaded model that fits the hardware. It isn't a bundled assistant or an automatic

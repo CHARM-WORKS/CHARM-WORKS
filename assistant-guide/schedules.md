@@ -8,7 +8,7 @@
 
 For other providers, check whether this chat has `set_schedule` before offering to set the reminder. If the tool is absent, give the same clock-popup directions.
 
-**When a reminder fires:** if Valo is in front, it appears as a **Reminder** notice in the corner and stays until the person closes it with the ×. Several reminders stack, with a **Close all** button. It also shows on the first-run and reconnect screens. Restarting Valo clears any still open. If Valo is in the background, the person gets an operating-system notification instead.
+**When a reminder fires:** if Valo is in front, it appears as a **Reminder** notice just right of the chat and stays until the person closes it with the ×. Several reminders stack, with a **Close all** button. It also shows on the first-run and reconnect screens. Restarting Valo clears any still open. If Valo is in the background, the person gets an operating-system notification instead.
 
 `set_schedule` creates a timer for the
 requesting chat; editing keeps its destination. Inspect the inventory before changing an
@@ -34,9 +34,9 @@ repeat interval preserves the next wake; changing the first delay moves it.
 | - | - |
 | [Delivery and restart](schedule-delivery.md) | Missed runs, confirmation, failed delivery and restart behavior |
 | [Project groups](schedule-groups.md) | Group, move, cancel or recover timers and reminders |
-| [Schedule panel](schedule-panel.md) | Search, pause, fold or restore scheduled chats |
+| [Schedule panel](schedule-panel.md) | Search, pause and open scheduled chats |
 | [Scheduled mini chats](schedule-minis.md) | Set a timer in a mini or restore it under its parent |
 
 ## Scheduled mini chats
 
-[Create a timer in a mini chat or restore a folded mini](schedule-minis.md).
+[Create a timer in a mini chat or fold a scheduled mini](schedule-minis.md).
