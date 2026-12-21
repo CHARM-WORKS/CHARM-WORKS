@@ -12,6 +12,11 @@ Project-specific scripts live in `<project>/.claude/hooks/`.
 
 ### Codex compatibility
 
+Codex runs enabled hooks it already trusts while Valo checks their status. It skips untrusted
+hooks. If the log says `Guard trust pending at thread selection`, chat continues and Valo
+checks the selected thread in the background. Look for `Guards armed late` or `Guards re-armed in background` for the same chat. These confirm coverage at verification time. They cannot
+establish which earlier actions were checked.
+
 The Protection switches in Valo are global. They apply in every project, and Codex receives
 their enabled **PreToolUse security guards** from
 `~/.claude/hooks/` whose filenames start with `guard-`, plus Valo

@@ -21,7 +21,7 @@ alone doesn't prove receipt. Check for an answer before relying on the message o
 `list_chats` defaults to the caller (marked `(you)`) and all descendants, including minis opened by
 minis. Each descendant names its parent. Lines show current activity and any background work by
 kind, count and elapsed time, without command text. `model:` gives the chat's current model as
-the model picker names it (`6.2 Astra`, `Opus 5.5`), without the provider; people often name chats
+the model picker names it (`6.2 Astra`, `Opus 5.6`), without the provider; people often name chats
 this way. It is absent when the chat never recorded its provider. `sleeping` describes the provider process;
 the chat may still have a Terminal command running. Filters narrow that list.
 

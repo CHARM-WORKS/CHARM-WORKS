@@ -35,8 +35,7 @@ Automatic updates need a completed download, acknowledged draft saves, and a suc
 crash, unfinished download, or failed preparation is not an installation opportunity.
 
 **Windows:** In-app updates require a registered installation matching the running copy.
-Local swap builds skip scheduled release checks even when copied to a different folder;
-**Check for updates** in Settings is still available. An unpacked release or an installation
+Local swap builds check for releases on the usual schedule, like any other copy. An unpacked release or an installation
 with two registrations pointing to different folders still gets update notices,
 but Valo does not fetch setup or install on quit. **Download for Windows** in the notice or
 Account → Updates opens getvalo.dev/download. Close Valo before running the downloaded installer.

@@ -14,7 +14,7 @@ Valo supports models from nine AI providers. A question about models usually mea
 
 | Provider | Connection | Model examples and provider guides |
 | - | - | - |
-| Claude | Anthropic sign-in or API key | [Fable 5.2, Opus 5.5, Sonnet 5.5](claude.md) |
+| Claude | Anthropic sign-in or API key | [Fable 5.2, Opus 5.6, Sonnet 5.6](claude.md) |
 | Codex | ChatGPT sign-in or OpenAI API key | [GPT 6.3 Astra, 6.2 Sol, 6.1 Terra](codex.md) |
 | GLM | Z.AI Coding Plan key | [GLM 5.4, 5.3, 5.1](glm.md) |
 | Tinker | Thinking Machines key | [Inkling 2 Small](tinker.md) |
