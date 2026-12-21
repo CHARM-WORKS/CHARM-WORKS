@@ -62,9 +62,9 @@ the map is visible, beside open mini chats, and throughout **Agents/Preview** or
 switching. Both sides get narrower to make room, so the checklist stays beside the work.
 An ordinary file or activity view outside preview mode keeps its full width.
 **×** hides the strip for that chat until Valo restarts. The orange **Progress** button beside
-the slider brings it back while minis or preview mode are open; the map also has a **Progress**
-button beside **Map settings**. When the panel is narrow, the strip covers the content instead
-of squeezing it; close it to use the content, then reopen it from the same button.
+the slider brings it back wherever the strip can show (the map, minis, or preview mode). When
+the panel is narrow, the strip covers the content instead of squeezing it; close it to use the
+content, then reopen it from the same button.
 
 The strip belongs to the active parent chat and project. Focusing a mini or switching between
 its work and the preview does not transfer checklist ownership.

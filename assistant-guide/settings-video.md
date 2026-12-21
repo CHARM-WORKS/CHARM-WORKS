@@ -18,7 +18,7 @@ This tab holds the Seedance video connection and generation defaults.
 placeholder or an error, diagnose the symptom using [video-generation.md](video-generation.md)
 rather than assuming the key is wrong.
 
-The dots in **Connection** show the first unfinished step. **Make a password** → **Create password**
+The dots in **Connection** show the first unfinished step. **Make a password** → [save and confirm the vault password](secrets.md#creating-the-vault) → **Create password**
 or **Unlock your Keyguard vault** → **Unlock** opens the existing Keyguard dialog. Skip this if unlocked.
 At **Get your BytePlus key**, **Get help from your assistant** reveals the setup request actions above.
 BytePlus moves its console pages, so check the current steps in the guide before giving directions.

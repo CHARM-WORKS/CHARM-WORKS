@@ -76,8 +76,19 @@ the whole file's blast radius. If a current answer cannot finish, **Try again** 
 
 ## Map Settings
 
-**Map settings**, above the map, opens a panel beside it. Changes apply immediately;
-Esc closes the panel.
+The **cog** at the end of the slider row (named **Map settings**) opens a panel beside the map.
+It appears only when the slider is all the way at **Map**, since the look is usually set once;
+slide fully to Map to find it. Changes apply immediately; Esc closes the panel.
+
+**File search** is the 🔍 right after the slider (named **Search files**). Clicking it opens a
+field over the rest of the row; typing highlights matching files on the map with a count,
+Enter / Shift+Enter fly to the next or previous match, and
+Esc or **×** clears the search and puts the camera back. It is hidden when the slider is
+all the way at **Code**, since no map is showing.
+
+The **Index Project** button on the map has no Pro mark of its own. On Free, clicking it opens the
+Valo Search Pro card; on Pro, its dropdown lists what indexing turns on, with **Pro** beside
+Valo Search. Once a project is indexed the button goes away.
 
 A **connection** is a relationship between files, used for sorting, colour and highlighting,
 and drawn as a thread of the web. A **trail** is a line showing live activity. A **ring** is a

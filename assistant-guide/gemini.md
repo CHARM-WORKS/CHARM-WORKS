@@ -16,7 +16,7 @@ ticks and steps that are already done are skipped. The walk stays until the tab 
 
 1. **Install Gemini** → **Install** (the same managed install and progress bar described below;
    a failure shows its message and **Try again**).
-2. **Make a password** → **Create password** ("Your key will be saved in Valo Keyguard, your personal
+2. **Make a password** → [save and confirm the vault password](secrets.md#creating-the-vault) → **Create password** ("Your key will be saved in Valo Keyguard, your personal
    encrypted vault.") or, for a locked vault, **Unlock your Keyguard vault** → **Unlock**. Both open
    the usual vault dialog. Skipped when the vault is already unlocked.
 3. **Get your free key** → **Open Google AI Studio ↗**, with a small drawing of the two clicks
@@ -25,7 +25,7 @@ ticks and steps that are already done are skipped. The walk stays until the tab 
 4. **Paste your key** → **Paste key…** opens Valo's add-password dialog with the name `gemini`
    filled in. **Back** returns to step 3.
 
-Then **Gemini is ready ✓** with **Back to your message** when a chat's send failed before setup (it
+Then **Gemini is connected ✓** with **Back to your message** when a chat's send failed before setup (it
 puts that text back in that chat's empty message box and closes Settings; nothing is sent until
 the person presses Enter), otherwise **Start chatting**, which closes Settings. The Info Dot beside
 the dots holds the only extra words: the password can't be reset by Valo; free keys have daily

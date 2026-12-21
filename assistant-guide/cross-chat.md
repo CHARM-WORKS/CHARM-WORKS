@@ -24,6 +24,12 @@ kind, count and elapsed time, without command text. `model:` gives the chat's cu
 the model picker names it (`6.2 Astra`, `Opus 5.5`), without the provider; people often name chats
 this way. It is absent when the chat never recorded its provider. `sleeping` describes the provider process;
 the chat may still have a Terminal command running. Filters narrow that list.
+
+Use `scope: "all"` with an exact `projectId` from `list_projects` to list one project's chats.
+A chat-title miss that recognizes a project supplies the same follow-up call. The project ID
+narrows the selected scope along with any other filters. Use `null` for global chats and omit
+`projectId` for Lost chats. If the inventory may be incomplete, an empty listing only means
+Valo found no matches in the available inventory.
 Before a build or restart, use `list_chats({ scope: "all", status: "working" })`.
 `working` uses the same live-work inventory as restart warnings: replies, background shells,
 Terminal commands, monitors, agents and voice messages in progress. Voice includes the

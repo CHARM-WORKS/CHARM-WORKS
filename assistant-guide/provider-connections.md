@@ -50,7 +50,7 @@ ask them to inspect or edit the credentials file.
 
 For someone who wants Codex without a ChatGPT subscription, or wants to continue after plan
 limits are reached, explain the separate per-use API bill. Guide them one step at a time to
-**Settings → Model → Codex → Connection → OpenAI API key → Add OpenAI key…**, then
+**Settings → Model → ChatGPT → Connection → OpenAI API key → Add OpenAI key…**, then
 **Use the API key for Codex chats**. Settings links to
 [OpenAI's keys page](https://platform.openai.com/api-keys). The secure dialog fills in
 **`openai`**; adding through **Passwords → Add a password** works with that exact name too.
@@ -92,7 +92,7 @@ In **Settings → Model**, choose GLM, DeepSeek, Kimi or Tinker. **Set up GLM**,
 **Set up Kimi** and **Set up Tinker** in chat open the same pages. Completed steps show green ticks
 and are skipped. The **i** explains billing and provider details.
 
-1. **Make a password** → **Create password**, or **Unlock your Keyguard vault** → **Unlock**.
+1. **Make a password** → [save and confirm the vault password](secrets.md#creating-the-vault) → **Create password**, or **Unlock your Keyguard vault** → **Unlock**.
    Unlocking can finish setup if the key is already saved.
 2. **Get your key** opens the provider’s site and advances to Paste. **I already have a key**
    skips the site. **Back** returns to the key page step.

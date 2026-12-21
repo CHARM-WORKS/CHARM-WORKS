@@ -6,7 +6,7 @@
 
 Clicking **Model** lands on Defaults. Each provider has its own tab at the top of the Model page. All are available in every build.
 
-Claude, Codex, GLM, Tinker, DeepSeek, Kimi, Gemini, and Cursor put **Connection** first, followed by **Model** where
+Claude, ChatGPT, Gemini, DeepSeek, Kimi, GLM, Tinker, and Cursor put **Connection** first, followed by **Model** where
 the provider already offers model settings. Claude, Codex and Gemini show a pulsing dot on **Updates** when a newer version is available.
 The CLI row shows the installed version and offers **Update** when one is available. For a Codex desktop, Homebrew or standalone installation, **Update for Valo** installs a separate official copy for Valo chats. The Codex desktop app still updates itself. **Update automatically** is off by default for each CLI. See [Claude CLI updates and recovery](claude.md#cli-updates-and-recovery) for automatic updates and the previous executable. Codex uses its own copy for automatic updates, including when the existing installation came from npm, the desktop app, Homebrew, or a standalone installer. Gemini keeps using the release tested with Valo for its managed installation. Fresh processes use the updated CLI without restarting Valo. An open Settings window briefly shows the installed version in its header. A running CLI update, its result,
 and its recovery action stay visible even while **Updates** is closed. The **Claude connection**, **Codex
@@ -24,9 +24,9 @@ in the open row. Account and key warnings are separate. Saving a replacement cle
 Claude, Codex, and Cursor show the key switch, with an info hint, once the key is ready or while the
 switch is already on, so the person can turn it off even if Passwords is locked.
 
-After its first Send, a chat can switch between Claude and Codex from its **Model selector**
+After its first Send, a chat can switch between any cloud providers from its **Model selector**
 between turns; the next Send carries the chat's history to the new provider (details in
-[chat.md](chat.md), **Switching provider mid-chat**). Every other provider, Local included, stays fixed and
+[chat.md](chat.md), **Switching provider mid-chat**). Local stays fixed in both directions and
 needs a new chat. The model within a provider can change between turns.
 
 ### Defaults
@@ -56,11 +56,11 @@ See [Claude connection status](claude.md#connection-status) for sign-in and bill
 
 See [Claude (Anthropic)](claude.md) for connection, model and usage details.
 
-### Codex
+### ChatGPT
 
-Codex (OpenAI). ChatGPT sign-in, an optional OpenAI key in Passwords with **Use the API key for Codex chats** to choose the billing route, the starting model for new Codex chats (also available in **Defaults**). The default assistant is selected in **Defaults**. Each chat has separate model and thinking pickers.
+**ChatGPT** (OpenAI Codex). ChatGPT sign-in, an optional OpenAI key in Passwords with **Use the API key for Codex chats** to choose the billing route, the starting model for new Codex chats (also available in **Defaults**). The default assistant is selected in **Defaults**. Each chat has separate model and thinking pickers.
 
-Under **Model → Codex**, open [Maximum background agents](codex.md#maximum-background-agents). The default is 8 per chat. The person can use the slider for 1–100 or type a higher number beside it and press Enter. The assistant can show the page with `settings_control` using `action: "show"` and `page: "model-codex"`.
+Under **Model → ChatGPT**, open [Maximum background agents](codex.md#maximum-background-agents). The default is 8 per chat. The person can use the slider for 1–100 or type a higher number beside it and press Enter. The assistant can show the page with `settings_control` using `action: "show"` and `page: "model-codex"`.
 
 See [Codex (OpenAI)](codex.md) for connection, model and usage details.
 

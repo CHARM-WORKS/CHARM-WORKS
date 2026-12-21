@@ -17,6 +17,10 @@ Valo stores secrets on the person's machine. In short: the assistant only ever n
 1. **Storage** — One AES-encrypted vault (`vault.enc`) in the Valo data folder serves every project. Its password works across macOS, Windows, and Linux; the lock is not tied to a machine.
 2. **Usage** — Keyguard reads the secret locally, gives it to the requested command or authentication service, and returns sanitized output. A provider such as Z.AI may receive its own credential for authentication, but not through the conversation.
 
+## Creating the vault
+
+In **Make a password**, enter a master password of at least eight characters and confirm it. Save it somewhere safe, then tick **I saved this password somewhere safe** to enable **Create password**. The dialog explains that nobody, including Valo, can recover the password. If the person loses it, they lose access to the saved keys.
+
 ## Adding a secret
 
 **Passwords with spaces** belong in **Passwords → Add a password** in the left sidebar. The chat card's **Key** field removes all whitespace, even from typed text, and has no Undo. Never ask the person to put a credential in a chat message.
@@ -27,7 +31,7 @@ Valo stores secrets on the person's machine. In short: the assistant only ever n
 - **JSON / File** accepts valid JSON. Pasting a complete JSON object or array into **Password or key** switches tabs automatically. Spaces inside JSON strings survive. Choose [**Card**](password-form-filling.md) for a payment card.
 - Enter **Service name** and the value. Expand **Add a nickname** for optional search terms, then choose **Save**. A masked field has an eye icon beside its label (tooltip **Show** / **Hide**) that reveals what the person typed, on their screen only.
 
-If a password with that name already exists, Save stops and says so first: saving would replace the active value. Encrypted recovery copies may retain the old value; do not promise that recovery is available. **Replace** saves over it; **Cancel** (or Escape) goes back to the form with everything kept, so you can pick another name. Valo does not suggest one. The vault itself also refuses to replace a password unless the dialog says the person chose to, so the warning still appears when the Passwords list had not loaded yet. **Replace key…** in Settings → Model → Claude, Codex, GLM, Gemini or Cursor, or Settings → Video, is already that choice: its dialog is titled **Replace a password**, its button says **Replace**, and it does not ask a second time (renaming to a different taken name still asks).
+If a password with that name already exists, Save stops and says so first: saving would replace the active value. Encrypted recovery copies may retain the old value; do not promise that recovery is available. **Replace** saves over it; **Cancel** (or Escape) goes back to the form with everything kept, so you can pick another name. Valo does not suggest one. The vault itself also refuses to replace a password unless the dialog says the person chose to, so the warning still appears when the Passwords list had not loaded yet. **Replace key…** in Settings → Model → Claude, ChatGPT, GLM, Gemini or Cursor, or Settings → Video, is already that choice: its dialog is titled **Replace a password**, its button says **Replace**, and it does not ask a second time (renaming to a different taken name still asks).
 
 ### Save a password in chat
 

@@ -24,9 +24,10 @@ check the outcome. Never repeat a partial deletion or one with an unconfirmed re
 
 Pending overrides also appear in a compact pop-up just right of the chat, even across
 projects and mini chats. It names the chat, falling back to its project if the name is unavailable.
-It shows the summary or reasoning, flags uncertainty and explains that **Allow** pauses
-the Guard for other matching actions in the same chat too. Expand **command** to see the
-preview or choose **Go to chat** for details. If more requests are waiting, the first
+It shows the same reasoning as the chat card, falling back to the action summary only
+when reasoning is missing. Expand the Guard name to see the command preview when available,
+any uncertainty warning and the scope of **Allow**. Choose **Go to chat** for details.
+If more requests are waiting, the first
 card shows how many more. Both views refer to the same request. A confirmed Allow or Deny
 closes the popup for that request. **Open original chat** on a notice takes you to the
 chat that asked, even if the popup has moved on. **Dismiss** clears the notice only.

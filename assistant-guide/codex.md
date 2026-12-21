@@ -6,7 +6,7 @@
 
 Use OpenAI's Codex as the engine behind a chat instead of Claude. Valo's built-in connection uses a ChatGPT account by default, with availability and usage limits varying by plan. An optional OpenAI API key saved in Passwords offers a second route, billed per use. If the Codex CLI is already authenticated with an API key, Valo can use that login too. Valo gives Codex the same project and shared Valo tools where supported, with provider-specific differences documented in [tools.md](tools.md).
 
-> **For the assistant:** First check **Settings → Model → Codex** (or ask the user).
+> **For the assistant:** First check **Settings → Model → ChatGPT** (or ask the user).
 > Expand **Codex connection** to see the route. **Connected** reflects a successful login,
 > ChatGPT-backed reply or usage lookup, not a fresh test of whether a chat can run.
 > **Sign-in saved** means the credential is present but unconfirmed. **Key didn't work**
@@ -26,13 +26,27 @@ can open the ChatGPT sign-in for you.
 
 ### Step 1 — Connect
 
-Open **Settings → Model → Codex**. If **Sign-in saved** appears without a warning, try a
+Open **Settings → Model → ChatGPT**. If **Sign-in saved** appears without a warning, try a
 message. The sign-in buttons appear in the setup or recovery flow, not on every ready account.
-**Connect with ChatGPT** installs Codex if needed and starts browser sign-in.
+Setup is a short walk, one step at a time, with dots on top and a green tick per finished step:
+
+1. **Get Codex** (only when Codex is missing): "A one-time download, about N MB." and
+   **Download Codex**. A progress bar shows the download; **Cancel** stops it and nothing is
+   installed. (An npm install has no Cancel; npm can't be stopped midway.)
+2. **Sign in with ChatGPT**: a small sketch of what the browser will show (OpenAI sign-in, then
+   a "Signed in to Codex" page to close), then **Open in browser** and **Copy link**, equal
+   choices. Copy link is for a browser profile other than the default. Valo asks Codex for the
+   link; Codex itself never opens a browser on this route. While waiting, the step reads
+   **Finish in your browser** with **Cancel** and a swap to the other choice.
+3. **Codex is connected ✓**, plus **Back to your message** if a message was waiting for setup.
+
+Older Codex builds can't hand over the link: then **Open in browser** falls back to `codex login`
+(which opens the default browser itself) and **Copy link** explains it is unavailable.
+The (i) on each step holds the extra explanation, including **Check my connection**.
 
 **Check my connection** rechecks local status. After a rejected or unconfirmed sign-in,
 the same stored credential cannot clear the warning. Complete a new Valo-launched login
-(browser or code), then use **Check my connection** if polling has stopped. A successful
+(browser or code), then use **Check my connection** (behind the step's (i)). A successful
 ChatGPT-backed reply also clears the warning. A key-backed reply does not.
 
 **Codex couldn't confirm your sign-in** does not prove the session expired. **Usage resets**
@@ -51,7 +65,7 @@ accounts to get around plan limits.
 
 ### Alternative — Use an OpenAI API key
 
-Guide the person to **Settings → Model → Codex → Connection → OpenAI API key → Add OpenAI key…**. The secure
+Guide the person to **Settings → Model → ChatGPT → Connection → OpenAI API key → Add OpenAI key…**. The secure
 add-password dialog fills in the name **`openai`**. Settings links to
 [OpenAI's keys page](https://platform.openai.com/api-keys). Keep the value in that dialog,
 never chat. Once saved, Settings shows **OpenAI API key saved**, **Replace key…**, and
@@ -91,13 +105,13 @@ For most coding and everyday work, start with **6.2 Sol**. Choose **6.3 Astra** 
 genuinely needs the strongest model; **5.6 Sol** remains available for older chats and
 comparisons.
 
-Choose the starting model for new Codex chats in **Settings → Model → Defaults → New chats → Model** or **Settings → Model → Codex → Model → Default model**. Both edit the same setting; Defaults shows the row only while Codex is the default provider, while the Codex tab always shows it. New Codex chats save that starting choice; changing Settings later does not switch their saved model. When Valo files a model under **Older models** because a newer one replaced it (6.1 Sol and 6 Sol by 6.2 Sol, 6 Astra and 6.2 Astra by 6.3 Astra, 5.6 Terra by 6.1 Terra), a starting choice on the older model moves to the newer one on the next launch, once. Choosing the older model again afterwards sticks until the next replacement. Luna and 5.5 have no same-line replacement and do not move. Your default assistant is a separate choice in Defaults. If OpenAI cannot serve a selected model, the chat keeps its history and selected model so you can choose another.
+Choose the starting model for new Codex chats in **Settings → Model → Defaults → New chats → Model** or **Settings → Model → ChatGPT → Model → Default model**. Both edit the same setting; Defaults shows the row only while Codex is the default provider, while the **ChatGPT** tab always shows it. New Codex chats save that starting choice; changing Settings later does not switch their saved model. When Valo files a model under **Older models** because a newer one replaced it (6.1 Sol and 6 Sol by 6.2 Sol, 6 Astra and 6.2 Astra by 6.3 Astra, 5.6 Terra by 6.1 Terra), a starting choice on the older model moves to the newer one on the next launch, once. Choosing the older model again afterwards sticks until the next replacement. Luna and 5.5 have no same-line replacement and do not move. Your default assistant is a separate choice in Defaults. If OpenAI cannot serve a selected model, the chat keeps its history and selected model so you can choose another.
 
 If no Codex model has been chosen yet, the picker says **Choose a model**. Existing unspecified selections and first-time unset settings retain Codex's configured behavior until you choose a name. Valo does not label that behavior as Sol or as automatic model routing, and applies no per-model prompt to it.
 
 #### Maximum background agents
 
-In **Settings → Model → Codex → Maximum background agents**, choose how many helpers Codex can run at once in each chat. The default is 8. Use the slider for 1–100 or type a positive whole number in the box beside it. Press Enter or click away to save. Above 100, the slider stays at the right edge and the box and row show the actual limit. Valo rejects numbers it cannot store exactly. The limit excludes the main assistant and does not restrict how many Valo mini chats can open. A higher setting does not guarantee that many agents can run. More agents can use the plan allowance faster or increase API costs.
+In **Settings → Model → ChatGPT → Maximum background agents**, choose how many helpers Codex can run at once in each chat. The default is 8. Use the slider for 1–100 or type a positive whole number in the box beside it. Press Enter or click away to save. Above 100, the slider stays at the right edge and the box and row show the actual limit. Valo rejects numbers it cannot store exactly. The limit excludes the main assistant and does not restrict how many Valo mini chats can open. A higher setting does not guarantee that many agents can run. More agents can use the plan allowance faster or increase API costs.
 
 In the chat's model picker, **Thinking → Ultra** lets Codex delegate without an explicit request. It leaves the limit alone. At other thinking levels, ask for parallel work explicitly. Moving the slider does not launch agents. An open chat uses the new limit the next time the person sends a message after current work finishes and agent results arrive. Valo passes the value to its own Codex processes and leaves the shared Codex configuration file alone.
 
@@ -114,7 +128,7 @@ Two things worth knowing:
 
 ### Step 5 — Choose whether Codex remembers between chats (optional)
 
-**Settings → Model → Codex → Memory** controls Codex's own local memory. **Use memories between chats** is on for a new Valo user and off for an existing user until they choose otherwise. Turning it off prevents Codex from both reading saved Codex memories and learning new ones when a Codex chat next starts or resumes. It does not delete memories already on disk.
+**Settings → Model → ChatGPT → Memory** controls Codex's own local memory. **Use memories between chats** is on for a new Valo user and off for an existing user until they choose otherwise. Turning it off prevents Codex from both reading saved Codex memories and learning new ones when a Codex chat next starts or resumes. It does not delete memories already on disk.
 
 Claude has its own switch under **Settings → Model → Claude**. The two stores remain provider-specific; neither switch merges or migrates them. These automatic provider memories are also separate from Valo MemoryCode, which is deliberate shared project knowledge stored with the project.
 
@@ -140,7 +154,7 @@ message. Telegram delivery requires the existing [Telegram setup](telegram.md).
 
 ### Banked usage resets
 
-With a ChatGPT sign-in, **Settings → Model → Codex → Usage resets** shows any one-time Codex resets on the account, including their expiry date with the month as a word ("Expires Dec 1, 2026"). **Use reset** opens a second confirmation before redeeming one. A full reset refreshes the five-hour and weekly usage limits and moves the next weekly reset date. The **Refresh resets** button fetches the latest account state. API-key-only connections do not have ChatGPT-plan resets.
+With a ChatGPT sign-in, **Settings → Model → ChatGPT → Usage resets** shows any one-time Codex resets on the account, including their expiry date with the month as a word ("Expires Dec 1, 2026"). **Use reset** opens a second confirmation before redeeming one. A full reset refreshes the five-hour and weekly usage limits and moves the next weekly reset date. The **Refresh resets** button fetches the latest account state. API-key-only connections do not have ChatGPT-plan resets.
 
 A failed reset lookup is not a zero balance. Look for a warning under **Codex connection** on a 401, or an error by **Usage resets** for other lookup failures. The list comes from Codex's account service and can change independently of Valo.
 
@@ -180,7 +194,7 @@ Project transcript mirrors and historical blank-card filling are described in
 
 ## Tips
 
-- **Not connected?** Open **Settings → Model → Codex** and use the embedded connection flow.
-- **Switching providers** — Claude ↔ Codex switches in the same chat from the model selector; for any other provider, start a fresh chat. See Step 2.
+- **Not connected?** Open **Settings → Model → ChatGPT** and use the embedded connection flow.
+- **Switching providers** — a Codex chat can switch to any other cloud provider (and back) in the same chat from the model selector; only Local needs a fresh chat. See Step 2.
 
-**CLI updates.** Open **Settings → Model → Codex → Updates**. **Update automatically** is off by default and installs a separate copy for Valo chats. Fresh Codex processes use the update without restarting Valo.
+**CLI updates.** Open **Settings → Model → ChatGPT → Updates**. **Update automatically** is off by default and installs a separate copy for Valo chats. Fresh Codex processes use the update without restarting Valo.

@@ -24,7 +24,7 @@ reciting a menu path.
 
 Nested details open independently. Guard explanations can stay open together for comparison. Warnings and work in progress stay visible. Search opens a matching row temporarily and leaves it open if the person uses it.
 
-**Orange dot on the Settings gear.** Hover the gear for the reason. For a CLI update, open **Model → Claude**, **Model → Codex** or **Model → Gemini** and follow the dot to **Updates**. For Claude connection attention, open **Model → Claude → Claude connection** to check its status.
+**Orange dot on the Settings gear.** Hover the gear for the reason. For a CLI update, open **Model → Claude**, **Model → ChatGPT** or **Model → Gemini** and follow the dot to **Updates**. For Claude connection attention, open **Model → Claude → Claude connection** to check its status.
 
 Assistant help uses one short line with **Copy to assistant** and **Send to assistant**.
 Copy leaves a request on the clipboard; Send starts it in the current regular chat while

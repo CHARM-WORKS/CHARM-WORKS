@@ -10,38 +10,45 @@ If Claude cannot connect to Anthropic, Valo leaves the existing workspace, chats
 composer, and resend available. The Settings gear gains its usual orange attention dot.
 Valo never opens Settings, starts OAuth, or diagnoses an expiry or rotation from this state.
 
-Open **Settings → Model → Claude** to see the current provider-named connection status.
-**Connect to Anthropic** starts the established sign-in flow only when you choose it.
-The action has the same neutral label in every connection state; it does not imply a
-previous sign-in. The separate Connection line reports the current status.
-The Connection line distinguishes **Claude is signed in to Anthropic.**, **Claude is not signed
-in to Anthropic.**, and **Claude is using your API key. Your Anthropic sign-in, if any, is resting.**
-If the row asks for sign-in again, use **Connect to Anthropic**. A check in progress
-or unavailable status alone does not mean the person is signed out.
+Open **Settings → Model → Claude**. When Claude needs setup or sign-in, Settings opens
+the numbered walkthrough at the next step. **Open in browser** or **Copy link** prepares
+the link. After connecting, choose **Start chatting** or **Back to your message**.
+If Claude is already connected, **Claude connection** shows the current route.
 Sign-in uses the person's Claude subscription; an optional Anthropic key in Passwords bills per
 use. The billing route is controlled in Settings → Model → Claude → Connection.
 
-### Pasting the sign-in code
+### Installing Claude and signing in
 
-The sign-in screen offers **Open in browser** and **Copy link**. After signing in, Anthropic's
-page shows a code; the person pastes it into **Paste auth code here** and presses **Submit**.
-Ctrl/Cmd+V and right-click → **Paste** both work. Stray spaces,
-line breaks, quotes, or the whole callback address are accepted. **Copied!** appears only when
-the link really reached the clipboard; otherwise the screen says to use **Open in browser**.
+First-run setup and Settings share the same steps. **Get Claude** offers **Install Claude**,
+followed by **Sign in to Claude** and **Paste the code**. Finished steps are skipped. On Windows,
+Valo downloads and verifies Claude Code directly. While it downloads, the install step shows
+the downloaded size, elapsed time, and **Cancel**. Windows setup needs no separate Node.js or Git step. On macOS and Linux, setup installs Claude through npm. If Node.js is missing there, choose **Get Node.js from nodejs.org**, then retry after installing it. If setup fails, **Try again** stays in the install step.
+
+On Windows x64, Claude uses the user's Git when present. Otherwise it uses Git and Bash bundled
+with Valo. On Windows ARM64, Claude can use the user's installed Git or fall back to PowerShell.
+
+The sign-in step shows a sketch (Anthropic sign-in, then "a code appears: copy it") and two equal
+buttons, **Open in browser** and **Copy link**. After signing in, Anthropic's page shows a code;
+pasting it into **Paste the code here** connects automatically. Typing it and pressing
+**Connect** or Enter works too. Ctrl/Cmd+V and
+right-click → **Paste** both work. Stray spaces, line breaks, quotes, or the whole callback
+address are accepted. **Copied ✓** appears only when the link really reached the clipboard;
+otherwise the step says it couldn't copy. The finish reads **Claude is connected ✓**, with
+**Back to your message** if a message was waiting.
 
 Returning to Claude setup in the same running Valo keeps the pending link. Use the browser
 profile signed in to the intended Anthropic account. If the browser doesn't open, use **Copy link**
 and paste it into that browser. Never ask anyone to share their link or code in chat.
 
 - **That code didn’t work.** Copy the code again from the Anthropic page in the browser,
-  paste it over the old one and press **Submit**. If the code has expired, try **Open in browser**
+  paste it over the old one and press **Connect**. If the code has expired, try **Open in browser**
   and sign in again for a new code.
 - **That code is for a different link.** Click **Open in browser**, sign in, replace the code
-  and press **Submit**.
-- **Couldn’t reach Anthropic.** Check the connection and press **Submit** again. A proxy or
+  and press **Connect**.
+- **Couldn’t reach Anthropic.** Check the connection and press **Connect** again. A proxy or
   network restriction can block Valo even when the browser works.
-- **This sign-in link expired.** / **Sign-in didn’t finish.** Valo prepares a replacement link.
-  Click **Open in browser**, sign in, paste the new code and press **Submit**.
+- **This sign-in link expired.** / **Sign-in didn’t finish.** The walk returns to the sign-in
+  step with that message. Click **Open in browser** (or **Copy link**), sign in, and paste the new code.
 - **Valo couldn’t save your sign-in.** Check that the drive is available and Valo can write
   to the **.claude** folder named on screen (home or Valo data). Then click **Open in browser**
   and sign in again. The previous code has already been accepted.
@@ -61,8 +68,7 @@ the account in Valo also changes it for that CLI.
 
 Expand **Claude connection** while signed in for **Sign out**. Valo asks first, because it
 runs `claude auth logout` for both credential files and so also signs out the Claude Code CLI
-on this computer. Afterwards the row reads not signed in and **Connect to Anthropic** signs in
-again. A saved Anthropic API key and its switch are untouched.
+on this computer. Afterwards Settings shows **Sign in to Claude**. A saved Anthropic API key and its switch are untouched.
 
 Valo uses one Claude account at a time. It does not keep several accounts or switch accounts
 automatically when a plan limit is reached. Rotating accounts to get around limits can break
@@ -76,7 +82,7 @@ Open **Settings → Model → Claude → Model → Default model** to choose the
 
 ## CLI updates and recovery
 
-Open **Settings → Model → Claude → Updates**. Choose **Update** for an available version, or turn on **Update automatically** (off by default) to update the shared npm installation when Claude is idle. Fresh Claude processes use the new version without restarting Valo.
+Open **Settings → Model → Claude → Updates**. Choose **Update** for an available version, or turn on **Update automatically** (off by default) to update Claude when it is idle. An npm installation updates through npm. Anthropic's native build (the one Valo's Windows setup installs at `~/.local/bin/claude.exe`) updates through `claude update` and never through npm. Fresh Claude processes use the new version without restarting Valo.
 
 **Previous Claude version.** For manual updates, administrator retries and automatic updates, Valo keeps one verified executable in `~/.valo/cli-updates/claude/previous/` (`claude.exe` on Windows, `claude` elsewhere). If Valo cannot verify the replacement, it keeps launching the previous copy. After a successful update, recovery is manual: ask the assistant to check the retained copy before changing the installation; Settings has no rollback button.
 
@@ -99,8 +105,7 @@ Valo's own add-password dialog with `anthropic` filled in. Once saved, the headl
 Passwords; Valo gives it to the Claude process only while it runs, never writes it to Settings,
 project files, logs, or Anthropic's credentials file. Never ask for it in chat.
 
-If the key row says **Key didn't work**, use **Replace key…**. **Connect to Anthropic**
-repairs the separate account sign-in, not a failed key.
+If the key row says **Key didn't work**, use **Replace key…**. **Sign in to Claude** connects an Anthropic subscription.
 
 The switch is **off by default**. Saving a key without an Anthropic sign-in switches it on
 automatically to select the key route. A signed-in person can turn it on when the plan's

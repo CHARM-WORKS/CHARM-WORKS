@@ -26,11 +26,11 @@ Open the left sidebar (the toggle in the bar below the input), then pick **Tools
 
 ### Connect an app
 
-Open **Apps** in the right panel or choose **Connect an app** in Tool Context. The search covers connected apps, hidden claude.ai apps and setup requests in one list. **How apps work** explains chat compatibility.
+Open **Apps** in the right panel or choose **Connect an app** in Tool Context. The search covers connected apps, hidden claude.ai apps and setup requests in one list. The setup catalog is available across providers. **About Claude account apps** describes the separate Claude subscription feature.
 
 If Shopify or another claude.ai connector works in Claude Code but is missing in Valo, check **Apps** in a regular Claude subscription chat in the affected project. Projects share the Claude login. Each project controls which apps Claude can use and when it must ask.
 
-1. Turn on **Use claude.ai apps in this project**. The switch is off by default. Changes apply on the next message in each Claude chat in this project and leave a running reply alone. If the operating system’s secure storage is unavailable, the switch stays on only until Valo closes.
+1. Turn on **Use Claude account apps in this project**. The switch is off by default. Changes apply on the next message in each Claude chat in this project and leave a running reply alone. If the operating system’s secure storage is unavailable, the switch stays on only until Valo closes.
 2. If **Sign in** appears by the switch, sign in to the same Claude account to grant app access. The person pastes the code into Valo’s sign-in screen. Never ask them to put it in chat.
 3. Send a message and check the **claude.ai** rows. **Connected** means the current chat’s Claude process reported a connection. **Sign in on claude.ai** on a row opens the connector page. **Manage on claude.ai** opens the same page to add or reconnect an app. Choose **Refresh** after making changes there. An empty list or failed check does not prove the account has no apps.
 4. **Hide** excludes one app from the project’s Claude chats. **Show** restores it. Both leave its account connection intact. **Ask before use** requires approval even with **Custom permissions**. Turning it off leaves the chat’s usual permissions in force. Hide and Ask choices move with the project. On a new machine, turn on account access there to apply them.
@@ -43,7 +43,7 @@ For other reported connections, expand the row to check its source. Valo shows a
 
 Choose **Copy** on a setup row and paste the request into chat. It includes the vendor’s official setup page. Open that page and report back before installing or changing anything. Browsing and copying leave connections unchanged.
 
-Some app connections only work in Claude chats. In a Codex chat, paste the request and the assistant will tell you what is available before changing anything.
+For Codex, Valo currently loads approved project MCP servers that run as local commands. The native Codex client also supports remote MCP, but Valo’s project integration currently filters out remote servers. Check the vendor guide against the current chat’s supported setup and keep access project-scoped.
 
 ### Provider tool lists
 

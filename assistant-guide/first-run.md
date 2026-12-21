@@ -5,20 +5,19 @@
 First-run setup opens with **Choose your partner** (skipped when Claude is already signed in;
 **Back** from the folder step reaches it). Under the title, **All of them can work together.**,
 then the orange **Set up later in Settings** button, which lets setup continue without connecting (no
-provider is required to finish setup). Then one row per provider, each with a few words:
-Claude (**Recommended**, needs a Pro or Max plan), ChatGPT (the Codex provider, shown under
-OpenAI's app name; **Free plan**: Codex is included with ChatGPT Free, with limits), Gemini
-(**Free plan**: a free Google AI Studio API key, with daily limits), Cursor (**Free plan**, a
-small allowance), GLM (needs a paid plan) and Local (**Free**). Claude installs in the
-background and ChatGPT opens its Codex connect guide; Gemini, Cursor, GLM and Local become
-the default and open their Settings page once setup closes. Elsewhere Valo still calls that
-provider **Codex**. The free labels reflect provider terms checked 2026-11-25 — they change
-often, so verify before repeating them as current fact.
+provider is required to finish setup). The picker follows the order of **Settings → Model**:
+Claude, ChatGPT (Codex), Gemini, DeepSeek, Kimi, GLM, Tinker and Cursor, then Local under
+**On your computer**. ChatGPT, Gemini and Cursor say **Free to try** for limited no-cost
+access. Local says **Free**.
+
+Claude installs in the background. ChatGPT opens the Codex connect guide. Each other choice
+becomes the default for new chats and opens its own Settings → Model page after setup closes.
+Pricing was checked on 2026-12-20. The header of `src/components/setup/ChoosePartner.tsx` records the provider sources.
 
 After choosing ChatGPT or Claude, **Back** followed by **Set up later in Settings** keeps the last
 choice as the new chat default. Skipping without a choice leaves Claude as the fresh-install default.
 That fallback is not treated as a choice: if Claude can't take chats (not installed or not signed
-in) and Codex is connected, at startup or when Codex connects in **Settings → Model → Codex**, Valo
+in) and Codex is connected, at startup or when Codex connects in **Settings → Model → ChatGPT**, Valo
 makes Codex the default, without a notice. This automatic switch never
 replaces a default the person picked (partner picker, Claude sign-in during setup, or the Default
 provider dropdown), even after that provider signs out; the person can still change the default any time in
@@ -37,6 +36,13 @@ It shows the resolved default folder, including the Valo folder, or a saved sele
 path. The info button says any drive works (even external or encrypted) and can be changed
 in Settings, that folders opened from elsewhere stay where they are, and on Windows how to
 **Pin to Quick Access** a drive missing from Browse.
+**Finish setup.** After **Set up later in Settings**, while no AI is connected, the sidebar shows
+**Finish setup** above Settings and the empty chat area shows **Connect an AI to start** with a
+**Finish setup** button. Either reopens **Choose your partner**; picking a provider or setting up
+later again closes it (the folder question is not asked again). It disappears once any provider
+clearly reports connected. It stays hidden in Private mode, and whenever a check is unsure (a
+locked Passwords vault or a failed status check), so it never nags someone who may be connected.
+
 After setup, an empty workspace says **Start here** with equal **Create Project** and
 **Open Project** cards. Their icons remain accented without motion. The two cards take turns
 glowing at the edge until the person clicks one or focuses it with the keyboard; hovering

@@ -8,7 +8,7 @@ For panel changes, read `get_layout_info` before resizing with `set_layout`. Use
 
 ## Chat Tabs
 
-By default, chat tabs run across the top. To hide them, open **Settings → Appearance → Layout** and turn off **Show chat tabs at the top**. On a visible tab, drag to reorder or click the pencil to rename. For a saved chat, × opens the close choices. **Archive** puts it away under **Chats**, where **Restore** reopens it. **Fold** (above Archive, for any top-tab chat) hides the tab into the **Folded** section of the left Chats panel; the chat keeps running, schedules included. See [Folded chats](data.md#folded-chats). Hover tips on the close menu: Fold says "Keeps running"; Archive says "Cancels schedules" only when the chat has schedules.
+By default, chat tabs run across the top. To hide them, open **Settings → Appearance → Layout** and turn off **Show chat tabs at the top**. Drag a visible tab to reorder it. On a full-width chat tab, hover or move keyboard focus inside it to reveal the rename pencil and the floating close button. The name fades under the pencil. Chat tab tooltips open below the tab. For a saved chat, × opens the close choices. **Archive** puts it away under **Chats**, where **Restore** reopens it. **Fold** (above Archive, for any top-tab chat) hides the tab into the **Folded** section of the left Chats panel; the chat keeps running, schedules included. See [Folded chats](data.md#folded-chats). Hover tips on the close menu: Fold says "Keeps running"; Archive says "Cancels schedules" only when the chat has schedules.
 
 **Tab indicators:**
 
@@ -173,7 +173,7 @@ The faint project and chat names behind the conversation are the watermark area.
 
 ## Right Panel
 
-A fresh right panel prefers 560 logical pixels, limited by the space left after the sidebar and chat. Any previously saved width takes precedence, including the former 400px default; Valo cannot distinguish that value from a manual resize to 400px. Narrow panels first omit decorative icons; when tighter, Workspace and Schedule keep their names while Mail, Sketch, Apps and Memes use icons. Controls wrap only as needed. Hover or keyboard-focus a header control for its explanation; the bubble prefers the space above it.
+A fresh right panel prefers 560 logical pixels, limited by the space left after the sidebar and chat. Any previously saved width takes precedence, including the former 400px default; Valo cannot distinguish that value from a manual resize to 400px. The header uses a single row. Narrow panels first omit decorative icons. When tighter, Workspace and Schedule keep their names while Mail, Sketch, Apps and Memes use icons. Hover or keyboard-focus a header control for its explanation; the bubble prefers the space above it.
 
 Workspace file contents and completed activity details share one full-width canvas. Long source,
 Markdown, and Before/After diffs scroll in the panel itself; diffs do not open a smaller nested
@@ -188,9 +188,9 @@ A row of tabs runs across the top of the right panel:
 | **Sketch** | Two modes, Paint and Notepad. Paint is a quick canvas — draw something and hit "attach to chat" to send it to the assistant, or drop in an image (or a screenshot of your app) and mark it up to show exactly where you want a button, a change, or a fix. Notepad is a scratch text pad for the same purpose |
 | **Apps** | [Manage claude.ai apps for this project](tools.md#connect-an-app), check chat connections or copy a setup request |
 | **Memes** | Browse public Valo pictures, search captions and tags, or post using the current Valo Mail identity. See [Valo Memes](public-feed.md). |
-| **Schedule** | Groups show chat/project and next time, with chat-wide play/pause and Go to chat / Restore. Expand a chat to edit a prompt, pause one schedule, or **Delete** it. Create schedules from a chat's clock popup in the composer (quick form) or through the assistant. Missed runs are not replayed after reopening |
+| **Schedule** | Requires Valo Pro. Without Pro, the **Scheduled Tasks** card opens over the current view. With Pro, groups show chat/project and next time, with chat-wide play/pause and Go to chat / Restore. Expand a chat to edit a prompt, pause one schedule, or **Delete** it. Create schedules from a chat's clock popup in the composer (quick form) or through the assistant. Missed runs are not replayed after reopening |
 
-Inside the **Workspace** tab, a **Code ↔ Map** slider sits at the top. Slide it toward **Map** to blend the project map into view as a translucent overlay — you can see code and the map at the same time. The map renders as a radial graph.
+Inside the **Workspace** tab, a **Code ↔ Map** slider sits at the top. Slide it toward **Map** to blend the project map into view as a translucent overlay — you can see code and the map at the same time. The map renders as a radial graph. **Search files** expands from the header while the map is visible. Slide fully to **Map** for the **Map settings** cog. See [Map controls](map.md) for search and the **Index Project** dropdown.
 
 During an app session, each chat remembers its working Code/Map mix. Opening a file or
 Agents brings that foreground into clear view; manually adjusting its transparency does
