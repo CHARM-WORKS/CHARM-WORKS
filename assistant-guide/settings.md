@@ -4,6 +4,8 @@
 
 Open via the gear icon in the bar below the input, or **Appearance** at the foot of the left sidebar (it opens the same settings window).
 
+The Settings sidebar starts with **Account**, **Model**, **Appearance**, **Workspace** and **Protection**. Then come **Notifications**, **Voice**, **Video**, **On the Go** and **Shortcuts**. **Dev**, when available, comes last.
+
 | Page | Topic |
 | - | - |
 | [Find and show a setting](settings-navigation.md) | Search settings, explain an orange gear or use settings\_control |

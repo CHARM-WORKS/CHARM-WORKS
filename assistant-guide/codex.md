@@ -165,7 +165,7 @@ A failed reset lookup is not a zero balance. Look for a warning under **Codex co
 - Native `AGENTS.md` and `CLAUDE.md` files stay provider-owned and untouched on disk, but a normal
   Valo thread suppresses their discovery. Valo never mirrors one into the other or copies either
   into `VALO.md`. Shared rules belong in `VALO.md`; rare model-specific tuning belongs in the
-  per-model prompt. If a shared file is missing or empty, ask the assistant what to import or write.
+  per-model prompt. Valo creates both `VALO.md` files when missing; see `context-control.md`.
 - Open **System Context** at the top of a normal Codex chat to inspect the Valo prompt, model prompt,
   **Global VALO.md**, and **Project VALO.md** captured for that thread. The shared snapshots are
   read-only for the running thread; the model prompt can be edited there for future threads.

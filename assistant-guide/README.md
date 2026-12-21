@@ -1,6 +1,6 @@
 # Valo Assistant Guide
 
-Valo 2.0.23 · [What Valo is](index.md) · [Guide on getvalo.dev](https://getvalo.dev/guide?ref=gh) · [Download Valo](https://getvalo.dev/download?ref=gh)
+Valo 2.0.25 · [What Valo is](index.md) · [Guide on getvalo.dev](https://getvalo.dev/guide?ref=gh) · [Download Valo](https://getvalo.dev/download?ref=gh)
 
 [Claude Code](claude.md) · [ChatGPT via Codex](codex.md) · [Ollama](settings-model.md#local) · [Cross-Chat](cross-chat.md)
 

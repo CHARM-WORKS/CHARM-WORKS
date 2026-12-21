@@ -6,7 +6,7 @@ Search this file by tool name or task. The declarations on the current turn dete
 
 ## functions.exec: find or call a nested tool
 
-Use raw JavaScript in the isolate. Search the live catalog by name or by words in its description; read the matching entry to see its declaration. Call its exact identifier on `tools`. This also works for Valo, shell commands, image generation, and web lookup when installed.
+Use raw JavaScript in the isolate. **Tool Context** can omit a nested declaration from the startup list. Search the live catalog by name or by words in its description, read the matching entry and call its exact identifier on `tools`. This also works for Valo, shell commands, image generation, and web lookup when installed.
 
 ```javascript
 const q = 'current time'

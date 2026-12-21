@@ -43,7 +43,17 @@ later again closes it (the folder question is not asked again). It disappears on
 clearly reports connected. It stays hidden in Private mode, and whenever a check is unsure (a
 locked Passwords vault or a failed status check), so it never nags someone who may be connected.
 
-After setup, an empty workspace says **Start here** with equal **Create Project** and
+**First project.** When first-run setup closes and there are still no projects, Valo creates
+**My project** itself and opens a new chat in it with the typing box focused, so the
+person can type straight away. The folder goes where every new project goes: the `projects`
+folder inside the data folder chosen in setup. If that folder name is taken, Valo tries
+**My project 2**, then **3**. It never runs for someone who already has a project
+(including a Valo data folder they already had). If a new data folder is waiting for restart,
+it runs after the restart instead, so the project lands in the new location. It is tried once:
+if it fails, **Start here** says Valo couldn't set up the first project automatically, gives
+the reason, and points to the cards below. The project can be renamed or removed like any other.
+
+When there is no project, an empty workspace says **Start here** with equal **Create Project** and
 **Open Project** cards. Their icons remain accented without motion. The two cards take turns
 glowing at the edge until the person clicks one or focuses it with the keyboard; hovering
 only pauses the glow, and reduced motion keeps it still.

@@ -2,12 +2,22 @@
 
 [Assistant Guide](README.md) · [Read on getvalo.dev](https://getvalo.dev/guide/context-control?ref=gh)
 
-`<DATA_DIR>/VALO.md` is the global shared authority, and `<project>/VALO.md` is the project shared
-authority for cloud chats. Valo captures those files as they are and delivers them directly to Claude, Codex, GLM, Gemini and Cursor. It
-never fills a missing or empty `VALO.md` from `CLAUDE.md` or `AGENTS.md`, and it never rewrites
-either native file. Missing and empty shared files stay that way until the assistant helps the user
-choose what to import or write. The shared instruction text includes only nonempty files.
-An omitted heading alone cannot distinguish a missing file from an empty or unreadable one.
+Valo has one rulebook for every AI: the global `<DATA_DIR>/VALO.md` and the project
+`<project>/VALO.md` for cloud chats. Valo creates both automatically: the global one at startup and
+a project one whenever a project is created or opened, if the file is missing. It never overwrites
+an existing `VALO.md`, never edits `CLAUDE.md` or `AGENTS.md`, and a refused write is only logged;
+the project and its chats open regardless.
+
+A new project gets an empty `VALO.md`. If the project root already has `CLAUDE.md` and/or
+`AGENTS.md`, the new file instead names them and asks the assistant to read them, offer once to
+move those rules into `VALO.md`, and then replace those lines with the person's choice. Valo never
+copies native rules itself. The people Valo is built for move their `CLAUDE.md` and `AGENTS.md`
+rules into `VALO.md`, and Valo does not sync between them. People with other setups can arrange
+their own.
+
+Valo captures both files as they are and delivers them directly to Claude, Codex, GLM, Gemini and
+Cursor. The shared instruction text includes only nonempty files. An omitted heading alone cannot
+distinguish a missing file from an empty or unreadable one.
 
 Claude and GLM suppress native User/Project/Local `CLAUDE.md` discovery through Claude's supported
 `claudeMdExcludes` setting while preserving managed policy, hooks, settings, auto-memory, skills,

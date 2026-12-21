@@ -113,9 +113,27 @@ The panel lists, in order:
 The count is not a target or a total, and there is no "N of M": the installer knows neither
 how many files the package holds nor which writes finished. A number seen is not proof a
 file was completely written; only the named steps say what finished. If file monitoring
-reports an error, the count is replaced by "Some file activity wasn’t seen". The absence of
-that line does not prove nothing was missed. Before the first file appears, only the folder
-shows.
+reports an error, the count simply stays at what was seen (the installer log records the
+loss; the panel no longer says so, owner 2026-12-21). Before the first file appears, only the
+folder shows.
+
+The panel's headline names the step with a count (from builds after 2026-12-21): **Step N of
+3** on a new install (Unpacking Valo, Installing Valo, Opening Valo), **of 4** on an update,
+which adds "Removing old version" first. Setup's brief preparation counts as Unpacking, and
+adding shortcuts and registering Valo counts as Installing. Unpacking and Installing
+are recognised from the files Windows reports, so the headline moves on when those files
+appear and never goes back. Node and Git ship inside Valo's package, so they are unpacked and
+installed in those same steps, not as separate ones. The creature changes mood with the step.
+
+**X while installing** (from builds after 2026-12-21): on a new install it asks **Stop
+installing Valo?** with **Keep installing** (the default; Esc and Enter choose it) and
+**Stop**. Stop shows "Stopping…"; setup finishes the step it is in (unpacking can take a
+while), removes the program folder, shortcuts, registry and uninstall entries it created and
+its own setup logs, and closes. Anything that existed before, including Valo's data folder,
+is left alone. On an update X instead explains that setup needs to finish, because the old
+version has already been removed by then and stopping would leave Valo broken. Once Valo is
+opening, X just closes the installer window. Earlier builds greyed X out while files were
+going in, and Windows could play its error sound when it was clicked.
 **Waiting for Valo…** means no qualifying main window has been observed; it
 does not prove the app is still starting. Closing that waiting display does not stop Valo.
 
