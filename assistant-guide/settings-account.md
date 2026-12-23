@@ -14,7 +14,7 @@ slot until deactivated, including while it is offline. The allowance comes from
 the license and defaults to three. During offline verification the row is hidden.
 
 **Account → Updates → Automatic updates** is one switch, on by default: on downloads in the
-background and installs on normal quit (Valo stays closed); off waits for Update, then Restart.
+background and installs on normal quit (Valo stays closed); off waits for Update, then Install and restart.
 Windows requires a matching registered installation for either in-app install path. If Valo
 can't identify one target, **Download for Windows** opens the manual download page instead.
 See [updates.md](updates.md) for notification snoozing and download help.

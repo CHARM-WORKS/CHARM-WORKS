@@ -11,7 +11,7 @@ Claude, ChatGPT (Codex), Gemini, DeepSeek, Kimi, GLM, Tinker and Cursor, then Lo
 access. Local says **Free**.
 
 Claude installs in the background. ChatGPT opens the Codex connect guide. Each other choice
-becomes the default for new chats and opens its own Settings → Model page after setup closes.
+becomes the default for new chats and opens its own page under **Settings → Model** after setup closes.
 Pricing was checked on 2026-12-20. The header of `src/components/setup/ChoosePartner.tsx` records the provider sources.
 
 After choosing ChatGPT or Claude, **Back** followed by **Set up later in Settings** keeps the last

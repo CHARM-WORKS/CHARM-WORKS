@@ -95,7 +95,7 @@ That toggle authorizes device-code sign-in. It does **not** grant file access or
 
 ### Step 2 — Pick Codex for a chat
 
-Back in Valo, use the model selector in the input toolbar to choose **Codex**. Or make it the default for new chats in **Settings → Model → Defaults → New chats → Default provider → Codex**. After the first Send, a chat can still switch between Claude and Codex in the same picker between turns; the next Send gives the new provider the chat's history (see **Switching provider mid-chat** in [chat.md](chat.md)). Other providers stay fixed once a chat starts. Provider-native session state stays separate; the Valo card owns the readable conversation, which is what lets the history move.
+Back in Valo, use the model selector in the input toolbar to choose **Codex**. Or make it the default for new chats in **Settings → Model → Defaults → New chats → Default provider → Codex**. After the first Send, a chat can still switch between any of the cloud providers in the same picker between turns; the next Send gives the new provider the chat's history (see **Switching provider mid-chat** in [chat.md](chat.md)). Local chats stay Local, and a cloud chat cannot move to Local. Provider-native session state stays separate; the Valo card owns the readable conversation, which is what lets the history move.
 
 ### Step 3 — Choose model and effort
 

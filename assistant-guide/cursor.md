@@ -15,6 +15,11 @@ A working account sign-in offers **Sign out**. A key-only connection still offer
 The chat toolbar has model-specific effort choices; Gemini has none over ACP.
 See [reasoning.md](reasoning.md) and [permissions.md](permissions.md) for their distinct limits.
 
+If a Cursor chat stops with **Workspace Trust Required**, newer Cursor versions want the person to
+trust the project folder first. Ask them if they trust it. Then they open a terminal in that folder,
+run `agent`, choose **Trust this workspace**, and send the message again. Valo picks up the saved
+answer when the chat starts; it never trusts a folder for them. In 2.0.26 this didn't work.
+
 The optional **Cursor API key** section links to [Cursor's key page](https://cursor.com/dashboard/api).
 **Add Cursor key…** opens the secure add-password dialog with **`cursor`** filled in. Once saved,
 it shows **Cursor API key saved**, **Replace key…**, and **Use the API key for Cursor chats**

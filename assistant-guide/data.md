@@ -87,6 +87,10 @@ The **Chat ▾** menu offers **Favorite** when the card can hold a star. **Copy 
 
 After compaction or Clear, the top line shows the recorded history. Under **More copies**, **All messages** copies messages from the start. **With thoughts and actions** opens a choice between the latest context and **From the start**. The recent option says **Since compaction** or **Since Clear** when the latest boundary is known. Older pages are read as needed without scrolling.
 
+When Local summarizes between tool calls, **Recent work** includes the latest summary, the
+request Valo was answering and the messages that follow. Choose **With thoughts and actions**
+to include the tool results from that exchange.
+
 Favorite is a star the user sets by hand on a chat they cherish. A starred chat shows a filled
 star on its Chat button and a small star after its name in the Chats list. Clicking Favorite again
 removes it. It is stored on the chat's own card (`favorite: true`), so it travels with the project.
@@ -156,6 +160,8 @@ On a fresh Windows profile the default root is `%APPDATA%\Valo`; Scratch is its 
 child. Use the displayed path rather than assuming the person's Windows profile location.
 
 **Settings → Workspace → Data folder** accepts an encrypted drive, external volume, or NAS.
+It refuses Valo's own program folder and anything inside it, because updates empty that folder; so does
+choosing where a new encrypted workspace file goes. Data already in there still opens.
 The same tab's **Encrypted Workspace** (still marked In development) can instead hold the
 whole folder inside one encrypted file; see [Encrypted Workspace](encrypted-workspace.md).
 

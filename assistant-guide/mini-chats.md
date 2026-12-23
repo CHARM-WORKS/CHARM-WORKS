@@ -89,8 +89,9 @@ cannot start is refused by name rather than run on another provider.
 
 `acpModel` picks the worker's Gemini or Cursor model. Ids come from the person's own connection,
 so there is no fixed list: an unknown id fails and names the valid ones. An explicit acpModel wins. Without one, Gemini uses the saved default, then the newest catalog Flash-Lite at first send. Cursor uses Auto. Explicit Gemini Auto, Flash, Pro and other listed ids remain allowed through this tool, as in the picker. Gemini 3.x Pro, Neon, Carbon and Argon need paid API access. The
-mini's header shows that model as a plain label, not a picker (the Claude model and thinking pills
-are absent on Gemini and Cursor minis).
+mini's header has the same model selector as a regular chat, for every provider: named AIs, older
+models behind **Older models**, and [switching mid-chat](chat.md) between turns. It is disabled while
+the mini replies. Gemini and Cursor minis have no thinking pill. A Local mini lists only Local models.
 A worker that fails mid-reply tells its parent and any `ask_chat` sender that it ended without a
 result, so nobody waits forever.
 

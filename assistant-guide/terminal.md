@@ -148,6 +148,18 @@ Switching between open chats keeps shells, output subscriptions and displayed hi
 Closing a chat removes its terminal UI and terminates extras; its primary shell keeps its
 existing chat-owned lifetime. Closing the entire right panel can still lose displayed history.
 
+## Short checks with Local Qwen 3.5 9B
+
+Pass one line in `command`. Valo waits up to 30 seconds for a confirmed exit and
+returns the code and up to five lines of output. Zero means success. Windows may
+report a failure without the exact code. If the result is uncertain, check Terminal
+before trying again. Once you type in that shell, Qwen leaves it to you. Finish any
+work there before choosing Reset in Terminal, or use a different chat.
+
+On Windows, the panel normally shows the command and its output. If the shell
+formats the command differently, you may also see Valo's exit check. The tool
+card reports whether the command succeeded.
+
 ## Long-running commands
 
 `execute` starts a command capture and returns a `command_id`. `read` observes it without writing

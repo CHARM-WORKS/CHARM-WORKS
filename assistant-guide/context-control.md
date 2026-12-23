@@ -43,9 +43,9 @@ belongs in per-model prompts.
 Gemini and Cursor receive Valo's app prompt,
 shared instructions and visible skill catalog before the first prompt of each native ACP session.
 
-Local chats use separate compact or verified focused-tool prompts; they do not automatically
-receive those global/project `VALO.md` files, cloud memory, or the cloud app prompt. Local System Context shows an estimate for the exact chat's selected model: its model prompt, plus the
-focused Local instructions when that model has a verified tools profile. The pencil edits
+Local chats have their own instructions. They skip the cloud app prompt, cloud memory
+and global and project `VALO.md` files. System Context estimates the selected model's
+prompt and the instructions for its available tools. The pencil edits
 that model's guidance, **Global VALO-LOCAL.md**, or **Project VALO-LOCAL.md**. The two files
 start empty; saving creates them in the Valo data folder or project root. They never import
 cloud instructions automatically. Specialized model guidance is stored separately from cloud

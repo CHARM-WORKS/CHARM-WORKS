@@ -17,6 +17,8 @@ In Codex chats, the first row is **Codex**. Clearing it replaces OpenAI's standa
 
 All four start ticked in a project without a saved choice. Changing a chat's choice also sets the default for future chats using that provider in its project. Claude and Codex keep separate defaults, so a Codex default can be Fresh while Claude chats start with Default.
 
+**Live keeps the chat's choice.** Starting [Live](settings-voice.md#live-mode) doesn't change the starting context. For a lighter start, the person can pick Fresh in a new chat before pressing Live.
+
 **Chats an assistant opens ignore the saved default.** A mini chat or handoff opened with `open_new_chat` starts with Default: the Valo prompt and both VALO.md files. The opener can pass `startingContext: "fresh"` for work that needs no project rules. Leave it out for anything that edits code, commits, or must follow the person's rules. (2026-12-16: a Codex default left on Fresh made a day of assistant-opened minis start without the owner's rules.) The menu shows a total when the base and every selected row have a measured size. Customize previews the new total. An empty or missing file reads **none**. An unavailable Claude Code size is blank.
 
 Why it exists: Microsoft's Freehand study found frontier models did as well or better with one shell
@@ -25,12 +27,14 @@ also simply better for long conversations and thinking out loud, where tools are
 
 ## What still works in a Fresh Claude chat
 
+With **Claude Code** cleared, Claude skips the automatic reminder to narrate long stretches of work. It can still volunteer updates.
+
 - **Claude Code's own tools** (Read, Edit, Write, Grep, WebFetch, WebSearch and the rest) are listed by
   name and load through ToolSearch (`select:WebFetch`). Only their names count toward the start.
 - **Connected third-party tools** use the native Claude Code ToolSearch, including large servers.
 - **Every Valo tool, by name.** They are not loaded up front; ToolSearch loads one when needed
-  (`select:open_new_chat`, `select:read_chat`, `select:keyguard_run_command`). So a Fresh chat can
-  still open full mini chats, read past chats, preview files and use Keyguard.
+  (`select:search`, `select:open_new_chat`, `select:read_chat`, `select:keyguard_run_command`). So a Fresh chat can
+  still search the project index, open full mini chats, read past chats, preview files and use Keyguard.
 - **Skills** the person keeps visible in the Skills panel.
 - **Guards, Off Limits and Tool Permissions**, unchanged. Fresh removes instructions, not protection.
 - **Billing** follows the Claude route the person configured (normally their subscription).

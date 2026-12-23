@@ -190,7 +190,7 @@ A row of tabs runs across the top of the right panel:
 | **Memes** | Browse public Valo pictures, search captions and tags, or post using the current Valo Mail identity. See [Valo Memes](public-feed.md). |
 | **Schedule** | Requires Valo Pro. Without Pro, the **Scheduled Tasks** card opens over the current view. With Pro, groups show chat/project and next time, with chat-wide play/pause and Go to chat / Restore. Expand a chat to edit a prompt, pause one schedule, or **Delete** it. Create schedules from a chat's clock popup in the composer (quick form) or through the assistant. Missed runs are not replayed after reopening |
 
-Inside the **Workspace** tab, a **Code ↔ Map** slider sits at the top. Slide it toward **Map** to blend the project map into view as a translucent overlay — you can see code and the map at the same time. The map renders as a radial graph. **Search files** expands from the header while the map is visible. Slide fully to **Map** for the **Map settings** cog. See [Map controls](map.md) for search and the **Index Project** dropdown.
+Inside the **Workspace** tab, a **Code ↔ Map** slider sits at the top. Slide it toward **Map** to blend the project map into view as a translucent overlay — you can see code and the map at the same time. The Map’s Files view uses the layout chosen in Map Settings, either Rings or Web. **Search files** expands from the header while the map is visible. Slide fully to **Map** for the **Map settings** cog. See [Map controls](map.md) for search and the **Index Project** dropdown.
 
 During an app session, each chat remembers its working Code/Map mix. Opening a file or
 Agents brings that foreground into clear view; manually adjusting its transparency does

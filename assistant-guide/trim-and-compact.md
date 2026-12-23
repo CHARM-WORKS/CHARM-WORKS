@@ -19,7 +19,7 @@ Choose what to carry forward from the selected turns:
 
 In Claude, GLM and Codex, messages sent during a selected turn go with that turn.
 With `true`, Valo copies them once. With `false`, only your summary carries them forward.
-Unlike [the trash button](chat.md#message-delete), Trim can act on the whole shared turn.
+Trim can act on the whole shared turn.
 
 Finish your current reply after the trim is accepted. A queued result means the edit is pending.
 In Codex, new messages arriving in the retained running turn before it finishes stay in full
@@ -40,15 +40,14 @@ message. Continue from the original context. Valo Watch flags the failure.
 ## Trimming after compaction
 
 The latest loaded compaction card or Clear divider says “The assistant’s current memory starts here.”
-Codex can show the cue on a timeline notice. Earlier messages stay readable. In Claude, GLM, DeepSeek, Kimi and Tinker,
+A Local summary between tool calls says “The assistant kept this summary and recent messages.”
+Local has no Trim. Codex can show the cue on a timeline notice. Earlier messages stay readable.
+In Claude, GLM, DeepSeek, Kimi and Tinker,
 Trim starts with the summary from the last compaction. Before another turn finishes, the preview
-offers just that summary if it is available. Trash uses the turn’s permanent message ID to find
-its position in the transcript. A turn before the compaction stays visible, and Trash explains
-that it is already outside the assistant’s memory. For older rows from those providers without that ID, Trash uses
-the saved text and timing to look for a unique match. Claude and those providers share
-one transcript writer for Trim and Trash.
+offers just that summary if it is available. A turn before the compaction stays visible but is
+already outside the assistant’s memory.
 
-Codex has no message trash button. Context Trim preserves the sealed compaction.
+In Codex, Context Trim preserves the sealed compaction.
 
 ## Trimming and compacting Gemini and Cursor chats
 

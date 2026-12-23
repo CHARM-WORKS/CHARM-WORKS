@@ -8,29 +8,28 @@ Valo has two personal plans: Free has no time limit, and the price of Pro is $12
 
 - Claude, Codex, Gemini, Cursor, GLM, Kimi, DeepSeek, Tinker and local models — together in one place, sharing your projects and tools
 - Screen Control — your assistant works in your own browser and apps
-- Live project map — your codebase at a glance
+- Help and feedback — free setup help, plus bug reports and requests straight to the team from the app
 - Keyguard — your AI uses your passwords without ever seeing them
 - Guards and Off Limits — protect your workspace
+- Live project map — your codebase at a glance
 - Session recovery — repair interrupted sessions and recover eligible empty chats
 - Streamer mode — hides secrets on screen
 - Per-tool permissions — choose which tools run freely or ask first, even after the Pro trial
 - Valo Memory Code — your assistant finds relevant project decisions and follows the Constitution you control
 - Dev Browser — your assistant tests the sites you build, using far less context
-- On the Go — talk to Valo through Telegram
+- On the Go — run Valo from your phone through Telegram: give your assistant work by text or voice, send photos and files, and approve requests
 - Voice — speak freely, audio stays on your machine
 - Live preview — see your assistant’s work take shape
 - Film — edit recordings with your assistant
-- Search saved conversations and restore archived chats across projects
+- Find any past conversation yourself, across every project, and restore archived chats
 - Map Settings — change your project map’s layout and appearance
 - Dock and arrange chats by hand
 - Code editing and terminal
-- Bug reports and requests — straight to the team from the app
-- Free setup help
 
 ## What Pro adds
 
 - Priority support — get help from the Valo team first
-- Cross-Chat — your assistant opens and manages chats for you, with mini chats, Orchestrator and Handoff
+- Cross-Chat — your assistant opens and manages chats for you, with mini chats, Orchestrator and Handoff, from your phone too
 - ValoLink — connect assistants on any machine, anywhere
 - Context Control — trim chats and choose what your assistant sees
 - Valo Search — find code, docs and chats, with Nerve Map, Wiring and Pressure Points

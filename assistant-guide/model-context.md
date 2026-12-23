@@ -79,7 +79,7 @@ does not block chat. This surface is fixed for the process. Reading a skill give
 not restored schemas: call an omitted tool by exact name through `valo_use_tool`, which applies
 the inner tool's existing Guard and tool approval checks. See [tools.md](tools.md).
 
-For a tool-ready Local model, personal skill hide/show arrows save a choice for the selected
+For Local models that support skills, the arrows next to personal skills save a choice for the selected
 project and exact model. The same choice feeds its next-message menu and System Context.
 Existing hide settings remain starting defaults; showing a skill overrides that default for
 this scope. Hidden skills stay in the panel drawer and can be requested by name. Bundled and

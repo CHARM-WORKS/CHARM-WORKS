@@ -8,7 +8,15 @@ The reasoning or thinking summaries exposed by the active provider appear as col
 
 The controls differ by provider:
 
-- **Claude** — set thinking depth (including Off) and whether blocks start expanded in **Settings → Model → Claude**. You can also change thinking depth in the chat's model picker.
+- **Claude** — set the default thinking depth and whether blocks start expanded in **Settings → Model → Claude**. The chat's model picker changes the depth for that chat.
+  - **Low** is the lowest choice on Opus 5.6, Sonnet 5.6, Opus 5.5 and Fable 5.x. These models always think. Valo also uses Low for models it doesn't recognize.
+  - **Minimal** is the lowest choice on Sonnet 5.5. Its tooltip reads “Skips thinking at the start. Claude can still write short notes between actions.”
+  - **Off** is available on Haiku 5.5, Opus 5, Sonnet 5 and the Claude 4.x models in the picker.
+  A saved Off shows and runs as Low on always-thinking models and as Minimal on Sonnet 5.5.
+  Switching back to a model that supports Off restores Off unless the person explicitly chose
+  a depth in the meantime. Earlier thinking blocks stay in saved history. Which ones Claude
+  can use depends on the model.
+  [Live](settings-voice.md#live-mode) uses the chat's own choice. For quicker answers in Live, suggest Low.
 - **Codex** — open **Thinking** in the chat's model picker. The available effort levels depend on
   the selected model; [codex.md](codex.md) carries the current combinations. If an older saved
   choice is no longer supported, Valo uses Low.
@@ -25,7 +33,8 @@ The controls differ by provider:
 In a Claude or Codex chat, including a mini, `set_my_effort` changes the effort of the chat you
 are working in: low, medium, high, xhigh or max, plus ultra in Codex. Codex refuses a value its
 model doesn't offer, and allows ultra only for a model Valo knows offers it. Other providers refuse
-the call. In Claude, an effort also turns thinking on if the person had it off.
+the call. In Claude, setting a depth replaces a saved Off or Minimal choice. It turns thinking
+back on where Off is supported. On models that always think, it only sets the effort level.
 
 A Claude chat can also turn its own **Ultracode** on or off with `ultracode: true` or `false`,
 alone or together with an effort. Ultracode is the switch under the efforts in Claude's Thinking

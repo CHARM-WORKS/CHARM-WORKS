@@ -109,10 +109,21 @@ If the result says the action stopped, you can try it again with checks on. If t
 was skipped, inspect the result first to avoid doing the work twice. A real Guard refusal
 still stands. Never ask for an override for a broken check or change the person's settings.
 
-If Valo can't repair the check, **Guards can't run right now** opens for every affected
-chat. Avoid repeated retries. The pop-up names the first chat in bold when Valo knows its name.
-**Go to chat** opens it without dismissing the warning. The warning closes automatically
-when the checks recover.
+If Valo repairs the check, no pop-up appears. If it can't, what the person sees depends on whether you are blocked:
+
+- **You are blocked:** **Broken safety checks are blocking** *chat name* opens with
+  **Continue without checks** and **Restart Valo**.
+- **You can keep working:** after three failed repairs in a row, **Some safety checks aren't working**
+  opens with **Ignore** and **Report to the Valo team**. Its text is **You can keep working. Valo will
+  keep trying to fix this.** Until then the failure is only logged. Codex trust repair waits for
+  the current reply to end, so a long reply can run unchecked with no notice.
+
+Avoid repeated retries. The notice names a chat when Valo knows its name, and **Go to chat** opens it
+without dismissing the warning. The warning closes when Valo confirms the checks
+recovered. After a blocked Codex action that needs a verified repair, so if actions work again and the
+pop-up is still there, the person can close it with ×.
+With `VALO_DEV=1`, the owner also sees **Guards are off in** *chat name* at once, then
+**Guards are back on in** *chat name*. Neither needs a decision.
 
 What you receive and what the pop-up says depend on where the check ran:
 
@@ -124,7 +135,7 @@ What you receive and what the pop-up says depend on where the check ran:
     A real refusal from another Guard still stands.
   - If a hook can't start or crashes, Claude Code skips it and Valo learns about it after
     the decision. **The action may have gone ahead.** You get no message from Valo. The row
-    and the pop-up say **A safety check failed. The action may have gone ahead.** Check the
+    says **A safety check failed. The action may have gone ahead.** Check the
     tool result before considering a retry. Claude Code can report a failure in a personal
     hook too. Its hook events don't reliably tell Valo who installed the hook. Check the log
     before naming a Guard.
@@ -138,42 +149,41 @@ What you receive and what the pop-up says depend on where the check ran:
   A Cursor relay failure outside Valo or a provider action that never reaches these
   checks may have no pop-up.
 
-When the action stopped, the pop-up says **This action stopped. Valo couldn't repair the check. Close this notice to keep checks on.**
-Every version adds **Continuing pauses Valo's Guards, hooks and custom permissions.**
+When a retry is still blocked, your tool result tells you about **Settings → Protection → Protection → Pause safety checks**.
+Tell the person where it is and that it pauses all checks in every chat until Valo restarts.
+Never pause checks yourself.
 
 ### The person's choices
 
 - **×** at the top right dismisses the warning and leaves Guards on. Closing it grants no
-  permission and does not restart Valo. A later failure can bring the warning back.
+  permission and does not restart Valo. If another action is blocked, the pop-up comes back.
+- **Ignore** does the same as ×. Valo keeps trying the repair, and the notice stays closed for that
+  chat until its checks recover and break again. It does not pause any check.
 - **Continue without checks** starts the same pause as the **Pause** button under **Settings → Protection → Protection → Pause safety checks**.
-  Clicking **Pause** in Settings while this choice is open also answers the pop-up and offers the report.
+  Clicking **Pause** in Settings while either notice is open also answers it and offers the report.
   When Valo accepts the change, the title becomes **Guards and hooks are paused** and the detail says
   **Some things may not work until you restart Valo.** Each provider picks up the pause at its
   own time; see [session pause across providers](#session-pause-across-providers).
 - **Restart Valo** uses the ordinary restart flow. Cancelling leaves the choice open.
   The same button is available under **Pause safety checks** once the pause is active.
   On launch Valo restores the configured hooks from the current settings.
-- After continuing, **Report to the Valo team** asks the assistant in the original chat
-  to prepare and send a Valo Mail report. Include the failure, any refresh result already logged,
+- **Report to the Valo team** asks the assistant in the original chat to prepare a Valo Mail report.
+  Show the person the report and send it only after they approve it. Include the failure, any refresh result already logged,
   and the log code. Look for `VALO-CODEX-HOOK-START-001` for Codex,
   `VALO-CLAUDE-HOOK-FAILED-001` for Claude Code, `VALO-ACP-HOOK-FAILED-001` for Gemini and Cursor,
   or `VALO-TERMINAL-HOOK-FAILED-001` for Terminal. These log codes differ from the
   `VALO-GUARD-CHECK-FAILED-001` marker you see in a stopped tool result.
   The refresh can still be pending. Omit private details and tool inputs.
-  The button is the person's request to send a report. If you offer the report in chat yourself,
-  wait for the person's permission before sending.
 
 ### Codex cases
 
 A single Codex action can fail many checks, especially when their shared shell cannot start.
-Valo groups those failures under one repair attempt. If repair fails after Codex already skipped a check, the pop-up says
-**Codex skipped a safety check.**
+Valo groups those failures under one repair attempt.
 
-The same pop-up can open when a Codex turn starts with no action stopped yet. Its text then says
-**Some of Valo's safety checks couldn't load. Actions in this Codex chat can run unchecked.**
-Codex told Valo it will skip those checks, and it skips them silently, so Valo cannot stop the
-action. The chat keeps working and Valo never replays the action. Affected chats share one
-pop-up. It closes when all affected chats load their checks and any failed checks recover.
+Codex can also start a turn without loading Valo's checks. It skips them silently, so Valo cannot stop
+the action. The chat keeps working and Valo never replays an action. Valo repairs this when the chat is
+idle, and the person sees a notice only if three repairs fail. Affected chats share one notice. It
+closes when all of them recover.
 Valo stays quiet when Codex did not answer, or answered in
 a form Valo cannot read: then it only logs `[CodexGuards] Guards are NOT armed`.
 
@@ -217,6 +227,6 @@ Leave restoring quarantined files, antivirus exclusions and execution-policy cha
 person and Valo support. In the logs, search for `[Codex:Hooks]` (code
 `VALO-CODEX-HOOK-START-001`, with a `category`, `choice`, `refresh` or `config`) and `[CodexHooks] Wired`.
 `config=missing-guard guards=<file>` names an enabled Guard whose file is gone from the installed
-app. `config=not-loaded` and `config=loaded` mark the pop-up above opening and closing.
+app. `config=not-loaded` and `config=loaded` mark when a chat's checks were found missing and when they recovered.
 `hook=external` is a failed hook that isn't Valo's.
 A legacy `status=skipped` means Codex allowed the action. Check the result before repeating it.

@@ -22,7 +22,11 @@ For work in the person's browser on Windows, see [Screen Control](screen-control
 
 ## The Tools Panel
 
-Open the left sidebar (the toggle in the bar below the input), then pick **Tools → Tool Context**. Tools initially opens on **Tool Permissions**, which lists project approval switches. Changing a loading choice leaves approval rules in place. See [Permissions](permissions.md) for groups with no default switch. Tool Context separates **Valo Tools** (connected and standalone tools) from a provider-owned slot: **Anthropic tools**, **OpenAI tools**, **Gemini tools**, **Cursor tools**, or **Local tools**, matching the active parent chat. Focusing a mini does not change it. Skills likewise have provider headings.
+Open the left sidebar using the toggle below the input. **Tools → Tool Permissions** controls approvals.
+**Tools → Tool Context** controls which tools the assistant sees. Changing visibility leaves
+[permissions](permissions.md) in place. The panel follows the active parent chat even when a mini
+has focus. Cloud chats can list **Valo Tools** alongside **Anthropic tools**, **OpenAI tools**,
+**Gemini tools** or **Cursor tools**. Local shows one searchable list for the selected model.
 
 ### Connect an app
 
@@ -163,17 +167,26 @@ in the next chat; the row moves immediately to reflect the saved choice. The sha
 connected and standalone rows that Valo manages, the saved context choice applies across chats.
 It does not cancel a tool call that is already running.
 
-Foundational Valo tools are Valo Search, Read Chat, Index, Valo Terminal, Nerve Map, Wiring, Pressure Points, Show Preview and Delete Files. They sit inside **In context**, after the rows the user can move, as greyed rows with a locked arrow: the user can see them but not put them away, so the panel shows everything the assistant sees. This applies across providers, including eligible Local models. On Claude their full definitions ride every request. For Codex, available means callable through its catalog; the provider may still defer the full schema from routine prompt tokens, while the tool's exact name and purpose are included in the same per-turn list as shown tools.
+Foundational Valo tools are Valo Search, Read Chat, Index, Valo Terminal, Nerve Map, Wiring, Pressure Points, Show Preview and Delete Files. They sit inside **In context**, after the rows the user can move, as greyed rows with a locked arrow: the user can see them but not put them away, so the panel shows everything the assistant sees. Local shows only the foundations available to that model, after the movable rows. On Claude their full definitions ride every request. For Codex, available means callable through its catalog; the provider may still defer the full schema from routine prompt tokens, while the tool's exact name and purpose are included in the same per-turn list as shown tools.
 
 **Guard Override is an ordinary row, not a foundational tool.** It starts under **Loaded when needed** on new installs and once on upgrade, so asking to override a Guard takes a deliberate lookup of `request_guard_override`, the name every Guard block message gives. The user may move it to **In context**; that choice is kept. Without Pro the default hide is paused and the tool stays loaded.
 
-Local reads its own exact-model inventory, rather than cloud tool rows. Only a model with a
-current verified tools review receives definitions; compact models remain conversation-only.
-Local context choices are separate from cloud choices and saved per model in the project's
-`.valo/local-tool-visibility.json` (the chosen Valo data folder for chats outside a project).
-Optional tools move to **Loaded when needed**; foundational tools stay in the shown list as locked rows. Pro is required
-to hide, while restoring remains available. A saved change applies to the next message and never
-changes a running tool loop. Asking for a hidden tool by its name or display alias adds a bounded
+Local shows the tools tested for the exact model. Qwen 3.5 4B (`qwen3.5:4b-q4_K_M`)
+can read one named project file per message, including more pages of the same file.
+The shorter `qwen3.5:4b` tag stays chat only.
+Qwen 3 8B (`qwen3:8b`) can find, read and edit files.
+Qwen 3.5 9B (`qwen3.5:9b`) can also run [short checks](terminal.md#short-checks-with-local-qwen-35-9b)
+and show a saved project file in Preview when asked. Valo can leave either tool
+out if it can’t connect or if its instructions would crowd out the conversation.
+The chat says why and checks again on the next message. For a space limit, try
+a shorter request or a fresh chat. Gemma 4 12B (`gemma4:12b-it-qat`) also has
+Valo Search, line tools and skills. Chat-only models show an explanation in place of tools.
+Search includes locked tools and opens **Loaded when needed** for hidden matches.
+The info button explains when changes apply. Other chats using the same model in the same project
+share these choices. Chats outside projects have their own set per model. See
+[Local tool permissions](permissions.md#local-tool-permissions) for the separate approval switches.
+Hiding requires Pro. Restoring stays available. A visibility change takes effect on the next
+message. It leaves a running tool loop alone. Asking for a hidden tool by its name or display alias adds a bounded
 owner-send hint and restores its eligible definition for that message only. This cannot grant an
 untested model tools or bypass permissions, Guards, or file boundaries. Personal workflows stay
 in Skills; bundled workflows still await dependency support and verification.

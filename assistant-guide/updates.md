@@ -8,14 +8,19 @@ Check the **Account → Updates → Automatic updates** switch before diagnosing
 
 ## Update behavior
 
+Valo looks for a new release about 45 seconds after opening, then every 5 minutes while it runs
+(2.0.26 and earlier: once an hour). **Account → Updates → Check for updates** looks right away.
+A failed download is retried by the hourly check, or at once with **Update**.
+
 One switch, on by default (owner, 2026-10-11: "auto updates on or off, that's it"):
 
 - **On:** download in the background and install during a normal quit once the download has
   finished, on Windows and macOS alike. Valo stays closed until the user opens it again. It
   never initiates an idle-time restart or quits an active chat to apply an update.
 - **Off:** keep checking for releases, but wait for **Update** in Settings or the corner
-  notification before downloading. After verification, **Restart Now** in Settings or
-  **Restart** in the notification applies it. Normal quit does not install.
+  notification before downloading. After verification, **Install and restart** in Settings or
+  the notification applies it (**Restart Now** and **Restart** in 2.0.26 and earlier).
+  Normal quit does not install.
 
 Builds before this change had a hidden third default: Windows downloaded but installed only on
 **Restart**, which left users versions behind. Loading settings moves that value to On; only an
@@ -31,8 +36,16 @@ from the installed version (exclusive) through the offered version (inclusive).
 is ready in either mode. Switching updates off does not discard an already started download;
 it prevents future automatic downloads and installation on quit.
 
-Automatic updates need a completed download, acknowledged draft saves, and a successful normal shutdown. A force-close,
-crash, unfinished download, or failed preparation is not an installation opportunity.
+Installing on quit needs a completed download, acknowledged draft saves, and a successful normal shutdown.
+
+**Installing when Valo is opened (Windows, versions after 2.0.26):** if an update is already downloaded and
+verified when Valo starts, for example after a force-close, a crash or **Later**, Valo installs it first,
+showing the small update window below, then opens. It works offline. An update that still has to be
+downloaded never delays opening. Each version gets one automatic try; if it fails, Valo opens as usual and
+**Install and restart** or a normal quit can still install it. Valo opens normally, without installing, when:
+automatic updates are off; Valo is installed for all users of the PC (those copies keep **Install and
+restart** and install on quit); it was opened by a restart or with a file or option; the download is
+damaged or over 14 days old; or less than 3 GB is free.
 
 **Windows:** In-app updates require a registered installation matching the running copy.
 Local swap builds check for releases on the usual schedule, like any other copy. An unpacked release or an installation
@@ -41,9 +54,30 @@ but Valo does not fetch setup or install on quit. **Download for Windows** in th
 Account → Updates opens getvalo.dev/download. Close Valo before running the downloaded installer.
 That installs Valo, not an in-place update of an unpacked folder. Matching duplicate registrations
 are fine. If they open Valo and see “Valo is finishing an update. It will be ready in a moment.” (a Windows popup, not a Valo window), ask them to open it again
-in a moment. Quit-time setup does not reopen Valo. **Restart** requests a relaunch.
+in a moment. Quit-time setup does not reopen Valo. **Install and restart** requests a relaunch.
 
-**Linux** cannot update in-app. Valo checks hourly (and on **Check for updates**) and shows a
+**The window during Install and restart (Windows, setup versions after 2.0.26):** Valo closes, and after a
+moment a small **Valo Update** window with the creature appears: "Updating Valo". The setup
+being installed shows it, so an older Valo updating to such a version gets it too. It closes by itself once
+Valo's window is on screen. Its X closes only that window; the update carries on. There is no
+percentage, because silent setup reports none. It never appears for an update installed on quit.
+
+| It says | What is true |
+| - | - |
+| Updating Valo | Setup is running. |
+| Still updating Valo | Over 3 minutes. Windows may be waiting for permission. |
+| Valo is still updating | Over 15 minutes and setup is still running. Don't suggest restarting the PC or running another installer yet. |
+| Update installed | Setup finished; Valo is starting. |
+| Valo is taking longer to appear | Valo is running but has shown no window for 3 minutes. |
+| Valo hasn't opened yet | Installed, but no Valo is running. **Open Valo** starts it. |
+| Update didn't install | Setup ended without installing. The previous Valo normally reopens by itself within about 30 seconds; **Open Valo** appears if it hasn't. |
+| Valo needs to be reinstalled | Setup ended and Valo's program file is missing. Chats are not stored there. |
+
+Opening Valo by hand meanwhile brings that window forward. Without it, Windows shows the
+"finishing an update" popup above. If neither window nor popup appears, the update itself is
+unaffected: the window is decoration, and Valo still reopens.
+
+**Linux** cannot update in-app. Valo checks on the same schedule (and on **Check for updates**) and shows a
 notice naming the new version and getvalo.dev/download; the user installs the new package
 over the old one. Use the download guidance below when needed.
 

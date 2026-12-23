@@ -82,21 +82,18 @@ A legacy
 authorization. Users never add every new model or provider to existing workflow
 files.
 
-**Current Local support is limited to verified model/profile combinations** (today Gemma 4
-12B). These models see the person's visible `Project Skills` and `Global Skills`, respecting
-**Loaded when needed**, and open them with the `skill` tool. Built-in product skills are
-excluded because they require tools Local does not have. Unverified models are chat-only,
-regardless of size; this is a current capability limit, not a provider-specific authoring rule.
-For Local, hide/show applies to the next message. Naming a hidden personal skill in the
-composer adds a small eligible shortlist for that request; it does not permanently unhide it.
-For a verified tool-ready Local model, the Skills panel keeps its catalog and visibility
-controls; unsupported individual workflows still say **Unavailable here**. For a chat-only
-Local model, it shows an empty panel with **"Skills need a model that can use tools."** It
-suggests choosing the verified model in this chat's model menu, downloading it in
-**Settings → Model → Local** first if it fits, or using Claude or Codex. Checking and failed checks
-also keep the list empty; failures offer **Try again**. Saved visibility choices and files
-remain intact when switching models or providers. Switching changes tool availability from
-the next message; it does not expand the verified tool set.
+**Gemma 4 12B** can open personal skills with the `skill` tool. It sees visible
+`Project Skills` and `Global Skills`. Built-in product skills still need separate support.
+A Local model that can work with files may have no skills.
+
+The Skills panel keeps the catalog and visibility controls for models that support skills.
+Hiding a skill moves it to **Loaded when needed** for the next message. Naming it in the
+composer makes it available for that request. Switching models leaves saved choices and
+files intact.
+
+**“This model can’t use skills yet.”** means the list is empty for this model. Choose a
+suggested model in the chat's model menu, download it in **Settings → Model → Local** first
+if it fits, or use Claude or Codex. **Try again** appears only if the check failed.
 
 The Agents panel is empty for Local chats because Local has no agent invocation route yet,
 including on tool-ready models. Its explanation points to Claude or Codex agent workflows.

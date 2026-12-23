@@ -65,20 +65,8 @@ After changing the OS timezone, reload the chat guest to refresh the displayed t
 
 ## Message Delete
 
-In Claude, GLM, DeepSeek, Kimi and Tinker chats, the trash button beside **Copy** is labeled **Trim from the assistant's memory**.
-This Pro control appears on both user and assistant rows. It is hidden during a reply and on trimmed rows. Codex, Gemini, Cursor and
-Local have no trash button on messages. Using it on either row removes the whole turn
-(the person's input and the assistant's response) from the assistant's live context.
-The text stays readable under a trimmed group.
-
-In Codex, use Context Trim to summarize finished turns.
-
-In those chats, if the person sent another message during the reply, Valo may say **This message shares a turn
-with another message.** Neither message is removed. To summarize the whole turn instead, use
-[Context Trim](trim-and-compact.md#trim-your-own-context). The trash button also leaves context
-unchanged if the message is already outside the assistant's memory or Valo can't identify it
-uniquely. If one of those chats shows **The assistant forgot it. Click again to finish.**, the context already
-changed. Click again to update the saved chat.
+Messages have **Copy** but no trash button in any chat. To remove finished turns from the assistant's
+memory while keeping them readable, use [Context Trim](trim-and-compact.md#trim-your-own-context).
 
 ## Slash Commands
 
@@ -104,8 +92,9 @@ While the assistant is streaming, only `/stop` and your skills stay in the menu 
 The **Context** button in the status bar offers **Trim**, **Handoff** and **Compact**. Local chats do not support Trim.
 **Trim** opens the same skill you can use yourself when carrying finished work. See [Trim and Compact](trim-and-compact.md)
 for what to summarize, what Valo keeps verbatim, and how the chat wakes. **Handoff** opens a fresh
-chat with a briefing. **Compact** summarizes in place. Earlier messages stay readable. The latest
-loaded compaction or Clear shows “The assistant’s current memory starts here.”
+chat with a briefing. **Compact** summarizes in place. Earlier messages stay readable.
+The latest summary or Clear marks where the assistant's current memory begins. In Local
+chats, an automatic summary also keeps recent messages.
 
 The context ring restores its last measurement separately from the conversation. Opening a chat
 never waits for that read. A missing or damaged measurement leaves the ring empty until the
@@ -130,8 +119,8 @@ By default, no optional controls are pinned. Open **More** (⋯) beside the mode
 **Center:**
 
 - **Permission control** — Claude chats offer Ask for everything, Auto-approve in this project, or Custom permissions. Codex chats offer Ask for everything or Custom permissions. Gemini and Cursor chats show a fixed **Custom** pill that opens Protection. Their enforcement differs; see [permissions.md](permissions.md) for coverage and provider limits
-- **Model selector** — pick the engine for this chat: Claude, Codex, GLM, Tinker, DeepSeek, Kimi, Gemini, Cursor, or a Local model. The menu shows a column of named AI providers with their logos on the left and the selected provider's models on the right. Only the selected provider's logo is coloured. A provider whose last connection check said it isn't connected (GLM, Tinker, DeepSeek, Kimi, Gemini, Cursor) is left out of the column; Claude, Codex, Local and the chat's own provider always stay. Every provider's model list is bare names, best first, with no descriptions, Default tags or footers. A check mark is the only sign of the chosen model. Claude lists the current models — Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5 — and keeps the older Fable 5.1, Fable 5, Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Opus 4.5, Sonnet 5.5, Sonnet 5 and Haiku 4.5 behind one **Older models ›** row whose side menu opens on hover or click (Right arrow or Enter from the keyboard). When the chat uses an older model, that row shows a check and the model's name. A chat started on the older unversioned "Haiku" keeps it; that choice follows the installed Claude CLI and runs Haiku 5.5 from CLI 2.1.293. Codex lists 6.3 Astra, 6.2 Sol and 6.1 Terra first. 6.2 Astra, 6 Astra, 6.1 Sol, 6 Sol, 6 Luna, 5.6 Sol, 5.6 Terra, 5.6 Luna and 5.5 remain selectable in the Older models submenu. These are OpenAI's GPT models, named without the "GPT-" prefix the way Claude's show "Opus 5.6" rather than "Claude Opus 5.6". Cursor and Gemini lists use the provider's own names from the person's account. **Auto** stays first; Cursor marks it **Default**. An explicit Gemini model wins, followed by the saved new-chat default and then the newest Flash-Lite in the live catalog. The picker marks the configured default **Default**. Gemini lists Hydrogen, Neon, Carbon and Argon before **Flash Lite → Flash → Pro**, newest versions first within each tier; future versions join by family, and unrecognized families go last. Cursor groups its approximate capability ranking from lighter to stronger families, newest versions first within each family, with unknown models last. Both keep recognized older models behind **Older models ›** (`src/shared/acp-model-order.ts`); each section keeps the same ordering rule. Neither adds a quota footer or per-model info icon; free-key estimates live in [Gemini settings](gemini.md). Cursor's long list has a search field that also finds older models. **Older never means unavailable** by itself. Every Gemini row is selectable. Gemini 3.x Pro, Neon, Carbon and Argon carry a **Paid API only** label. Existing Gemini chats keep their saved model, including Auto; legacy chats with no saved model keep implicit Auto and can still send. New chats without a model choice or saved default resolve and save the newest Flash-Lite at first send from the catalog returned by their session startup. If that catalog has no Flash-Lite, Send still proceeds with the agent’s current model rather than inventing an id or blocking conversation. Codex offers its bundled models even before sign-in. Send offers installation or sign-in when needed. A chat whose own provider isn't connected shows a **Connect** button there that opens its Settings page; other unconnected providers are connected from Settings. **Thinking depth or reasoning effort is the separate control beside this one.** For Cursor it lists **Default** plus the chosen model's own effort values from Cursor's catalog; a model without any (Auto included) shows no control unless a saved value needs a way back to Default. Picking another model resets it to Default. A saved value the model stops offering leaves Cursor's current effort in use, with a notice once per process/value (`cursor-effort.ts`). Gemini shows no effort control: Gemini CLI 0.64 offers none over ACP. Once the chat has started, the model and effort can still be changed between turns; for the provider see the next item
-- **Switching provider mid-chat** — a started chat can switch between any of the cloud providers (Claude, Codex, GLM, Tinker, DeepSeek, Kimi, Gemini and Cursor): pick the other logo in the **Model selector** between turns, then send. The new provider must be connected; if it isn't, Send offers to connect it as for any chat. No message is added for the switch. The next Send starts the new provider with the model its picker shows, and gives it the chat's history ahead of the typed message, opened by one short line, "Switched to Claude." (or whichever provider it now is). The history starts at the latest Clear. It holds the conversation text, compaction summaries, and earlier tool results written out as plain text; trimmed turns stay out, and very long histories leave out the oldest turns first. On a started chat only the Local logo fades, can't be clicked, and says **Open a new chat to switch provider.** on hover: Local stays Local, because switching would send its on-machine history to a cloud provider, and a cloud chat can't move to Local either. Gemini and Cursor size the history to the window they report and drop the oldest turns first when it doesn't fit. Switching away from Cursor or Gemini resets that chat's Cursor/Gemini model choice to Auto. All provider logos are disabled while a reply is running; once it finishes or **Stop** ends it, switching works. If the history can't be prepared, nothing is sent, the chat stays on the new provider, and it shows "Valo could not prepare this chat's history for the new model, so nothing was sent. Try again, or switch back." Switching back means picking the original logo again. The earlier provider's own session is never reopened: each switch, including a switch back, starts that provider fresh from the chat's history, and the old session files stay on disk.
+- **Model selector** — pick the engine for this chat: Claude, Codex, GLM, Tinker, DeepSeek, Kimi, Gemini, Cursor, or a Local model. The menu shows a column of named AI providers with their logos on the left and the selected provider's models on the right. Only the selected provider's logo is coloured. A provider whose last connection check said it isn't connected (GLM, Tinker, DeepSeek, Kimi, Gemini, Cursor) is left out of the column; Claude, Codex, Local and the chat's own provider always stay. Local groups models by what they can do. See [Local model changes](#local-model-changes). Claude lists the current models — Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5 — and keeps the older Fable 5.1, Fable 5, Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Opus 4.5, Sonnet 5.5, Sonnet 5 and Haiku 4.5 behind one **Older models ›** row whose side menu opens on hover or click (Right arrow or Enter from the keyboard). When the chat uses an older model, that row shows a check and the model's name. A chat started on the older unversioned "Haiku" keeps it; that choice follows the installed Claude CLI and runs Haiku 5.5 from CLI 2.1.293. Codex lists 6.3 Astra, 6.2 Sol and 6.1 Terra first. 6.2 Astra, 6 Astra, 6.1 Sol, 6 Sol, 6 Luna, 5.6 Sol, 5.6 Terra, 5.6 Luna and 5.5 remain selectable in the Older models submenu. These are OpenAI's GPT models, named without the "GPT-" prefix the way Claude's show "Opus 5.6" rather than "Claude Opus 5.6". Cursor and Gemini lists use the provider's own names from the person's account. **Auto** stays first; Cursor marks it **Default**. An explicit Gemini model wins, followed by the saved new-chat default and then the newest Flash-Lite in the live catalog. The picker marks the configured default **Default**. Gemini lists Hydrogen, Neon, Carbon and Argon before **Flash Lite → Flash → Pro**, newest versions first within each tier; future versions join by family, and unrecognized families go last. Cursor groups its approximate capability ranking from lighter to stronger families, newest versions first within each family, with unknown models last. Both keep recognized older models behind **Older models ›** (`src/shared/acp-model-order.ts`); each section keeps the same ordering rule. Neither adds a quota footer or per-model info icon; free-key estimates live in [Gemini settings](gemini.md). Cursor's long list has a search field that also finds older models. **Older never means unavailable** by itself. Every Gemini row is selectable. Gemini 3.x Pro, Neon, Carbon and Argon carry a **Paid API only** label. Existing Gemini chats keep their saved model, including Auto; legacy chats with no saved model keep implicit Auto and can still send. New chats without a model choice or saved default resolve and save the newest Flash-Lite at first send from the catalog returned by their session startup. If that catalog has no Flash-Lite, Send still proceeds with the agent’s current model rather than inventing an id or blocking conversation. Codex offers its bundled models even before sign-in. Send offers installation or sign-in when needed. A chat whose own provider isn't connected shows a **Connect** button there that opens its Settings page; other unconnected providers are connected from Settings. **Thinking depth or reasoning effort is the separate control beside this one.** For Cursor it lists **Default** plus the chosen model's own effort values from Cursor's catalog; a model without any (Auto included) shows no control unless a saved value needs a way back to Default. Picking another model resets it to Default. A saved value the model stops offering leaves Cursor's current effort in use, with a notice once per process/value (`cursor-effort.ts`). Gemini shows no effort control: Gemini CLI 0.64 offers none over ACP. Once the chat has started, the model and effort can still be changed between turns; for the provider see the next item
+- **Switching provider mid-chat** — a started chat can switch between any of the cloud providers (Claude, Codex, GLM, Tinker, DeepSeek, Kimi, Gemini and Cursor): pick the other logo in the **Model selector** between turns, then send. The new provider must be connected; if it isn't, Send offers to connect it as for any chat. No message is added for the switch. The next Send starts the new provider with the model its picker shows, and gives it the chat's history ahead of the typed message, opened by one short line, "Switched to Claude." (or whichever provider it now is). The history starts at the latest Clear. It holds the conversation text, compaction summaries, and earlier tool results written out as plain text; trimmed turns stay out, and very long histories leave out the oldest turns first. On a started chat only the Local logo fades, can't be clicked, and says **Open a new chat to switch provider.** on hover: Local stays Local, because switching would send its on-machine history to a cloud provider, and a cloud chat can't move to Local either. Gemini and Cursor size the history to the window they report and drop the oldest turns first when it doesn't fit. Switching away from Cursor or Gemini resets that chat's Cursor/Gemini model choice to Auto. All provider logos are disabled while a reply is running; once it finishes or **Stop** ends it, switching works. If the history can't be handed over, the AI doesn't get the message, the chat stays on the new provider, and it shows why: "This chat's history couldn't be read." or "This chat changed while Codex was catching up." (or whichever provider it now is). **Try again** sends the message again; it isn't offered for a message with attachments or while the composer holds text. **Report to the Valo team** opens a mini chat on the previous provider, which prepares a Valo Mail report for the person to review before it is sent. Switching back also works. Mini chats switch the same way, from the model name in the mini's header; that changes only the mini. Switching back means picking the original logo again. The earlier provider's own session is never reopened: each switch, including a switch back, starts that provider fresh from the chat's history, and the old session files stay on disk.
 
 **Right side (a column, mic above send):**
 
@@ -142,10 +131,26 @@ By default, no optional controls are pinned. Open **More** (⋯) beside the mode
 
 ### Local model changes
 
-New conversation-only Local mini chats omit the automatic parent-chat label from the opening
-message: tiny models can copy its chat ID or mistake the parent's name for their own. Valo still
-records the parent relationship. Tool-capable Local and cloud chats retain the label; existing
-history and text supplied by the person are unchanged.
+In a regular Local chat, the model menu groups installed models by what they can do.
+**Files, Terminal and Preview** includes models that can run commands and preview a saved project file.
+**Includes skills** marks models that can also use your personal skills.
+**Read and edit files** includes models that can find, read and change project files.
+**Read one file per message** includes Qwen 3.5 4B (`qwen3.5:4b-q4_K_M`). Give a
+project-relative path in the current message, as in “When do we close according to shop/hours.md?”
+Ask a follow-up about what it read, or name a different file in your next message.
+**Chat only** works with text you provide. **Quick chat** (Qwen 3.5 2B,
+`qwen3.5:2b-q4_K_M`) answers directly. Try pasting a short note and asking
+a follow-up. Untested tags, including `qwen3.5:4b`, also stay in Chat only.
+See [tools by model](tools.md) for the exact tags.
+**Choose 4K+ for file edits** means the estimated window is small. A 2K model can save a change
+and run out of room to check it. For editing, suggest a model with at least 4K of context.
+Reopen the picker after a hardware scan to see the new estimates. With regular RAM, the
+estimate can differ from the context used for a message. Hover or focus a row for the
+model name. **More information** opens Local settings.
+
+Qwen and chat-only Local mini chats omit the automatic parent label. Small models can
+mistake the parent's name for their own. Valo still tracks the parent and returns the result.
+Gemma 4 12B with skills and cloud chats keep the label.
 
 Regular Local chats and mini chats can change models between turns. The composer picker or
 mini-chat header changes only that chat; **Settings → Model → Local** sets the default for new
@@ -157,8 +162,9 @@ conversation stays intact; this preparation adds no compaction marker. If fittin
 original history and input remain, the request is not dispatched, and Valo shows an error.
 Shorten an oversized request or choose a model with more context, then send again.
 
-After restart, Local also restores saved tool inputs, outputs and status as historical context.
-It does not rerun those tools; missing results and unfinished calls remain explicitly unconfirmed.
+When a Local model needs space between tool calls, Valo shows a summary of older work
+beside the tool results. After restart, Valo restores recent requests and saved tool results
+from the conversation. Unfinished calls stay unconfirmed. Valo never reruns them on reopen.
 
 Local `/compact` also uses the currently selected model's window and refuses while a reply or
 another compaction is running ("Local assistant is already working"). Tool availability follows
@@ -275,7 +281,7 @@ Hidden-tool use steps name the actual tool, including in older saved chats. Cons
 
 ## Pop-up notices
 
-Notices the person acts on or closes, such as Guard approval, **Guards can't run right now**,
+Notices the person acts on or closes, such as Guard approval, **Broken safety checks are blocking** a chat,
 updates, downloads, reminders and the vault unlock, appear at the bottom, just right of the chat.
 With the right panel open they sit in its bottom-left corner. With it closed they sit in the
 space right of the chat's text, just above the message box; in a narrow window that space is

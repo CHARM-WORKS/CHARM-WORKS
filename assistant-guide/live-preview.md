@@ -32,10 +32,18 @@ viewer. It reads the file as it is now, not as it was when the tool ran. A file 
 been moved or deleted shows a short "could not be opened" notice instead. A failed show\_preview
 row still opens its technical details, which say why nothing appeared.
 
+For an HTML page, `show_preview` says what Valo knows. **Basic visibility checks passed** means the
+page has a size, its body isn't empty and no displayed canvas has zero width or height. It doesn't
+mean the page looks right. **May be invisible** names what the check found; other parts may be fine.
+**Visibility is unknown** means the page never answered, often because its own security policy
+blocks the check. In the last two cases, ask the person what they see before saying it's visible.
+
 An explicit `show_preview` request for a non-empty `.md` or `.markdown` file opens the
 formatted document even when ordinary files default to source. In a writable Markdown
 file preview, **Edit** in the panel header opens the existing text editor; Ctrl+S
 (Cmd+S on macOS) saves. This edits Markdown source, not words on the formatted page.
+Pictures the document names relative to itself (`pictures/a.webp`) show when they are PNG, JPEG,
+GIF or WebP files in a folder Valo may read. Otherwise the page says the picture could not be shown.
 Read-only documents have **Source** instead. HTML previews have **Code** to reach the
 source editor and no **Edit text** control.
 

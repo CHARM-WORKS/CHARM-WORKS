@@ -2,7 +2,7 @@
 
 [Assistant Guide](README.md) · [Read on getvalo.dev](https://getvalo.dev/guide/index?ref=gh)
 
-For assistants on every provider. `claude-guide` is the historical folder name. Read only the matching topic and the smallest section that answers the question.
+For all providers. The folder name `claude-guide` is historical. Read only the relevant topic and section.
 
 ## What Valo Is
 
@@ -24,7 +24,7 @@ Valo supports models from nine AI providers. A question about models usually mea
 | Cursor | Cursor sign-in or API key | [Cursor account models](cursor.md) |
 | Local | Ollama, no account needed | [Downloaded open models](settings-model.md#local) |
 
-**Settings → Model** lists every provider. The [chat model menu](chat.md#input-toolbar) can hide disconnected providers. After the first Send, switching providers requires a new chat. Regular chats can change models between turns.
+**Settings → Model** lists every provider. The [chat model menu](chat.md#input-toolbar) can hide disconnected providers. Switch cloud providers or Local models between turns. After the first Send, crossing between cloud and Local needs a new chat.
 
 ## Find a topic
 

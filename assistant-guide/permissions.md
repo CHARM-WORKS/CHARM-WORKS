@@ -6,7 +6,7 @@
 
 Open **Tools → Tool Permissions** for project Ask switches. **Tools → Tool Context** shows which tools the active provider loads or can discover. The counts measure different things. One switch can cover several calls or just one action in a group, such as sending mail.
 
-Valo Screenshot and Valo Panels share a permission group with no default Ask switch. Show Preview (including inline images), Valo Search (including Read Chat), and Nerve Map also have no default switch. **Settings → Protection → Automation** manages hooks. Valo Settings Control has its own switch for `settings_control`.
+In the cloud panel, Valo Screenshot and Valo Panels share a permission group with no default Ask switch. Show Preview (including inline images), Valo Search (including Read Chat), and Nerve Map also have no default switch. **Settings → Protection → Automation** manages hooks. Valo Settings Control has its own switch for `settings_control`.
 
 Schedule, Reminders, Message Human, Leave Chat, Custom Look, Own Effort, Progress, Provider Usage and Waiting for You have no default group switch. Guard Override requests approval through the Guard workflow. An existing exact Ask or Deny rule can still make an otherwise hidden group appear. Permission modes and Guards apply independently.
 
@@ -17,6 +17,28 @@ Valo separates three controls that can look similar:
 - **Valo Guards** — safety checks that can block a command even when provider permission allows it.
 
 The provider permission flow differs by provider; the fixed Custom pill does not imply identical coverage.
+
+## Local tool permissions
+
+Local has no permission mode selector. Open **Tools → Tool Permissions** in the parent chat.
+The switches follow the selected model. File tools appear as **Find text in the project**,
+**Read files** and **Edit files**. Qwen 3.5 9B and Gemma 4 12B also have switches for
+**Terminal** and **Show Preview**. A chat-only model has none.
+The switches apply to every chat using that model in that project. Chats outside projects
+share a separate set per model. Changing a Local switch leaves cloud choices alone.
+
+The first tool use or saved choice starts with the project's matching Ask switches.
+When Qwen gains Terminal and Show Preview, only those two start from the project switches.
+Your existing file choices stay the same.
+Turn on a switch under **Ask before AI uses this.** to get a card before that tool acts.
+**Allow** covers one request. **Deny** stops the remaining calls in that turn. A missing
+approval or an unreadable permission file also stops the action. Turning on Ask while a
+protection check runs stops that action. If a switch is still saving when a message needs to
+go out, the chat can answer that message without tools. An incomplete argument can be corrected.
+
+Turning a switch off leaves saved blocks, narrower rules, Guards, Off Limits and password
+approvals in force. **Passwords** controls saved entries separately. Neither panel grants
+a model access to Keyguard. See [Tool Context](tools.md#the-tools-panel) to change visibility.
 
 ## Where the controls live
 
@@ -114,7 +136,7 @@ Custom permissions turns off Claude's routine prompting. It does **not** turn of
 
 Turning on a tool group's switch under **Ask before AI uses this.** in **Tools → Tool Permissions** prompts in every mode, including **Custom permissions**, while its approval bridge is active. Native explicit `ask` rules are evaluated even after a Valo hook returns allow.
 
-The person can click **Pause** under **Pause safety checks** in [Protection settings](settings-protection.md) or choose **Continue without checks** in the **Guards can't run right now** pop-up. Until Valo restarts, this pauses the hook-driven **Ask for everything** profile, the **Custom permissions** allow hook, Screen Control's hook-driven approval, and both Codex approval bridges. Valo retains its normal pre-approvals and adds no replacement prompts. Saved native Allow, Ask and Deny rules and Claude's native `acceptEdits` remain in force where the provider uses them. See [when each provider picks up the session pause](guard-providers.md#session-pause-across-providers).
+The person can click **Pause** under **Pause safety checks** in [Protection settings](settings-protection.md) or choose **Continue without checks** in the **Broken safety checks are blocking** pop-up. Until Valo restarts, this pauses the hook-driven **Ask for everything** profile, the **Custom permissions** allow hook, Screen Control's hook-driven approval, and both Codex approval bridges. Valo retains its normal pre-approvals and adds no replacement prompts. Saved native Allow, Ask and Deny rules and Claude's native `acceptEdits` remain in force where the provider uses them. See [when each provider picks up the session pause](guard-providers.md#session-pause-across-providers).
 
 For a claude.ai connector, **Ask before use** is beside the app in [Apps](tools.md#connect-an-app). It applies from the next message in each Claude chat in this project, including chats using **Custom permissions**. Turning it off restores the usual approval rules.
 
@@ -144,7 +166,7 @@ The Codex chat toolbar offers **Ask for everything** and **Custom permissions**.
 If the hook cannot reach Valo or read the saved mode before an approval request is established, its fallback is the mode recorded when the Codex process started. After a live switch from Custom to Ask, that fallback can be older than the toolbar choice. Once a card is requested, losing the connection leaves the action unapproved. Chat can also continue with degraded protection if Codex cannot arm its hooks.
 
 Gemini and Cursor both show a fixed **Custom** pill that opens Tool Permissions; neither offers Claude's mode selector.
-Local shows no permission pill. Tinker, DeepSeek and Kimi chats use GLM's selector and behavior.
+Local shows no permission pill. See [Local tool permissions](#local-tool-permissions). Tinker, DeepSeek and Kimi chats use GLM's selector and behavior.
 
 Supported routine calls run without an approval card unless the person's configured rules require
 one. If Valo cannot interpret a call's exact inputs, it refuses with a supported alternative;
