@@ -154,7 +154,7 @@ message. Telegram delivery requires the existing [Telegram setup](telegram.md).
 
 ### Banked usage resets
 
-With a ChatGPT sign-in, **Settings → Model → ChatGPT → Usage resets** shows any one-time Codex resets on the account, including their expiry date with the month as a word ("Expires Dec 1, 2026"). **Use reset** opens a second confirmation before redeeming one. A full reset refreshes the five-hour and weekly usage limits and moves the next weekly reset date. The **Refresh resets** button fetches the latest account state. API-key-only connections do not have ChatGPT-plan resets.
+With a ChatGPT sign-in, **Settings → Model → ChatGPT → Usage resets** shows any one-time Codex resets on the account, including their expiry date with the month as a word ("Expires Dec 1, 2026"), or the time left in the last 24 hours. Little Valo offers to use one at the last minute (see [Valo](map.md#valo)). **Use reset** opens a second confirmation before redeeming one. A full reset refreshes the five-hour and weekly usage limits and moves the next weekly reset date. The **Refresh resets** button fetches the latest account state. API-key-only connections do not have ChatGPT-plan resets.
 
 A failed reset lookup is not a zero balance. Look for a warning under **Codex connection** on a 401, or an error by **Usage resets** for other lookup failures. The list comes from Codex's account service and can change independently of Valo.
 

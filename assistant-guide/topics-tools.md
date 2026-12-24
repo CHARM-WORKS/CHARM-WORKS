@@ -5,6 +5,7 @@
 | Page | Topic |
 | - | - |
 | [Screen Control on Windows and macOS](screen-control.md) | Use desktop apps or the person’s browser, connect the add-on and choose a Firefox profile or container |
+| [Live mode](live-mode.md) | Talk with Claude while it controls apps on Windows, and learn when it needs the person's mouse |
 | [Tools](tools.md) | Check provider tool lists and set visibility in Tool Context |
 | [Apps](tools.md#connect-an-app) | Show a claude.ai connector in a project or set Ask before use |
 | [Dev Browser](browser.md) | Test sites in a separate Playwright session with its own sign-ins |

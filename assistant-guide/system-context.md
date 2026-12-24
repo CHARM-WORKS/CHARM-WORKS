@@ -9,6 +9,10 @@ the counter could not identify, not a measured CLI cost. Codex and GLM figures r
 do not quote estimated rows as measurements. Tools waiting under **Loaded when needed** are
 not counted as context.
 
+For Codex, the pill shows an estimated starting total (`~`) once the chat's first request goes out,
+and the panel lists Codex's instructions, skills, permissions, subagent rules and tools beside
+Valo's own rows. Chats that never had their first request measured show no number on the closed pill.
+
 Where System Context lists global and project VALO.md separately, a **Missing** or **Empty**
 row identifies the scope and suggests asking the assistant for help. It contributes zero tokens.
 Claude and GLM use the file estimate, with a matching Claude capture taking precedence.

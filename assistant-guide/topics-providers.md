@@ -18,5 +18,5 @@ If a provider is missing from the [chat model menu](chat.md#input-toolbar), chec
 | [Kimi](kimi.md) | Which Moonshot key pays for a chat and which K3 models it unlocks |
 | [Gemini](gemini.md) | Gemini CLI setup, API key, available models and usage estimates |
 | [Cursor](cursor.md) | Install the CLI, connect by browser or API key and check usage limits |
-| [Reasoning](reasoning.md) | Thinking blocks, effort controls by provider and confidence analysis |
+| [Reasoning](reasoning.md) | Thinking blocks, effort controls by provider and thinking highlights |
 | [Local Incognito chats](incognito.md) | What closing an Incognito tab discards and which files remain |

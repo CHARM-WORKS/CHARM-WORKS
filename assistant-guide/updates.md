@@ -60,7 +60,7 @@ in a moment. Quit-time setup does not reopen Valo. **Install and restart** reque
 moment a small **Valo Update** window with the creature appears: "Updating Valo". The setup
 being installed shows it, so an older Valo updating to such a version gets it too. It closes by itself once
 Valo's window is on screen. Its X closes only that window; the update carries on. There is no
-percentage, because silent setup reports none. It never appears for an update installed on quit.
+percentage, because silent setup reports none. An update installed on quit shows it only when it stopped, to say why.
 
 | It says | What is true |
 | - | - |
@@ -71,6 +71,7 @@ percentage, because silent setup reports none. It never appears for an update in
 | Valo is taking longer to appear | Valo is running but has shown no window for 3 minutes. |
 | Valo hasn't opened yet | Installed, but no Valo is running. **Open Valo** starts it. |
 | Update didn't install | Setup ended without installing. The previous Valo normally reopens by itself within about 30 seconds; **Open Valo** appears if it hasn't. |
+| Update didn't install, with a reason | Newer setups say why and stay open until closed: Valo was still in use (close Valo and its terminals), not enough free space (free about 2 GB), or a file that isn't part of Valo in its program folder (**Show the file**, move it elsewhere). Then try again. The current version still works. |
 | Valo needs to be reinstalled | Setup ended and Valo's program file is missing. Chats are not stored there. |
 
 Opening Valo by hand meanwhile brings that window forward. Without it, Windows shows the
@@ -151,8 +152,8 @@ loss; the panel no longer says so, owner 2026-12-21). Before the first file appe
 folder shows.
 
 The panel's headline names the step with a count (from builds after 2026-12-21): **Step N of
-3** on a new install (Unpacking Valo, Installing Valo, Opening Valo), **of 4** on an update,
-which adds "Removing old version" first. Setup's brief preparation counts as Unpacking, and
+3** (Unpacking Valo, Installing Valo, Opening Valo). Setups up to 2.5.0 show **of 4** on an update,
+with "Removing old version" first. Setup's brief preparation counts as Unpacking, and
 adding shortcuts and registering Valo counts as Installing. Unpacking and Installing
 are recognised from the files Windows reports, so the headline moves on when those files
 appear and never goes back. Node and Git ship inside Valo's package, so they are unpacked and
@@ -163,8 +164,8 @@ installing Valo?** with **Keep installing** (the default; Esc and Enter choose i
 **Stop**. Stop shows "Stopping…"; setup finishes the step it is in (unpacking can take a
 while), removes the program folder, shortcuts, registry and uninstall entries it created and
 its own setup logs, and closes. Anything that existed before, including Valo's data folder,
-is left alone. On an update X instead explains that setup needs to finish, because the old
-version has already been removed by then and stopping would leave Valo broken. Once Valo is
+is left alone. On an update, or when an interrupted update left a `Valo.update` folder beside the
+program folder, X instead explains that setup needs to finish. Once Valo is
 opening, X just closes the installer window. Earlier builds greyed X out while files were
 going in, and Windows could play its error sound when it was clicked.
 **Waiting for Valo…** means no qualifying main window has been observed; it

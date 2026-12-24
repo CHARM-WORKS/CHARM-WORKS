@@ -6,6 +6,11 @@
 
 The reasoning or thinking summaries exposed by the active provider appear as collapsible blocks in the chat. Both Claude and Codex use this shared display.
 
+For Claude, the text is a summary written by another Anthropic model, never the raw reasoning. Short
+progress notes that Claude writes between actions appear in the same blocks and can't be told apart
+from reasoning. On Opus 5.6 and Sonnet 5.6 a summary arrives after that stretch of thinking ends;
+other Claude models can stream it. Claude may skip thinking, and some blocks have no text to show.
+
 The controls differ by provider:
 
 - **Claude** — set the default thinking depth and whether blocks start expanded in **Settings → Model → Claude**. The chat's model picker changes the depth for that chat.
@@ -68,13 +73,15 @@ Changing only Ultracode keeps the chat's effort, and thinking on or off, exactly
   continuation runs. If the mini's last reply says it raised its effort to continue, wait for its
   next report before treating the work as done.
 
-## Confidence Analysis
+## Thinking Highlights
 
-Thinking blocks get colour-coded backgrounds. **This is always on — there's no setting to switch it on or off**, so don't send anyone hunting for one.
+Thinking appears as quiet text beside a thin line, with no box. The dot and line change colour with the wording. **Colored thinking boxes** (**Settings → Appearance**, off by default) puts it back in a filled box tinted the same way. Highlighting is always on — there's no setting to switch it on or off. To hide the text and its highlights, click any thinking block. That folds every block in every chat and saves the choice; clicking a folded one opens them all again. It is the same switch as **Expand thinking blocks by default** (**Settings → Model → Claude → Thinking**), and it covers thinking from every provider. A folded block keeps its colour.
 
-- **Green** — the assistant is confident
-- **Yellow** — moderate uncertainty
-- **Orange** — low confidence, the assistant is guessing or unsure
-- **Red** — the assistant reversed itself mid-thought (a self-correction), not merely low confidence
+- **Purple** (green in a colored box) — no clear sign of doubt, or just one soft one ("I suspect")
+- **Yellow** — it admitted doubt or a mistake once, or hedged twice
+- **Orange** — several of those together
+- **Red** — doubt or changes of mind all through the block
 
-Hedging phrases are also highlighted inline, so you can see exactly where the assistant wavers. It matches phrases rather than single words — things like "I'm not sure", "or maybe", "this might not" — so a bare "might" on its own won't light up.
+The colour comes from the wording alone. Purple or green doesn't mean the answer was checked, and a longer block needs more doubt to change colour.
+
+Phrases are also highlighted inline, so the person can skim how the work is going. Doubt and mistakes get softly coloured words. Turning points ("Wait,", "Found it", "turns out", "I'm considering", "I'm switching") get a faint background and never change the block's colour. It matches phrases rather than single words — things like "I'm not sure", "or maybe", "this might not" — so a bare "might" or "probably" won't light up. Progress notes share these blocks and are scored the same way.

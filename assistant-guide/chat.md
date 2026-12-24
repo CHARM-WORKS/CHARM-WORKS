@@ -124,29 +124,37 @@ By default, no optional controls are pinned. Open **More** (⋯) beside the mode
 
 **Right side (a column, mic above send):**
 
-- **Voice mic** — dictate via Valo Voice. Runs on your machine, writes as you speak, no cloud
+- **Voice mic** — dictate via Valo Voice. Runs on your machine, writes as you speak, no cloud. In Claude chats on Windows, the small mark on it starts [Live mode](live-mode.md)
 - **Send / Pause / Stop** — sends the message, pauses the assistant safely, or hard-stops the response
 
 **Terminal** opens the terminal in the right panel.
 
 ### Local model changes
 
-In a regular Local chat, the model menu groups installed models by what they can do.
-**Files, Terminal and Preview** includes models that can run commands and preview a saved project file.
-**Includes skills** marks models that can also use your personal skills.
-**Read and edit files** includes models that can find, read and change project files.
-**Read one file per message** includes Qwen 3.5 4B (`qwen3.5:4b-q4_K_M`). Give a
-project-relative path in the current message, as in “When do we close according to shop/hours.md?”
-Ask a follow-up about what it read, or name a different file in your next message.
-**Chat only** works with text you provide. **Quick chat** (Qwen 3.5 2B,
-`qwen3.5:2b-q4_K_M`) answers directly. Try pasting a short note and asking
+In a regular Local chat, each row shows the installed model’s name, memory and context size.
+Thin lines separate the groups. Hover over a model or focus it with the arrow keys to see
+its tools, what the memory figure measures and the exact Ollama tag. A dash means there’s
+no estimate. **More information** opens Local settings.
+
+Models that can work with files, run commands in Terminal and open Preview come first.
+Gemma 4 12B also supports personal skills. Qwen 3 8B can find, read and edit project files.
+
+Qwen 3.5 4B (`qwen3.5:4b-q4_K_M`) reads one named file per message. Start with
+“Read” and the path from the project folder. Try “Read shop/hours.md. When do we close?”
+For paths with spaces, use quotes, as in `Read "pickup list.txt". How many orders are there?`
+If the answer is near the end, try “Read shop/hours.md to the end. When do we close?”
+Check the chat for a successful read before relying on the answer. You can ask a follow-up
+about what it read or name a different file in your next message.
+
+**Chat only** works with text you provide. Qwen 3.5 2B
+(`qwen3.5:2b-q4_K_M`) answers directly. Try pasting a short note and asking
 a follow-up. Untested tags, including `qwen3.5:4b`, also stay in Chat only.
 See [tools by model](tools.md) for the exact tags.
-**Choose 4K+ for file edits** means the estimated window is small. A 2K model can save a change
+
+**Choose 4K+ for file edits** in a tooltip means the estimated window is small. A 2K model can save a change
 and run out of room to check it. For editing, suggest a model with at least 4K of context.
 Reopen the picker after a hardware scan to see the new estimates. With regular RAM, the
-estimate can differ from the context used for a message. Hover or focus a row for the
-model name. **More information** opens Local settings.
+estimate can differ from the context used for a message.
 
 Qwen and chat-only Local mini chats omit the automatic parent label. Small models can
 mistake the parent's name for their own. Valo still tracks the parent and returns the result.
@@ -246,7 +254,7 @@ play the summary to a live stream or a room instead of reading it out. The butto
 the reply finishes, never while it is still being written, and not in agent prompts.
 
 - **Voice and speed:** a local Kokoro voice, set in **Settings → Voice → Read aloud**:
-  **Choose a voice** (default Nicole) and **Speed** (1×, 1.25×, 1.5×, 2×). Neither the button
+  **Choose a voice** (15 voices: four **Top picks**, then **More voices**; default Nicole) and **Speed** (1×, 1.1×, 1.25×, 1.5×, 2×). Neither the button
   nor the settings need Telegram. The same page has **Speak replies on Telegram**, which uses
   the same voice (see telegram.md). Speed applies only to Valo's own playback; Telegram voice
   messages stay at normal speed because the phone has its own speed control.
@@ -257,7 +265,8 @@ the reply finishes, never while it is still being written, and not in agent prom
   not prepared, depending on how long its first sentence is. Only the newest summary in each
   chat is prepared, one at a time across chats. The last dozen voices are kept, so replaying is
   instant.
-- **First use** downloads the voice model (about 305 MB). Background preparation never starts
+- **First use** downloads the voice model (about 305 MB). Fenrir, Onyx, Puck and Fable
+  share a second model (about 335 MB), downloaded the first time any of them is used. Background preparation never starts
   that download — only pressing play or a voice sample does. The button spins while a voice is
   being made; everything runs on the computer.
 - **One voice at a time.** Pressing another summary — or a voice sample in Settings — replaces
@@ -281,7 +290,7 @@ Hidden-tool use steps name the actual tool, including in older saved chats. Cons
 
 ## Pop-up notices
 
-Notices the person acts on or closes, such as Guard approval, **Broken safety checks are blocking** a chat,
+Notices the person acts on or closes, such as Guard approval,
 updates, downloads, reminders and the vault unlock, appear at the bottom, just right of the chat.
 With the right panel open they sit in its bottom-left corner. With it closed they sit in the
 space right of the chat's text, just above the message box; in a narrow window that space is

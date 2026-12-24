@@ -32,10 +32,10 @@ Valo supports models from nine AI providers. A question about models usually mea
 | - | - |
 | [Getting started, settings and help](topics-settings.md) | Downloads, setup, Free and Pro pricing, updates and bug reports |
 | [AI providers and models](topics-providers.md) | Connect providers, choose models, check usage or run Ollama |
-| [Chat and context](topics-chat.md) | Messages, attachments, voice, instructions and compaction |
+| [Chat and context](topics-chat.md) | Messages, attachments, voice, Live mode, instructions and compaction |
 | [Workspace and media](topics-workspace.md) | Projects, files, terminals, map, appearance and video |
-| [Browser, apps and tools](topics-tools.md) | Screen Control, Dev Browser, connectors and project servers |
-| [Safety, privacy and passwords](topics-safety.md) | Permissions, Guards, Off Limits, Keyguard and Streamer Mode |
+| [Browser, apps and tools](topics-tools.md) | Control apps, the browser or Valo itself with Screen Control and Live mode, plus Dev Browser and connectors |
+| [Safety, privacy and passwords](topics-safety.md) | Permissions, Guards, Off Limits, Keyguard, and Streamer Mode (hide secrets on screen) |
 | [Search and project knowledge](topics-search.md) | Indexing, code relationships, project memory and approved rules |
 | [Skills and agents](topics-skills.md) | Find, create, hide or archive skills and agents |
 | [Teamwork, schedules and phone access](topics-teamwork.md) | Mini chats, Cross-Chat, reminders, Telegram, ValoLink and Valo Mail |

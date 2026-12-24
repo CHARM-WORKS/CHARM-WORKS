@@ -136,7 +136,7 @@ Custom permissions turns off Claude's routine prompting. It does **not** turn of
 
 Turning on a tool group's switch under **Ask before AI uses this.** in **Tools → Tool Permissions** prompts in every mode, including **Custom permissions**, while its approval bridge is active. Native explicit `ask` rules are evaluated even after a Valo hook returns allow.
 
-The person can click **Pause** under **Pause safety checks** in [Protection settings](settings-protection.md) or choose **Continue without checks** in the **Broken safety checks are blocking** pop-up. Until Valo restarts, this pauses the hook-driven **Ask for everything** profile, the **Custom permissions** allow hook, Screen Control's hook-driven approval, and both Codex approval bridges. Valo retains its normal pre-approvals and adds no replacement prompts. Saved native Allow, Ask and Deny rules and Claude's native `acceptEdits` remain in force where the provider uses them. See [when each provider picks up the session pause](guard-providers.md#session-pause-across-providers).
+The person can click **Pause** under **Pause safety checks** in [Protection settings](settings-protection.md). Until Valo restarts, this pauses the hook-driven **Ask for everything** profile, the **Custom permissions** allow hook, Screen Control's hook-driven approval, and both Codex approval bridges. Valo retains its normal pre-approvals and adds no replacement prompts. Saved native Allow, Ask and Deny rules and Claude's native `acceptEdits` remain in force where the provider uses them. See [when each provider picks up the session pause](guard-providers.md#session-pause-across-providers).
 
 For a claude.ai connector, **Ask before use** is beside the app in [Apps](tools.md#connect-an-app). It applies from the next message in each Claude chat in this project, including chats using **Custom permissions**. Turning it off restores the usual approval rules.
 
@@ -192,8 +192,9 @@ it does not invent an approval card to compensate for missing information.
   protection or detection.
 
 Keyguard's secret gates remain Valo-owned. Coverage above is implemented, not built-app acceptance:
-the parity receipts still require live Gemini/Cursor testing. A policy/Guard refusal on the native ACP
-permission path is explained to the model on the next prompt, not in the current turn. Errors
+the parity receipts still require live Gemini/Cursor testing. Gemini reads the reason for a
+policy or Guard refusal in the current turn. Native Cursor refusals are explained on the next
+prompt. Errors
 returned by Valo's own MCP servers reach the model in the current tool result. Stop and
 a permission card the person declined do not queue that note. Cursor hook refusals also carry
 `agent_message`, whose delivery to the model is unproven.

@@ -30,6 +30,9 @@ words being typed in the message box. **App size**
 (80% to 175%) grows all of Valo together, text, buttons and spacing, and is the same setting
 Ctrl/Cmd with + or − steps through (Ctrl/Cmd+0 returns to 100%). Both sizes stay when the
 theme or look changes, and an assistant can set them with `customize_appearance` action `size`.
+**Colored thinking boxes** (off by default) puts the assistant's thinking in a filled, tinted box
+instead of quiet text beside a thin line. The doubt-level `--thinking-bg-*` and
+`--thinking-border-*` colors only show in the chat while it is on.
 
 The **Layout** switches are visible when Appearance opens. The two tab switches work independently. **Show project tabs at the top** gives each project a tab. Turn it off to hide project names from the header. Use **Projects** in the left panel to switch projects. **Show chat tabs at the top** displays the open chats. Turn it off to switch conversations from **Chats** in the left panel. Both switches start on.
 

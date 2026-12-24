@@ -128,5 +128,6 @@ when they differ. **Use reset** asks for a second confirmation; when the limit i
 used, that confirmation warns that a reset now gives back only that much. A row's button is
 disabled, with the reason shown, when the grant is paused, can only be used at the limit, or
 Anthropic reports it unusable right now. API-key routes have no plan resets. A failed load shows
-an error, never zero. The list comes from Anthropic's account service and can change without a
+an error, never zero. In the last 24 hours a row says "Expires in 5 hours" instead of the date, and
+little Valo offers to use the reset at the last minute (see [Valo](map.md#valo)). The list comes from Anthropic's account service and can change without a
 Valo update (`src/main/ipc/claude-resets.ts`).

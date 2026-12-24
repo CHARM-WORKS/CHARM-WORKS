@@ -8,7 +8,7 @@
 | [Keyboard Shortcuts](shortcuts.md) | Check default keys and change bindings |
 | [Terminals](terminal.md) | Choose a terminal, keep commands running and handle Windows Bash limits or sudo prompts |
 | [Live Preview](live-preview.md) | Inspect pages, edit preview text or play a local MP4 |
-| [Project Map](map.md) | Follow live activity, explore file connections and adjust Map Settings |
+| [Project Map](map.md) | Choose Web, Rings or Architecture, spin Little Planet, follow live activity and adjust Map Settings |
 | [Custom looks](appearance.md) | Create a theme from colors or a screenshot, check contrast and restore a previous look |
 | [YouTube captions](youtube-captions.md) | Interpret a chat link hint and retrieve available captions |
 | [Video Generation](video-generation.md) | Set up Seedance on BytePlus ModelArk, check activation costs and troubleshoot failed clips |

@@ -140,9 +140,10 @@ as `ds` (the two-buttons picture). Run-together names such as `expandingbrain`
 find the same template as `expanding-brain`. Rendering works locally without checking
 memegen's template API.
 
-An unmatched request shows its captions as text instead of an arbitrary picture.
-So does memegen's `custom` template or any `?background=` image: the desktop app
-draws memes only from its bundled pictures, so those become a caption card.
+The desktop app draws memes only from its bundled pictures, so it never loads a
+web image from memegen's `custom` template or `?background=`. For those, and for
+a template name it doesn't know, Valo picks a bundled meme that fits the captions
+("then we COOK" gets Salt Bae). If nothing fits, it shows the captions as text.
 Cosmetic options after the extension (`?width=`, `?font=`) are ignored and never
 become caption text. Telegram sends the URL to memegen itself, so a custom
 background does appear there.

@@ -1,6 +1,6 @@
 # Valo Assistant Guide
 
-Valo 2.5.0 · [What Valo is](index.md) · [Guide on getvalo.dev](https://getvalo.dev/guide?ref=gh) · [Download Valo](https://getvalo.dev/download?ref=gh)
+Valo 2.5.1 · [What Valo is](index.md) · [Guide on getvalo.dev](https://getvalo.dev/guide?ref=gh) · [Download Valo](https://getvalo.dev/download?ref=gh)
 
 [Claude Code](claude.md) · [ChatGPT via Codex](codex.md) · [Ollama](settings-model.md#local) · [Cross-Chat](cross-chat.md)
 
@@ -32,15 +32,16 @@ Valo 2.5.0 · [What Valo is](index.md) · [Guide on getvalo.dev](https://getvalo
 - [Kimi](kimi.md) — Use Kimi in Valo with a Kimi Code membership or a pay-as-you-go platform key. Check which account pays for a chat and which models you can choose.
 - [Gemini](gemini.md) — Gemini CLI setup, API key, available models and usage estimates
 - [Cursor](cursor.md) — Install the CLI, connect by browser or API key and check usage limits
-- [Reasoning](reasoning.md) — Thinking blocks, effort controls by provider and confidence analysis
+- [Reasoning](reasoning.md) — Thinking blocks, effort controls by provider and thinking highlights
 - [Local Incognito chats](incognito.md) — Choose a local model before your first message in Valo’s Incognito preview. See what closing the tab discards and which files remain.
 
 ## Chat and context
 
-- [Chat and context](topics-chat.md) — Messages, attachments, voice, instructions and compaction
+- [Chat and context](topics-chat.md) — Messages, attachments, voice, Live mode, instructions and compaction
 - [Chat](chat.md) — Choose an assistant, change local models between turns, send attachments, pause a reply or resume after a provider failure in Valo.
 - [Files, pictures and diagrams](chat-media.md) — Attach files, link local paths and preview images, videos, diagrams or memes
 - [Voice and notifications](settings-voice.md) — Dictation, speech cleanup, read aloud and reply sounds
+- [Live mode](live-mode.md) — Talk while Claude works in apps on the screen, paint together or let it use Valo itself
 - [Trim and Compact](trim-and-compact.md) — What survives compaction and when a trim takes effect
 - [Starting context](starting-context.md) — Choose Default, Fresh, Valo only, My rules or Customize before a Claude or Codex chat starts
 - [Shared instructions](context-control.md) — Find out which global, project and provider instructions reach Claude Code, Codex and other assistants in Valo.
@@ -63,7 +64,7 @@ Valo 2.5.0 · [What Valo is](index.md) · [Guide on getvalo.dev](https://getvalo
 
 ## Browser, apps and tools
 
-- [Browser, apps and tools](topics-tools.md) — Screen Control, Dev Browser, connectors and project servers
+- [Browser, apps and tools](topics-tools.md) — Control apps, the browser or Valo itself with Screen Control and Live mode, plus Dev Browser and connectors
 - [Screen Control on Windows and macOS](screen-control.md) — Use desktop apps or the person’s browser, connect the add-on and choose a Firefox profile or container
 - [Tools](tools.md) — Check provider tool lists and set visibility in Tool Context
 - [Dev Browser](browser.md) — Test sites in a separate Playwright session with its own sign-ins
@@ -74,14 +75,14 @@ Valo 2.5.0 · [What Valo is](index.md) · [Guide on getvalo.dev](https://getvalo
 
 ## Safety, privacy and passwords
 
-- [Safety, privacy and passwords](topics-safety.md) — Permissions, Guards, Off Limits, Keyguard and Streamer Mode
+- [Safety, privacy and passwords](topics-safety.md) — Permissions, Guards, Off Limits, Keyguard, and Streamer Mode (hide secrets on screen)
 - [Permissions](permissions.md) — Choose when Claude Code and Codex should ask you, review tool approvals and keep private folders off limits in Valo.
 - [Guards](guards.md) — Check why Valo stopped an action, where to review your Guards and which protections always apply.
 - [Off Limits](off-limits.md) — Block a private folder or change a preset
 - [Secrets & Passwords](secrets.md) — Save API keys, use Keyguard, set approvals or recover a vault
 - [Deleting files and folders](delete-files.md) — Check Destructive Delete Protection, linked paths, recycle failures and permanent deletion
 - [Passwords in web forms](password-form-filling.md) — Save payment cards and fill sign-in or checkout forms
-- [Streamer Mode](streamer-mode.md) — Mask paths and custom words while sharing the screen
+- [Streamer Mode](streamer-mode.md) — Hide secrets, passwords, API keys, emails, paths and custom words while sharing the screen (screen redaction).
 - [Guard approvals](guard-approval.md) — Resolve a block or a waiting override
 - [Provider coverage](guard-providers.md) — Register project hooks and check which provider runs them
 - [Custom Guards](custom-guards.md) — Write and test a rule

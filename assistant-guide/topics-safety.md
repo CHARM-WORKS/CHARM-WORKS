@@ -10,4 +10,4 @@
 | [Secrets & Passwords](secrets.md) | Save API keys, use Keyguard, set approvals or recover a vault |
 | [Deleting files and folders](delete-files.md) | Check Destructive Delete Protection, linked paths, recycle failures and permanent deletion |
 | [Passwords in web forms](password-form-filling.md) | Save payment cards and fill sign-in or checkout forms |
-| [Streamer Mode](streamer-mode.md) | Mask paths and custom words while sharing the screen |
+| [Streamer Mode](streamer-mode.md) | Hide secrets, passwords, API keys, emails, paths and custom words while sharing the screen (screen redaction). |

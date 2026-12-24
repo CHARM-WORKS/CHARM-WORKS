@@ -31,6 +31,8 @@ that Valo can match to chats. Sleeping chats with no live assistant have no row.
 - **Chat RAM** is already included in **Total RAM**. The expanded **Chat itself** row
   measures the local provider program, including work inside it. Its memory can vary.
 - The process count row covers separate processes still linked to the assistant.
+  The rows below it split that same total by program name, largest memory first. Don't add
+  them to it. Many developer tools run as `node`, so a name may not say which job it is.
   A zero count means no linked processes were observed. Short jobs between readings,
   detached programs and jobs launched elsewhere can be missed.
 - **Shared Valo** covers Valo's Electron processes. The interface can serve several
@@ -40,6 +42,12 @@ The CPU and Total RAM headings include Shared Valo and each chat once. Shading s
 usage within a column. CPU is a share of the whole machine. Allow a second reading for CPU. A dash means
 unknown. RAM is the Windows working set, so adding the rows may count shared pages
 twice. This view cannot diagnose Windows kernel memory growth or measure remote AI servers.
+
+When the computer is over about 60% busy, Valo on Windows lets heavy commands started by chats give
+way to other programs. This keeps Valo quicker when the CPU is packed; expect no difference under lighter work.
+Those commands can take longer while the CPU is full, including long jobs such as training a model.
+They still use any idle CPU, and none is paused or stopped. This doesn't help when memory runs out.
+There is no setting for it. Logs record it as `[JobPriority]`.
 
 ## Dev
 

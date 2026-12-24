@@ -10,7 +10,7 @@ When listed by `run_script`, await `desktopRead` → `desktopAct` → `desktopRe
 
 Screen Control is for what only the app on screen can do. If a file, a command or a direct connection does the job faster, use that. If the person asks for the keyboard and mouse, or wants to watch or test it live, stay on the screen.
 
-Finishing the task comes first. Work beside the person when that works. If it doesn't, use the real mouse and keyboard. If their typing or clicking keeps getting in the way, ask them to step away for a moment.
+Finishing the task comes first. To talk while the assistant works, see [Live mode](live-mode.md). Work beside the person when that works. If it doesn't, use the real mouse and keyboard. If their typing or clicking keeps getting in the way, ask them to step away for a moment.
 
 Prefer `ghost_desktop_read` and `ghost_desktop_act`. Named controls can work in the background even when covered. Use `ghost_computer` to launch apps, use Start or the taskbar, draw, drag or work in apps that expose no controls.
 
@@ -44,7 +44,7 @@ If you use a rectangle or ellipse tool, drag once between opposite corners. A sh
 
 For the whole monitor, Start or the taskbar, use `{"action":"screenshot"}` without `window` or `zoom`.
 
-`ghost_computer` defaults to pen input for left clicks and left drags. Pen and mouse input pass the same window checks. Some older apps make the cursor follow the pen. In those apps, moving the mouse during a stroke stops the pen. Double clicks, right clicks and scrolling use the mouse. Where Windows has no pen input, a left click may be a background press; its reply says whether anything outside the control changed. If a pen action seems to have no effect, check a screenshot. If the app ignores pen input, retry the click or drag with `"mouse":true`. A secure Windows screen or a held mouse button blocks pen input without a mouse fallback. Without `window`, `type` and `key` go to the focused app. With `window`, Valo uses that window or its own dialog. To bring it forward, Valo waits up to 5 seconds for the person to stop typing, clicking or scrolling, then refuses if they're still active. Moving the mouse alone doesn't stop it. Pen, mouse and key input also reach Valo itself; named-control reads and acts still skip Valo. Avoid sensitive content. Actions return text by default. Add `"screenshot":true` for a fresh image and `"settle":true` to wait up to 1.5 seconds for a slow panel. Verify the result yourself. A change near the click can be incidental. In code mode use `image(block)` and never print image bytes.
+`ghost_computer` defaults to pen input for left clicks and left drags. Pen and mouse input pass the same window checks. Some older apps make the cursor follow the pen. In those apps, moving the mouse during a stroke stops the pen. Double clicks, right clicks and scrolling use the mouse. Where Windows has no pen input, a left click may be a background press; its reply says whether anything outside the control changed. If a pen action seems to have no effect, check a screenshot. If the app ignores pen input, retry the click or drag with `"mouse":true`. A secure Windows screen blocks pen input without a mouse fallback. So does a mouse button the person holds, except in Microsoft Store Paint in English, where short brush strokes on the canvas can run beside theirs. Without `window`, `type` and `key` go to the focused app. With `window`, Valo uses that window or its own dialog. To bring it forward, Valo waits up to 5 seconds for the person to stop typing, clicking or scrolling, then refuses if they're still active. Moving the mouse alone doesn't stop it. Pen, mouse and key input also reach Valo itself; named-control reads and acts still skip Valo. Avoid sensitive content. Actions return text by default. Add `"screenshot":true` for a fresh image and `"settle":true` to wait up to 1.5 seconds for a slow panel. Verify the result yourself. A change near the click can be incidental. In code mode use `image(block)` and never print image bytes.
 
 ## Windows apps
 
@@ -52,7 +52,7 @@ Use `ghost_desktop_act` with `layout` to arrange windows even outside live mode.
 
 Placed windows rise above other normal windows without taking focus. If placements overlap, the first window in the list goes on top. A window marked `covered` is still partly or fully behind another window.
 
-Call `ghost_desktop_act({"layout":"restore"})` in the same chat while Valo is still running to restore saved positions and window states. Screen Control keeps a window's current placement if it changed since the layout call. Valo's own windows carry `"use":"ghost_computer or layout"` in the window list: pass that reference to `ghost_computer` to see and click them.
+Call `ghost_desktop_act({"layout":"restore"})` in the same chat while Valo is still running to restore saved positions and window states. Screen Control keeps a window's current placement if it changed since the layout call.
 
 If several windows match, check their titles. Ask which one only if the task leaves it unclear.
 
@@ -60,9 +60,18 @@ The **Tools → Tool Permissions → Screen Control** switch applies to all Wind
 
 Browser actions use the same switch. Browser reads can still list window titles and take screenshots without an approval card. Ask the person before using `ghost_screenshot` without a `tabId`.
 
-### How to use the tools
+### Valo's own window
 
-Load `/screen-control`. Desktop controls are available in connected Windows chats with Claude, Codex, Gemini, Cursor, GLM and Tinker. Each app decides which controls it exposes.
+You can operate Valo itself, for example to show the person a feature. If a Valo tool already does it, such as `set_panel_view` or `settings_control`, use that.
+
+1. List windows with `ghost_desktop_read({})`. Valo's windows carry `"use":"ghost_computer or layout"`.
+2. Pass that `window` reference to `ghost_computer` to take a screenshot, click, drag, scroll or type. `layout` can move the window.
+
+Reading or pressing named controls, `ghost_desktop_capture` and launching Valo by name are refused for Valo's own window. A message you type and send there appears as the person's own, so don't send one unless they asked.
+
+### Read and press named controls
+
+Load `/screen-control`. Desktop controls are available in connected Windows chats with Claude, Codex, GLM, Tinker, DeepSeek, Kimi, Gemini and Cursor. Each app decides which controls it exposes.
 
 - Use `ghost_desktop_read({"app":"Discord","match":"User Settings"})` with the exact process name. `match` searches labels, roles and actions. For a window list use `{"scope":"windows","match":"Discord"}` or `{}`. Use the returned `window` for follow-ups in this chat; it survives your later turns, a moved window, an unsaved mark (`*`, `•` or `●`) appearing or disappearing at either end of the title, and the title change your own typing causes. Look up the app again after any other title change or a provider restart.
 - If a window lists a `dialog`, read the same `window` for its controls. Launch brings the dialog forward. Press its buttons like any other control.

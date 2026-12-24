@@ -9,6 +9,20 @@ You can trim on your own without asking. Write a short summary from memory of wh
 the decisions that still matter, and what to do next. Trim permanently changes the assistant's live context.
 The saved conversation stays readable in the same chat.
 
+A `[Valo trim reminder]` message means the context passed the size the person chose. Trim finished
+work at the next natural stopping point with `preserve_user_messages: true`. If nothing is finished,
+carry on. Claude, GLM and Codex chats can receive it, while they are working.
+
+### Sizes for one chat
+
+Hovering the context gauge under the message box shows two sliders for the open Claude, GLM or
+Codex chat: **Compaction** (its context size, from 100K to the model's limit) and **Trim reminder**
+(off by default, up to just below the automatic summary; needs Valo Pro). Until the person moves one, they follow
+**Context size** and **Trim reminder** in **Settings → Model → Defaults**; **Use default** returns to those. Claude and GLM
+summarize about 33K below the chosen size, and the popup shows where. A new size applies from the
+chat's next message; a new reminder applies at once. The choice is saved with the chat. A mini chat
+has no sliders of its own: open it as a full chat to set them. Assistants have no tool for this.
+
 Choose what to carry forward from the selected turns:
 
 - Set `preserve_user_messages: true` to copy the person's words verbatim. Keep your summary
@@ -27,7 +41,9 @@ even when you chose summary only for earlier turns.
 Once the shorter context is ready after a self-trim, Valo tries once to send a labeled continuation
 message to the idle chat. If another message goes first, continue from that message. A turn started
 by the continuation message can trim again without triggering another wake.
-While a wake is pending, the panel shows “Trimmed. The assistant picks up on its own in a moment.” This display-only note clears when the chat continues.
+While a helper runs, the panel shows “Waiting for a helper to finish, then trimming.” With several it gives the current count, for example “Waiting for 2 helpers to finish, then trimming.” Other work can still delay the trim after the last helper finishes. While waiting for a result to arrive or a build to finish, the panel shows “Trimming once the current work finishes. The assistant picks up on its own after that.” A reply hides the note while it streams. If the trim is still waiting when the reply ends, the note returns.
+
+Once the trim is applied and the wake is pending, the note changes to “Trimmed. The assistant picks up on its own in a moment.” This display-only note clears when the chat continues, if the trim fails, or if the wake takes too long.
 The person can also start the skill from **Context** → **Trim**.
 Local model chats currently offer **Compact** but do not support Context Trim.
 

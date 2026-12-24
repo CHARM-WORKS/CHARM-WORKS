@@ -19,6 +19,7 @@ Valo has two personal plans: Free has no time limit, and the price of Pro is $12
 - Dev Browser — your assistant tests the sites you build, using far less context
 - On the Go — run Valo from your phone through Telegram: give your assistant work by text or voice, send photos and files, and approve requests
 - Voice — speak freely, audio stays on your machine
+- Live mode (beta) — talk with Claude while it works in your Windows apps
 - Live preview — see your assistant’s work take shape
 - Film — edit recordings with your assistant
 - Find any past conversation yourself, across every project, and restore archived chats
