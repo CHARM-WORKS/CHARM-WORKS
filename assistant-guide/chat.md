@@ -235,7 +235,7 @@ prevent dispatch; this is not a promise to replay every visible card after inter
 
 Every message uses the person's typed Send path for provider delivery and saving. That includes
 Cross-Chat, completion notices, schedules, Telegram text/photos/voice, ValoLink, usage warnings,
-Memory cards and Progress reminders (`src/main/sdk/deliver-message.ts`). A hidden notification
+Memory cards (`src/main/sdk/deliver-message.ts`). A hidden notification
 uses that path too; its display-only flag keeps its row off screen, including after reload.
 Placement, provider acceptance and saving are separate outcomes; do not report one as proof of
 another.

@@ -2,7 +2,7 @@
 
 [Assistant Guide](README.md) · [Read on getvalo.dev](https://getvalo.dev/guide/harnesses?ref=gh)
 
-[Start a harness](#what-a-harness-is) · [Show progress](#the-progress-checklist) · [Update a checklist](#using-the-tool) · [Reminders](#the-progress-reminder) · [Waiting for a person](#waiting-for-you-on-tabs)
+[Start a harness](#what-a-harness-is) · [Show progress](#the-progress-checklist) · [Update a checklist](#using-the-tool) · · [Waiting for a person](#waiting-for-you-on-tabs)
 
 ## What a harness is
 
@@ -133,40 +133,6 @@ checklist beside the minis. Only a handoff (no automatic way back) moves a harne
 
 Harnesses without a progress block (older ones) show no strip until a session converts them with
 `create`. There is no bulk migration.
-
-## The Progress reminder
-
-Assistants often say a step is done or starting and forget to record it. So Valo reads finished
-assistant messages with a plain word matcher (no AI): a done word (done, finished, shipped,
-complete, ✅ …) or a start word (next, now, starting, moving on, on to …) within three words of a
-step's id or title, or of "step N" for the Nth step in plan (file) order, rather than the status-grouped order
-the strip shows. Numbers count rows only when no id contains a digit, and never
-in "E step 1", "step 1 of …", or "(step 1)". When the checklist disagrees, the assistant gets a short reminder before its
-next tool call, quoting what it wrote:
-
-> Progress check (docs/harnesses/plan.md):
->
-> - You wrote "D done ✅." but the checklist has D as Working on it. Update it with harness\_progress. On a team, use Ready for review until the lead confirms Done.
->   If not, ignore this. Valo never ticks for you.
-
-- **What to do with one:** if the quote meant what it says, run the `update`. If it did not (a
-  different "step 3", a quoted sentence), ignore it. Valo never changes the checklist itself.
-- **Who gets it:** the chat that owns the harness, a mini (judged against its parent's harness),
-  and a chat that only *read* the harness. Reading still does not link the chat.
-- “B has finished and is waiting for review” suggests **Ready for review** if B is still working
-  or waiting on a peer. Once B is ready for review or done, that handoff stays quiet.
-- A bare completion claim stays quiet on steps waiting on a chat or ready for review.
-- **When it is silent:** questions, "if/once/should/I'd" sentences, quotes, code, Markdown table
-  rows, negations ("not done"), and sentences naming three or more steps (summaries). The same reminder never repeats
-  for the same state, and a pending one is dropped as soon as the checklist agrees.
-- **What the person sees:** for now, a near-empty card in the chat: only the "from Valo
-  Progress" line and, behind a chevron, the exact reminder the assistant received. No sentence
-  on its face (owner's choice, 2026-10-02: it exists so they can see how often the nudge fires
-  and tune it; it may be removed later). It reaches Claude only before a Read, Edit, or Write; Codex and
-  GLM before any tool. A reminder nobody collected within two hours is dropped. Once collected,
-  its message uses the same Send, display and save path as typed input.
-- Every reminder and whether the step was ticked afterwards is logged to
-  `harness-nudges.jsonl` in Valo's log folder.
 
 ## "Waiting for you" on tabs
 

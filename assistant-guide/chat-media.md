@@ -54,7 +54,7 @@ opens in its default app after Valo repeats its local-file checks.
 
 ## Attachments
 
-Drop files or screenshots straight into the chat. Paste from clipboard with Ctrl+V (Cmd+V on macOS). Or use **Attach file** in the `⋯` menu to browse. Images get auto-compressed to fit the active provider's limits — drop a 4K screenshot and it just works.
+Drop files or screenshots straight into the chat. Paste from clipboard with Ctrl+V (Cmd+V or Ctrl+V on macOS). Or use **Attach file** in the `⋯` menu to browse. Images get auto-compressed to fit the active provider's limits — drop a 4K screenshot and it just works.
 
 A drop goes to exactly one place: the chat under the cursor. That includes a mini chat in the right panel or one panel of a split view; the other open chats receive nothing. A drop on the file tree copies the file into that folder, and a drop on the left sidebar's folder list adds the folder to the project. A drop on any other part of the window (tab bar, header) goes to the focused chat. Dropping a folder onto a chat opens that folder as a project, or switches to it if it already is one; the folder is not attached.
 
@@ -105,7 +105,7 @@ opening anything. Clicking it opens it full size; a caption, if given, sits unde
 - **"This picture is no longer on disk."** The copy was removed (for example the chats folder was
   cleaned by hand), or the chat was imported without its `.chat-images/` folder.
 
-Click a chat picture to enlarge it. **Save picture** below it writes the displayed image file to the Desktop and shows its filename. Generated pictures and image attachments share this viewer.
+Click a chat picture to enlarge it. **Save picture** below it writes the displayed image file to the Desktop and shows its filename. **Sketch it** opens the picture in Sketch in the right panel, ready to draw on. A drawing already in Sketch is saved to the Desktop first, and Sketch names the file; if that save fails, the drawing stays and the picture is not opened. **Share to Valo Memes** opens it in a new post. All three use the picture the viewer holds: for a very large PNG or JPEG the person attached, that is the chat's smaller copy, not the file on disk. Generated pictures and image attachments share this viewer.
 
 Prefer `show_image` over writing a local path into a Markdown image: it works from more places,
 survives cleanup, and keeps paths out of the chat.

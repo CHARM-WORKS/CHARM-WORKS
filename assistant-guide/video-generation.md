@@ -32,13 +32,31 @@ assistant hand-off pair. This does not confirm BytePlus has accepted the key. Se
 regular chat without closing Settings. Use this page to answer setup, file-location,
 placeholder, and billing questions.
 
-**Once a key is saved, the tab also has its own prompt box** (Make a video): the person types what
+**Once a key is saved, the tab also has its own prompt box** (Make a video or photo): the person types what
 should happen, optionally adds pictures (the picture button above the words, or by dropping files
 on the box; several at once, shown as thumbnails, each removable), and presses **Make video — $X**. It sends their words to Seedance
 untouched, uses the Defaults below it, attaches every picture as a `reference_image` (so their
 Shape setting wins over the pictures' shape unless Shape is **Match the picture**), and has an
 **Open folder** button — the orange one once the clip lands — that reveals
 the finished clip. It shares the same queue as `generate_video`.
+
+#### Photos
+
+**Make photo — $X**, beside Make video, turns the same words and pictures into one still picture
+with **Seedream 5.5**, using the same BytePlus key. This is a button for the person: `generate_video`
+cannot make photos.
+
+- **Price:** $0.035 a photo plus $0.008 for each reference picture (BytePlus's price page,
+  2026-12-25). The button includes the pictures. At most 10 pictures.
+- **Size:** always BytePlus's 2K size, about 2816×1584 in widescreen. **Shape** under Defaults
+  applies, including **Match the picture**; the other Defaults are for video only.
+- **File:** a `seedream-….png` in the same folder as the videos. **Open folder** reveals it.
+- The box makes one thing at a time, so a photo waits until a running video finishes.
+- **Seedream has its own switch in the BytePlus console.** An account set up for video still gets
+  `ModelNotOpen` until **Seedream 5.5** is activated under Model activation. The person presses
+  Activate, because it accepts legal terms. Whether it needs a Savings Plan has not been checked.
+
+#### Why the box exists
 
 It exists because the owner found the assistant route got in the way (2026-09-23): describing
 their creature in words made the model redraw it as a cat. So when someone asks you for a video
@@ -83,11 +101,13 @@ chosen model offers is the user's to buy — up to 1080p and 30 seconds. Valo us
 limit cost" and hand back a smaller video than was asked for, which is the user paying for someone
 else's mistake.
 
-The assistant?s permission card and the Make video button in Settings show the estimated price so the user can decide whether to generate a clip.
+When **Generate Video** is set to ask first, the approval card shows the estimated price, length, quality
+and model for that clip, on the computer and on the phone. **Make video** in Settings shows its price too.
 
 **1080p is served only by Seedance 2.5 and full 2.0** — mini and fast have no 1080p tier at all, so
-asking for it on those models has no price and no video. Switch the model or drop to 720p; **Settings
-→ Video** says which, in place of the price, when the pair does not exist.
+asking for it on those models has no price and no video. Pass `model: "seedance-2.5"` or
+`"seedance-2.0"` with `resolution: "1080p"`, or drop to 720p. The approval card, the tool error and
+**Settings → Video** all say so when the pair does not exist, and nothing is charged.
 
 **There is also a $30 entry fee before the first clip** (gate 4 below), and it is *not* the same
 money as the per-clip cost. Mention it early. Someone who expects to spend a dollar on a test clip
@@ -146,8 +166,8 @@ Left nav → **Model activation** → the **Media** tab. The page opens on **Cha
 does not appear at all — this is where people give up. Then find **the model Valo named in the
 error** and press **Activate**.
 
-**Activate the model they are actually set to use**, which is whatever **Settings → Video** shows —
-mini by default, not 2.5. Valo puts the id in the error message for exactly this reason.
+**Activate the model the clip used**: the `model` you passed, otherwise whatever **Settings → Video**
+shows — mini by default, not 2.5. Valo puts the id in the error message for exactly this reason.
 Activating a different row leaves them with the same 404 and the belief that they fixed it.
 
 A dialog opens with the model pre-ticked. **Let the user press the confirm button themselves** — it
@@ -232,7 +252,8 @@ shape and length — read the tab and go. **Ask only when the request contradict
 ("make me a TikTok intro" while the default is 16:9), and then state what you are changing rather
 than asking them to choose: *"I'll make this one 9:16 for TikTok — your default stays 16:9."*
 
-**Test the wording cheaply before spending on the good one.** A prompt that does not work costs
+**Test the wording cheaply before spending on the good one.** Pass `model: "seedance-2.0-mini"`,
+`resolution: "480p"` and `duration_seconds: 5` yourself; nobody needs to open Settings. A prompt that does not work costs
 the same as one that does. Seedance 2.0 mini at 480p/5s is \~$0.18 and \~77 seconds; 2.5 at
 720p/10s is \~$2.31. When the user is unsure of the *description* rather than the quality, run it
 small first, look at it together, then re-run the working wording at the settings they actually
@@ -241,10 +262,15 @@ two cheap tries and a confident spend.
 
 - **Give a reference image as a path, not as bytes.** `images[].url` accepts the full path to a
   picture on the user's machine (`D:/pictures/cat.png`), a `file://` URL, a public `https` URL, or a
-  `data:image` URI. For a local file Valo opens it, scales it to a 512px long edge, encodes it and
-  reports both sizes back to you. Do not read the picture and paste base64 into the call.
+  `data:image` URI. For a local file Valo opens it, scales it to fit the video model, encodes it and
+  logs both sizes. Do not read the picture and paste base64 into the call.
   That spends your context on bytes whose only destination is an HTTP request — a 2.6 MB source is
   3.5 MB of base64. Hand over the path.
+- **Picture size and shape.** Ordinary pictures on this machine work as they are, including 9:16,
+  16:9 and small ones. Valo sends a copy with a long edge of about 512px and a short edge of at
+  least 320px, because BytePlus refuses anything under 300px. The long side can be at most 2.5 times
+  the short side. Valo refuses a longer strip before anything is charged, so crop it first. An
+  `https` or `data:image` picture is sent untouched, so it must already be 300 to 6000px on each side.
 - **That path goes through the user's own guards**, the same ones `read_file` runs — so a folder
   they marked Off Limits is refused here by name, and nothing is sent. At most 30 images, and a
   network path (`\\server\share\...`) is refused outright rather than making Windows log in to
@@ -265,8 +291,8 @@ two cheap tries and a confident spend.
   phone-shaped clips. **It is ignored with a `first_frame` or `last_frame`** — the output takes the
   shape of that picture, and Seedance rejects a ratio sent alongside one. A square source returns a
   square clip whatever you ask for.
-- **Shape → "Match the picture"** is a Settings default, not a ratio you can pass. With it chosen
-  and no `ratio` in your call, Valo picks the offered ratio closest to the *first* image's shape
+- **Shape → "Match the picture"** can be the Settings default, or pass `ratio: "match-picture"` for one
+  clip. Valo picks the offered ratio closest to the *first* image's shape
   (with `reference_image` too, not only frames). No image, or only an `https` one, falls back to
   16:9. A `ratio` you pass still wins.
 - **Photographs of real human faces are refused.** Drawn characters, logos, products and scenery
@@ -279,9 +305,19 @@ two cheap tries and a confident spend.
   of a text-to-video error message and still wrong. One error message is not the shape of the
   constraint.
 
-**Defaults live in Settings → Video** — model, shape, quality, length, sound. What the user asks for
-in the chat wins for that clip; the tab is only where it starts. If they want every video square
-from now on, that is a Settings change, not a longer prompt.
+**You can choose every video setting yourself, for one clip**, without changing the saved defaults:
+
+| Setting | `generate_video` option | Values |
+| - | - | - |
+| Model | `model` | `seedance-2.0-mini`, `seedance-2.0`, `seedance-2.5` |
+| Shape | `ratio` | the ratios above, or `match-picture` |
+| Quality | `resolution` | `480p`, `720p`, `1080p` |
+| Length | `duration_seconds` | 4 to 30 |
+| Sound | `generate_audio` | `true` or `false` |
+
+Leave an option out to use the default from **Settings → Video**. The result names the model that was
+used. There is no tool for changing the saved defaults: if they want every video square from now on,
+the person changes that in **Settings → Video**; `settings_control` can open the page for them.
 
 ## Reading the failure
 
@@ -308,7 +344,7 @@ something that will never serve a request. Check the id before sending anyone to
 
 Valo tells them apart for you now: it reads the error **code**, names the model that failed, and
 sends someone to the console only for `ModelNotOpen`. A retired id gets "pick a different model in
-Settings → Video" instead. Read the hint before overriding it with your own advice.
+Settings → Video" instead; for one clip, passing another `model` works too. Read the hint before overriding it with your own advice.
 
 Valo logs every phase under the `[Seedance]` tag — entry with the cost estimate, stub path, queue
 wait, submission, task acceptance, status changes, download. If a generation is behaving strangely,

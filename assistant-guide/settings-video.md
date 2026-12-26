@@ -23,7 +23,8 @@ or **Unlock your Keyguard vault** → **Unlock** opens the existing Keyguard dia
 At **Get your BytePlus key**, **Get help from your assistant** reveals the setup request actions above.
 BytePlus moves its console pages, so check the current steps in the guide before giving directions.
 **I already have a key** → **Paste key…** opens the add-password dialog. **Back** returns to the help step.
-Once the key is saved, **Make a video** appears here. Saving alone never starts a paid generation.
+Once the key is saved, **Make a video or photo** appears here. Saving alone never starts a paid generation.
+**Make photo** uses the same words and pictures; see [Photos](video-generation.md#photos).
 
 ### Film
 

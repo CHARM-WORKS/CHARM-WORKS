@@ -20,9 +20,9 @@ use. The billing route is controlled in Settings → Model → Claude → Connec
 ### Installing Claude and signing in
 
 First-run setup and Settings share the same steps. **Get Claude** offers **Install Claude**,
-followed by **Sign in to Claude** and **Paste the code**. Finished steps are skipped. On Windows,
+followed by **Sign in to Claude** and **Paste the code**. Finished steps are skipped.
 Valo downloads and verifies Claude Code directly. While it downloads, the install step shows
-the downloaded size, elapsed time, and **Cancel**. Windows setup needs no separate Node.js or Git step. On macOS and Linux, setup installs Claude through npm. If Node.js is missing there, choose **Get Node.js from nodejs.org**, then retry after installing it. If setup fails, **Try again** stays in the install step.
+the downloaded size, elapsed time, and **Cancel**. Setup needs no separate Node.js step on Windows, macOS or Linux, and no Git step on Windows. If setup fails, **Try again** stays in the install step.
 
 On Windows x64, Claude uses the user's Git when present. Otherwise it uses Git and Bash bundled
 with Valo. On Windows ARM64, Claude can use the user's installed Git or fall back to PowerShell.

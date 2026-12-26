@@ -1,6 +1,6 @@
 # Valo Assistant Guide
 
-Valo 2.5.1 · [What Valo is](index.md) · [Guide on getvalo.dev](https://getvalo.dev/guide?ref=gh) · [Download Valo](https://getvalo.dev/download?ref=gh)
+Valo 2.6.0 · [What Valo is](index.md) · [Guide on getvalo.dev](https://getvalo.dev/guide?ref=gh) · [Download Valo](https://getvalo.dev/download?ref=gh)
 
 [Claude Code](claude.md) · [ChatGPT via Codex](codex.md) · [Ollama](settings-model.md#local) · [Cross-Chat](cross-chat.md)
 
@@ -50,7 +50,7 @@ Valo 2.5.1 · [What Valo is](index.md) · [Guide on getvalo.dev](https://getvalo
 
 ## Workspace and media
 
-- [Workspace and media](topics-workspace.md) — Projects, files, terminals, map, appearance and video
+- [Workspace and media](topics-workspace.md) — Projects, files, terminals, map, appearance, video, Valo Streamer (Prompter, live transcript, AI viewers, YouTube chat)
 - [Workspace](workspace.md) — Switch or restore projects, manage tabs and panels, browse files and edit code
 - [Keyboard Shortcuts](shortcuts.md) — Check default keys and change bindings
 - [Terminals](terminal.md) — Run commands in Valo’s terminals, keep a process running or regroup lines in a text file without retyping them.
@@ -58,13 +58,14 @@ Valo 2.5.1 · [What Valo is](index.md) · [Guide on getvalo.dev](https://getvalo
 - [Project Map](map.md) — Follow your assistant on the project map in Valo. Explore how files connect and adjust the layout, colors and labels.
 - [Custom looks](appearance.md) — Change the look of your Valo workspace, check contrast or return to an earlier theme.
 - [YouTube captions](youtube-captions.md) — Interpret a chat link hint and retrieve available captions
+- [Valo Streamer](prompter.md) — Formerly Valo Prompter: teleprompter-style live transcript, YouTube chat and AI viewers. Setup, settings, saved sessions, privacy and fixes. Not Streamer Mode
 - [Video Generation](video-generation.md) — Set up Seedance on BytePlus ModelArk, check activation costs and troubleshoot failed clips
 - [Film tab and video storage](film-storage.md) — Choose where Film saves videos or find earlier work
 - [Valo Memes](public-feed.md) — Share posts on the public feed, react to others and check identity and deletion limits
 
 ## Browser, apps and tools
 
-- [Browser, apps and tools](topics-tools.md) — Control apps, the browser or Valo itself with Screen Control and Live mode, plus Dev Browser and connectors
+- [Browser, apps and tools](topics-tools.md) — Screen Control and Live mode for apps, browsers and Valo, Dev Browser, connectors
 - [Screen Control on Windows and macOS](screen-control.md) — Use desktop apps or the person’s browser, connect the add-on and choose a Firefox profile or container
 - [Tools](tools.md) — Check provider tool lists and set visibility in Tool Context
 - [Dev Browser](browser.md) — Test sites in a separate Playwright session with its own sign-ins
@@ -82,7 +83,7 @@ Valo 2.5.1 · [What Valo is](index.md) · [Guide on getvalo.dev](https://getvalo
 - [Secrets & Passwords](secrets.md) — Save API keys, use Keyguard, set approvals or recover a vault
 - [Deleting files and folders](delete-files.md) — Check Destructive Delete Protection, linked paths, recycle failures and permanent deletion
 - [Passwords in web forms](password-form-filling.md) — Save payment cards and fill sign-in or checkout forms
-- [Streamer Mode](streamer-mode.md) — Hide secrets, passwords, API keys, emails, paths and custom words while sharing the screen (screen redaction).
+- [Streamer Mode](streamer-mode.md) — Hide secrets, passwords, API keys, emails, paths and custom words while sharing the screen (screen redaction). Not Valo Streamer
 - [Guard approvals](guard-approval.md) — Resolve a block or a waiting override
 - [Provider coverage](guard-providers.md) — Register project hooks and check which provider runs them
 - [Custom Guards](custom-guards.md) — Write and test a rule
@@ -103,7 +104,7 @@ Valo 2.5.1 · [What Valo is](index.md) · [Guide on getvalo.dev](https://getvalo
 
 ## Skills and agents
 
-- [Skills and agents](topics-skills.md) — Find, create, hide or archive skills and agents
+- [Skills and agents](topics-skills.md) — Find, create, hide or archive them
 - [Using skills and agents](skills-and-agents.md) — Run a skill or agent, archive it, back it up or delete it
 - [More skills](add-ons.md) — Request featured skills by name or move items back to Skills or Agents
 - [Skill and agent visibility](skill-agent-visibility.md) — Show, hide or discover skills and agents across providers

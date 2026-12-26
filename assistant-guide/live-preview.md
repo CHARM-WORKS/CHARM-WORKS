@@ -16,7 +16,10 @@ A mini under the focused parent can call `show_preview` to display a file in the
 
 With mini chats open, the same panel's slider is labelled **Agents** and **Preview**. Click
 **Agents** to return to the minis and **Preview** to see their output again; these switches keep
-both views mounted. Without minis, the slider's left side is **Code**. A linked parent's
+both views mounted. Valo remembers where the person left the slider: a preview you show after
+they moved to **Agents** or **Code** loads behind that view and does not pull them away. Tell
+them to click **Preview**, the file's link or its **Used show preview** row to see it.
+Without minis, the slider's left side is **Code**. A linked parent's
 **Progress** checklist stays beside both sides of this switch. If it was closed with **×**,
 the orange **Progress** button beside the slider brings it back.
 
@@ -31,6 +34,16 @@ way a Pages pick does — rendered when it can be, an image as an image, plain s
 viewer. It reads the file as it is now, not as it was when the tool ran. A file that has since
 been moved or deleted shows a short "could not be opened" notice instead. A failed show\_preview
 row still opens its technical details, which say why nothing appeared.
+
+Clicking that row, a page, or a local MP4 or Markdown link in chat brings the file to the front.
+It opens the panel, returns to Workspace, leaves Sketch, and moves the slider off **Agents**,
+**Code** or **Map**, even when the same file is already loaded there. A picture or plain source
+opened this way closes a rendered preview that would cover it.
+
+The `show_preview` result also says where the file is. **At the front** means nothing in the
+right panel covers it. **Out of sight** means it is ready behind the mini chats, code, the map or
+another preview: say so, and tell the person to click the **Used show preview** row. If Valo
+**couldn't tell**, don't say it's visible. This covers the panel only, not a minimised window.
 
 For an HTML page, `show_preview` says what Valo knows. **Basic visibility checks passed** means the
 page has a size, its body isn't empty and no displayed canvas has zero width or height. It doesn't

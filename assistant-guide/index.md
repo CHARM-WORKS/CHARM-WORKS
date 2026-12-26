@@ -2,11 +2,11 @@
 
 [Assistant Guide](README.md) · [Read on getvalo.dev](https://getvalo.dev/guide/index?ref=gh)
 
-For all providers. The folder name `claude-guide` is historical. Read only the relevant topic and section.
+For all providers. The folder name `claude-guide` is historical. Read only the relevant topic.
 
 ## What Valo Is
 
-Valo is a desktop app where a person talks and an AI assistant builds. Each project has its own chats, folders and settings. Saved chats survive restarts, reboots and reinstalls. Tools include file editing, a terminal, browsing, search and a project map. Access varies by provider and settings.
+Valo is a desktop app where a person talks and an AI assistant builds. Each project has its own chats, folders and settings. Saved chats survive restarts, reboots and reinstalls. Tools include file editing, a terminal, browsing, search and a map. Access varies by provider and settings.
 
 ## Supported AI providers and models
 
@@ -33,10 +33,10 @@ Valo supports models from nine AI providers. A question about models usually mea
 | [Getting started, settings and help](topics-settings.md) | Downloads, setup, Free and Pro pricing, updates and bug reports |
 | [AI providers and models](topics-providers.md) | Connect providers, choose models, check usage or run Ollama |
 | [Chat and context](topics-chat.md) | Messages, attachments, voice, Live mode, instructions and compaction |
-| [Workspace and media](topics-workspace.md) | Projects, files, terminals, map, appearance and video |
-| [Browser, apps and tools](topics-tools.md) | Control apps, the browser or Valo itself with Screen Control and Live mode, plus Dev Browser and connectors |
+| [Workspace and media](topics-workspace.md) | Projects, files, terminals, map, appearance, video, Valo Streamer (Prompter, live transcript, AI viewers, YouTube chat) |
+| [Browser, apps and tools](topics-tools.md) | Screen Control and Live mode for apps, browsers and Valo, Dev Browser, connectors |
 | [Safety, privacy and passwords](topics-safety.md) | Permissions, Guards, Off Limits, Keyguard, and Streamer Mode (hide secrets on screen) |
-| [Search and project knowledge](topics-search.md) | Indexing, code relationships, project memory and approved rules |
-| [Skills and agents](topics-skills.md) | Find, create, hide or archive skills and agents |
+| [Search and project knowledge](topics-search.md) | Indexing, code links, project memory and approved rules |
+| [Skills and agents](topics-skills.md) | Find, create, hide or archive them |
 | [Teamwork, schedules and phone access](topics-teamwork.md) | Mini chats, Cross-Chat, reminders, Telegram, ValoLink and Valo Mail |
 | [Data and chat recovery](topics-storage.md) | Storage, backups, migration, encryption, [missing chats](data.md#lost-chats) and [chats that open empty](logs.md) |
